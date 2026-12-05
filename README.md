@@ -22,7 +22,7 @@ A live TFT coach in your browser. While you play, it reads your game from the sc
 1. Double-click **HexEdge-Coach.bat**. It checks for a newer version (and downloads it), installs anything new, and opens the coach in your browser (`http://127.0.0.1:8766`).
 2. In TFT, press **F9** when a game starts. That starts recording; the coach fills in as you play. It stops by itself when the game closes (or press F9 again).
 3. Scout with the in-game key for the next board (**3**): every board you look at is read.
-4. Keep the black window open while you play; closing it stops the app.
+4. Keep the black window open while you play; closing it stops the app. If you close it mid-game, that game is finished reading the next time you start the app.
 
 After a game the app finishes reading it in the background (a few minutes) and then deletes the video, so only the results stay (a few MB per game).
 

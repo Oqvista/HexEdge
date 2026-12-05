@@ -78,6 +78,21 @@ def recover_interrupted_analysis(sessions_dir: Path) -> list[Path]:
     return found
 
 
+def unanalysed_interrupted(sessions_dir: Path) -> list[Path]:
+    """Recordings cut off by closing the app (status ``interrupted``) whose post-game analysis never started: their
+    video is intact (fragmented MP4), so they're analysed like any other game. Newest first."""
+    found: list[Path] = []
+    if not sessions_dir.exists():
+        return found
+    for d in sorted(sessions_dir.iterdir(), reverse=True):
+        if not d.is_dir() or (d / "analysis" / "status.json").is_file() or not (d / "video.mp4").is_file():
+            continue
+        m = read_manifest(d)
+        if m and m.get("status") == "interrupted":
+            found.append(d)
+    return found
+
+
 def prune_media(session_dir: Path) -> int:
     """Delete a fully analysed game's video and view pictures (``storage.keep_video = false``); everything the
     coach and the export need stays. Returns the bytes freed."""

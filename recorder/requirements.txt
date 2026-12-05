@@ -21,6 +21,7 @@ av==19.0.2
 numpy==2.5.5
 opencv-python-headless==5.1.0.95
 rapidfuzz==3.14.6
+scipy==1.18.1                # Hungarian assignment: boards to players (analysis/tracks.py, owner.py)
 
 # recognition (M4): CUDA 13.0 build for the RTX 3060 Ti (driver 610.88)
 torch==2.14.1+cu130

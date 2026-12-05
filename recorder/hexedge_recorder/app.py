@@ -45,6 +45,7 @@ from .analysis.pipeline import (
     game_running,
     read_status,
     recover_interrupted_analysis,
+    unanalysed_interrupted,
 )
 from .analysis.segment import load_views
 from .analysis.video import FrameCache
@@ -126,6 +127,7 @@ def create_app(cfg: AppConfig | None = None, *, source_factory: Callable[[], Fra
     async def lifespan(app: FastAPI):
         recover_interrupted(cfg)
         cut_off = recover_interrupted_analysis(cfg.sessions_dir)
+        cut_off += [d for d in unanalysed_interrupted(cfg.sessions_dir) if d not in cut_off]
         if live_on:                                        # never in tests with a fake source
             pipeline.resume(cut_off)
         if cfg.perf.enabled and source_factory is None:     # never in tests with a fake source
