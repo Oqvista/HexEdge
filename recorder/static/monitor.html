@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monitor · HexEdge</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js"></script>
+  <style>
+    main { max-width: 1400px; }
+    /* chart roles: reference palette, slots 1-4 in fixed order; one entity = one colour on every chart */
+    .viz { --s-game: #257de0; --s-ocr: #f47230; --s-enc: #00b894; --s-app: #f2a600; --s-total: #8a8f98;
+           --band: rgba(244, 114, 48, .10); --grid: var(--border); }
+    @media (prefers-color-scheme: dark) {
+      .viz { --s-game: #338ced; --s-ocr: #e76624; --s-enc: #00a888; --s-app: #d28e05; --s-total: #9c9c9c;
+             --band: rgba(231, 102, 36, .16); }
+    }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .6rem; }
+    .tile { border: 1px solid var(--border); border-radius: 8px; padding: .55rem .75rem; }
+    .tile .k { font-size: .78rem; color: var(--muted); }
+    .tile .v { font-size: 1.5rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .tile .s { font-size: .75rem; color: var(--muted); }
+    .chart { position: relative; margin-top: .4rem; }
+    .chart svg { width: 100%; display: block; overflow: visible; }
+    .chart text { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+    .chart .end { fill: var(--text); font-size: 11px; }
+    .legend { display: flex; gap: 1rem; flex-wrap: wrap; font-size: .8rem; color: var(--text); margin-top: .2rem; }
+    .legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: .35rem; }
+    .legend .bandkey { width: 14px; height: 10px; background: var(--band); border: 1px solid var(--s-ocr); }
+    .tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--border);
+           border-radius: 6px; padding: .35rem .5rem; font-size: .78rem; white-space: nowrap; display: none;
+           box-shadow: 0 2px 8px rgba(0,0,0,.15); z-index: 2; }
+    .tip i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: .35rem; }
+    .verdict { font-size: 1.05rem; font-weight: 600; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<main class="viz">
+  <div class="panel">
+    <h1>Monitor</h1>
+    <div class="row" style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+      <label>Show <select id="mode"><option value="live">Live (last 10 minutes)</option></select></label>
+      <span id="state" class="muted"></span>
+    </div>
+    <p class="muted" style="margin:.5rem 0 0">Is live analysis costing the game frames? <b>FPS</b> is what you see on
+      screen (desktop updates per second, capped at the monitor's refresh rate, only while recording).
+      <b>Shaded</b> = seconds when live analysis was working (OCR, parsing, units). Compare FPS inside and outside
+      the shading. Put this page on your second monitor while you play.</p>
+    <div id="msg"></div>
+  </div>
+
+  <div class="panel"><div class="tiles" id="tiles"></div></div>
+
+  <div class="panel" id="summary-panel" style="display:none">
+    <h2>Busy vs idle (this session)</h2>
+    <div id="summary"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Game FPS</h2>
+    <div class="legend"><span><i class="bandkey"></i>live analysis busy</span></div>
+    <div class="chart" id="c-fps"></div>
+  </div>
+  <div class="two">
+    <div class="panel">
+      <h2>GPU load (%)</h2>
+      <div class="legend" id="l-gpu"></div>
+      <div class="chart" id="c-gpu"></div>
+    </div>
+    <div class="panel">
+      <h2>CPU (% of the whole machine)</h2>
+      <div class="legend" id="l-cpu"></div>
+      <div class="chart" id="c-cpu"></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Other GPU users</h2>
+    <div id="others" class="muted">–</div>
+  </div>
+</main>
+<script>
+renderChrome("monitor.html");
+const $ = (id) => document.getElementById(id);
+const LIVE_WINDOW = 600;   // seconds shown in live mode
+let samples = [], mode = "live", summary = null;
+
+// one entity = one colour everywhere (CSS roles above)
+const gpuMax = (s, role) => { const p = (s.procs || {})[role]; if (!p) return null; const v = Object.values(p.gpu || {}); return v.length ? Math.max(...v) : 0; };
+const cpuOf = (s, role) => { const p = (s.procs || {})[role]; return p ? p.cpu : null; };
+const busyOf = (s) => s.live ? s.live.busy + s.live.write : 0;
+const SERIES = {
+  gpu: [["Total (nvidia-smi)", "--s-total", s => s.gpu ? s.gpu.util : null],
+        ["Game", "--s-game", s => gpuMax(s, "game")], ["OCR worker", "--s-ocr", s => gpuMax(s, "ocr_worker")],
+        ["Encoder (NVENC)", "--s-enc", s => gpuMax(s, "encoder")], ["This app", "--s-app", s => gpuMax(s, "recorder")]],
+  cpu: [["Total", "--s-total", s => s.cpu ? s.cpu.total : null], ["Game", "--s-game", s => cpuOf(s, "game")],
+        ["OCR worker", "--s-ocr", s => cpuOf(s, "ocr_worker")], ["Encoder", "--s-enc", s => cpuOf(s, "encoder")],
+        ["This app", "--s-app", s => cpuOf(s, "recorder")]],
+};
+const css = (v) => getComputedStyle(document.querySelector(".viz")).getPropertyValue(v).trim();
+
+function legend(id, list) {
+  $(id).replaceChildren(...list.map(([name, col]) => el("span", {}, el("i", { style: `background:var(${col})` }), name)));
+}
+legend("l-gpu", SERIES.gpu); legend("l-cpu", SERIES.cpu);
+
+// -- a small SVG line chart with busy bands, end labels and a crosshair tooltip ---------------------
+function lineChart(box, { series, yMax, unit, height = 220 }) {
+  const W = Math.max(320, box.clientWidth), H = height, L = 36, R = 92, T = 8, B = 22;
+  const xs = samples.map(s => s.t);
+  const t1 = xs.length ? xs[xs.length - 1] : Date.now() / 1000;
+  const t0 = mode === "live" ? t1 - LIVE_WINDOW : (xs.length ? xs[0] : t1 - 60);
+  const ymax = yMax ?? Math.max(10, ...series.flatMap(([, , f]) => samples.map(f).filter(v => v != null))) * 1.1;
+  const X = t => L + (t - t0) / Math.max(1, t1 - t0) * (W - L - R), Y = v => T + (1 - v / ymax) * (H - T - B);
+  const ns = "http://www.w3.org/2000/svg", mk = (tag, a) => { const e = document.createElementNS(ns, tag); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, height: H });
+  // busy bands
+  let start = null;
+  samples.forEach((s, i) => {
+    const b = busyOf(s) >= 0.25;
+    if (b && start == null) start = s.t - 0.5;
+    if ((!b || i === samples.length - 1) && start != null) {
+      const end = b ? s.t + 0.5 : s.t - 0.5;
+      if (end > t0) svg.append(mk("rect", { x: X(Math.max(start, t0)), y: T, width: Math.max(1, X(end) - X(Math.max(start, t0))), height: H - T - B, fill: css("--band") }));
+      start = null;
+    }
+  });
+  // grid + y labels (recessive)
+  for (let k = 0; k <= 4; k++) {
+    const v = ymax * k / 4, y = Y(v);
+    svg.append(mk("line", { x1: L, x2: W - R, y1: y, y2: y, stroke: css("--grid"), "stroke-width": 1 }));
+    const t = mk("text", { x: L - 6, y: y + 4, "text-anchor": "end" }); t.textContent = Math.round(v); svg.append(t);
+  }
+  // x labels
+  const span = t1 - t0, step = mode === "live" ? 120 : Math.max(60, Math.ceil(span / 8 / 60) * 60);
+  for (let t = t1; t >= t0; t -= step) {
+    const lab = mk("text", { x: X(t), y: H - 6, "text-anchor": "middle" });
+    lab.textContent = mode === "live" ? (t === t1 ? "now" : `-${Math.round((t1 - t) / 60)} min`) : `${Math.round((t - t0) / 60)} min`;
+    svg.append(lab);
+  }
+  // lines (2px) + end labels
+  const ends = [];
+  for (const [name, col, f] of series) {
+    let d = "", pen = false, last = null;
+    for (const s of samples) {
+      const v = f(s);
+      if (v == null || s.t < t0) { pen = false; continue; }
+      d += `${pen ? "L" : "M"}${X(s.t).toFixed(1)},${Y(Math.min(v, ymax)).toFixed(1)}`; pen = true; last = [s.t, v];
+    }
+    if (!d) continue;
+    svg.append(mk("path", { d, fill: "none", stroke: css(col), "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    if (last) ends.push([Y(Math.min(last[1], ymax)), `${name} ${Math.round(last[1])}${unit}`, col]);
+  }
+  ends.sort((a, b) => a[0] - b[0]);
+  let prev = -99;
+  for (const [y, text, col] of ends) {               // de-overlapped direct labels at the right edge
+    const yy = Math.max(y, prev + 13); prev = yy;
+    svg.append(mk("circle", { cx: W - R + 4, cy: y, r: 3, fill: css(col) }));
+    const t = mk("text", { x: W - R + 10, y: yy + 4, class: "end" }); t.textContent = text; svg.append(t);
+  }
+  // crosshair + tooltip
+  const hair = mk("line", { y1: T, y2: H - B, stroke: css("--s-total"), "stroke-width": 1, visibility: "hidden" });
+  const hit = mk("rect", { x: L, y: 0, width: W - L - R, height: H, fill: "transparent" });
+  svg.append(hair, hit);
+  let tip = box.querySelector(".tip");
+  box.replaceChildren(svg);
+  tip = el("div", { class: "tip" }); box.append(tip);
+  hit.addEventListener("mousemove", (e) => {
+    const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * W / r.width;
+    const t = t0 + (px - L) / (W - L - R) * (t1 - t0);
+    let best = null; for (const s of samples) if (!best || Math.abs(s.t - t) < Math.abs(best.t - t)) best = s;
+    if (!best) return;
+    hair.setAttribute("x1", X(best.t)); hair.setAttribute("x2", X(best.t)); hair.setAttribute("visibility", "visible");
+    const when = mode === "live" ? `${Math.round(t1 - best.t)} s ago` : `${((best.t - t0) / 60).toFixed(1)} min`;
+    tip.replaceChildren(el("div", { class: "muted" }, `${when}${busyOf(best) >= 0.25 ? " · analysis busy" : ""}`),
+      ...series.map(([name, col, f]) => { const v = f(best); return v == null ? "" :
+        el("div", {}, el("i", { style: `background:${css(col)}` }), `${name}: ${v.toFixed(1)}${unit}`); }));
+    tip.style.display = "block";
+    const tx = (X(best.t) / W) * r.width;
+    tip.style.left = `${Math.min(tx + 12, r.width - tip.offsetWidth - 4)}px`; tip.style.top = "8px";
+  });
+  hit.addEventListener("mouseleave", () => { tip.style.display = "none"; hair.setAttribute("visibility", "hidden"); });
+}
+
+function tile(k, v, s = "") { return el("div", { class: "tile" }, el("div", { class: "k" }, k), el("div", { class: "v" }, v), el("div", { class: "s" }, s)); }
+const f0 = (v, u = "") => v == null ? "–" : `${Math.round(v)}${u}`;
+
+function render() {
+  const s = samples[samples.length - 1] || {};
+  const recent = samples.slice(-10);
+  const busy10 = recent.length ? recent.reduce((a, x) => a + busyOf(x), 0) / recent.length : 0;
+  const g = s.gpu || {}, lv = s.live;
+  const fpsVals = samples.filter(x => x.fps != null).map(x => x.fps).sort((a, b) => a - b);
+  $("tiles").replaceChildren(
+    tile("Game FPS", f0(s.fps), s.session ? (fpsVals.length ? `p5 ${f0(fpsVals[Math.floor(fpsVals.length * 0.05)])} over the window` : "") : "only while recording"),
+    tile("GPU total", f0(g.util, " %"), g.throttle && g.throttle.length ? `throttled: ${g.throttle.join(", ")}` : `${f0(g.clock_mhz)} MHz`),
+    tile("Game GPU", f0(gpuMax(s, "game"), " %"), s.game_running ? `CPU ${f0(cpuOf(s, "game"), " %")}` : "game not running"),
+    tile("OCR worker GPU", f0(gpuMax(s, "ocr_worker"), " %"), (s.procs || {}).ocr_worker ? `VRAM ${f0(s.procs.ocr_worker.vram_mb)} MB` : "not running"),
+    tile("VRAM", g.vram_used_mb != null ? `${(g.vram_used_mb / 1024).toFixed(1)} GB` : "–", g.vram_total_mb ? `of ${(g.vram_total_mb / 1024).toFixed(0)} GB` : ""),
+    tile("GPU temp / power", g.temp_c != null ? `${f0(g.temp_c)} °C` : "–", g.power_w != null ? `${f0(g.power_w)} W` : ""),
+    tile("CPU total", f0((s.cpu || {}).total, " %"), s.cpu ? `busiest core ${f0(s.cpu.max_core, " %")}` : ""),
+    tile("Live analysis", lv ? `${Math.round(busy10 * 100)} % busy` : "–", lv ? `OCR ${lv.ocr} · ${lv.queued} queued · last view ${f0(lv.last_view_ms, " ms")}` : "not recording"));
+  $("state").textContent = s.session ? `recording ${s.session}` : (mode === "live" ? "not recording" : "");
+  lineChart($("c-fps"), { series: [["FPS", "--s-game", x => x.fps]], unit: "", height: 200 });
+  lineChart($("c-gpu"), { series: SERIES.gpu, yMax: 100, unit: " %" });
+  lineChart($("c-cpu"), { series: SERIES.cpu, unit: " %" });
+  $("others").textContent = (s.other_gpu || []).map(o => `${o.name} ${o.gpu} %`).join(" · ") || "none above 1 %";
+}
+
+function renderSummary(sm) {
+  if (!sm) { $("summary-panel").style.display = "none"; return; }
+  $("summary-panel").style.display = "";
+  const row = (name, f) => el("tr", {}, el("td", {}, name), el("td", {}, f(sm.idle)), el("td", {}, f(sm.busy)));
+  const g = (o, p) => o ? (p(o) ?? "–") : "–";
+  const d = sm.fps_delta_busy_minus_idle;
+  $("summary").replaceChildren(
+    el("div", { class: "verdict" }, sm.verdict),
+    el("div", { class: "muted", style: "margin:.3rem 0 .6rem" },
+      `${sm.seconds.in_game} s in game · ${sm.seconds.idle} s idle · ${sm.seconds.busy} s busy` +
+      (d ? ` · FPS busy − idle: median ${d.median}, p5 ${d.p5}` : "") +
+      (sm.refresh_cap_estimate ? ` · refresh cap ≈ ${sm.refresh_cap_estimate}` : "")),
+    el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, ""), el("th", {}, "Analysis idle"), el("th", {}, "Analysis busy"))),
+      el("tbody", {},
+        row("Seconds", x => g(x, o => o.seconds)),
+        row("FPS median", x => g(x, o => o.fps.median)), row("FPS p5", x => g(x, o => o.fps.p5)),
+        row("FPS p1", x => g(x, o => o.fps.p1)), row("GPU total median %", x => g(x, o => o.gpu_util.median)),
+        row("GPU at ≥ 95 %", x => g(x, o => o.gpu_saturated_share == null ? null : `${Math.round(o.gpu_saturated_share * 100)} % of seconds`)),
+        row("Game GPU median %", x => g(x, o => o.game_gpu.median)),
+        row("OCR worker GPU median / p95 %", x => g(x, o => `${o.ocr_worker_gpu.median ?? "–"} / ${o.ocr_worker_gpu.p95 ?? "–"}`)),
+        row("CPU total median %", x => g(x, o => o.cpu_total.median)), row("Game CPU median %", x => g(x, o => o.game_cpu.median)))),
+    el("p", { class: "muted", style: "font-size:.8rem" },
+      `GPU ${sm.gpu_temp_c.median ?? "–"} °C median, ${sm.gpu_temp_c.max ?? "–"} °C max · throttling: ` +
+      (Object.entries(sm.gpu_throttle_seconds).map(([k, v]) => `${k} ${v} s`).join(", ") || "none") +
+      ` · capture drops ${sm.capture_drops} · other GPU users: ` +
+      (Object.entries(sm.other_gpu_users).map(([n, o]) => `${n} (${o.median_load} %, ${o.seconds} s)`).join(", ") || "none")),
+    el("p", { class: "muted", style: "font-size:.8rem" }, sm.caveats.join(". ") + "."));
+}
+
+async function loadSessions() {
+  const list = (await api("/api/sessions")).filter(s => s.status !== "recording");
+  $("mode").append(...list.map(s => el("option", { value: s.id }, `Session ${s.id}`)));
+}
+
+let ws = null;
+function connectLive() {
+  ws = new WebSocket(`ws://${location.host}/ws/perf`);
+  ws.onmessage = (e) => {
+    if (mode !== "live") return;
+    const s = JSON.parse(e.data);
+    samples.push(s);
+    const cut = s.t - LIVE_WINDOW - 5; while (samples.length && samples[0].t < cut) samples.shift();
+    render();
+  };
+  ws.onclose = () => setTimeout(connectLive, 1500);
+}
+
+async function show(m) {
+  mode = m; $("msg").replaceChildren();
+  try {
+    if (m === "live") {
+      samples = (await api("/api/perf")).samples; renderSummary(null);
+    } else {
+      const r = await api(`/api/sessions/${m}/perf`); samples = r.samples; renderSummary(r.summary);
+    }
+    render();
+  } catch (e) { $("msg").replaceChildren(el("div", { class: "err" }, e.message)); samples = []; render(); }
+}
+$("mode").addEventListener("change", () => show($("mode").value));
+window.addEventListener("resize", () => render());
+loadSessions().catch(() => {});
+show("live").then(connectLive);
+</script>
+</body>
+</html>

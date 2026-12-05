@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HexEdge Board Recorder</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js"></script>
+</head>
+<body>
+<main>
+  <div class="panel">
+    <h1>HexEdge Board Recorder</h1>
+    <p>Records your own TFT games (screen + the keys you press to cycle boards) for <strong>post-game</strong> analysis.
+      Capture is passive (DXGI desktop duplication, like OBS); the keyboard hook only listens, and only to the keys in your keymap.
+      Nothing is analysed or shown while recording.</p>
+    <p><a href="/static/record.html">Record</a> · <a href="/static/sessions.html">Sessions</a> ·
+      <a href="/static/stopwatch.html">Stopwatch</a> (M1 alignment test)</p>
+  </div>
+  <div class="panel">
+    <h2>Milestones</h2>
+    <ol>
+      <li><strong>M0/M1:</strong> setup, recorder, sessions <span class="muted">(this build)</span></li>
+      <li class="muted">M2: segmentation + contact sheet + Calibrate page (needs a real recorded game)</li>
+      <li class="muted">M3: HUD + owner · M4: units + classifier + Label page · M5: data, Review page, Riot join</li>
+    </ol>
+  </div>
+</main>
+<script>renderChrome("index.html");</script>
+</body>
+</html>

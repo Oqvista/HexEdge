@@ -1,0 +1,12 @@
+# Windows scripts keep Windows line endings, whatever the Git settings of whoever checks them out
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# model weights and embeddings: Git LFS (the launcher fetches them with "git lfs pull")
+*.pt  filter=lfs diff=lfs merge=lfs -text
+*.pth filter=lfs diff=lfs merge=lfs -text
+*.npz filter=lfs diff=lfs merge=lfs -text
+
+*.png binary
+*.jpg binary
+*.wav binary

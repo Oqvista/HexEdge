@@ -1,0 +1,15 @@
+# HexEdge Coach configuration. Copied to config.toml on first run; edit config.toml.
+
+[server]
+host = "127.0.0.1"   # loopback only; anything else is rejected
+port = 8766
+
+[recorder]
+url = "http://127.0.0.1:8765"   # the recorder app on this machine (its live feed and recorded games)
+
+[metatft]
+data_set = "auto"    # auto: PBE or live, whichever set your games show | pbe | live
+refresh_hours = 6    # MetaTFT data is re-fetched at most this often (≤ 1 request/s), never while recording
+
+[storage]
+data_dir = "data"    # relative to coach/

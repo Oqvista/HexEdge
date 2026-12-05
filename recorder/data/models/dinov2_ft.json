@@ -1,0 +1,15 @@
+{
+ "epochs": 12,
+ "blocks": 4,
+ "device": "cuda",
+ "occlusion": 0.4,
+ "gate": {
+  "decision": "replace",
+  "reason": "--replace: no comparison"
+ },
+ "labels": 13741,
+ "classes": 101,
+ "trained": "2026-12-01T01:45:44",
+ "tag": "e6f830ae",
+ "saved": true
+}

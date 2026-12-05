@@ -1,0 +1,13 @@
+# PaddleOCR worker environment (.venv-paddle). PaddleOCR pins OpenCV 4.10 / NumPy 2.3, which conflict
+# with the main app, so it runs as a separate process (hexedge_recorder/ocr_worker.py).
+#
+#   C:\Users\nikla\AppData\Local\Programs\Python\Python312\python.exe -m venv .venv-paddle
+#   .venv-paddle\Scripts\python.exe -m pip install -r requirements-ocr.txt
+#
+# GPU build for CUDA 13.0 (RTX 3060 Ti, driver 610.88). It pulls the nvidia-* CUDA/cuDNN wheels; the worker
+# adds their DLL folders to the search path itself. Models (PP-OCRv6 medium, ~130 MB) download on first use
+# to %USERPROFILE%\.paddlex\official_models.
+--index-url https://www.paddlepaddle.org.cn/packages/stable/cu130/
+--extra-index-url https://pypi.org/simple
+paddlepaddle-gpu==3.4.0
+paddleocr==3.7.0

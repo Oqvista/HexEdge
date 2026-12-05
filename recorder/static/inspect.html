@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inspect · HexEdge</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js"></script>
+  <style>
+    main { max-width: none; margin: 1rem auto; }
+    .bar { display: flex; gap: .6rem 1rem; align-items: center; flex-wrap: wrap; padding: .7rem 1rem; }
+    .bar h1 { margin: 0 .5rem 0 0; }
+    .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .seg button { border: 0; border-radius: 0; padding: .3rem .8rem; }
+    .seg button.on { background: var(--accent); color: #fff; }
+    .seg button:disabled { opacity: .4; }
+    .tog { display: inline-flex; gap: .7rem; font-size: .88rem; }
+    .tog label { cursor: pointer; white-space: nowrap; }
+    #state { font-size: .85rem; }
+    .layout { display: grid; grid-template-columns: 250px minmax(0, 1fr) minmax(380px, 520px); gap: .8rem; align-items: start; }
+    @media (max-width: 1400px) { .layout { grid-template-columns: 220px minmax(0, 1fr); } #panels { grid-column: 1 / -1; } }
+    @media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } #list { max-height: 220px; } }
+    #list { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; max-height: calc(100vh - 170px);
+            overflow: auto; position: sticky; top: .5rem; }
+    #list .vr { display: grid; grid-template-columns: 2.6rem 1fr auto; gap: .1rem .4rem; padding: .3rem .55rem; cursor: pointer;
+                border-bottom: 1px solid var(--border); font-size: .8rem; font-variant-numeric: tabular-nums; }
+    #list .vr:hover { background: var(--bg); }
+    #list .vr.on { background: var(--accent); color: #fff; }
+    #list .vr.on .muted { color: #e7eefc; }
+    #list .vr .who { grid-column: 2 / 4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #list .rnd { position: sticky; top: 0; background: var(--panel); font-weight: 700; font-size: .78rem; padding: .25rem .55rem;
+                 border-bottom: 1px solid var(--border); z-index: 1; }
+    .pic { position: relative; background: #111; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+    .pic img { display: block; width: 100%; height: auto; }
+    .pic svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .pic .none { aspect-ratio: 16 / 9; display: grid; place-items: center; color: #aaa; }
+    /* ---- overlay: everything recognised, drawn on the picture (image pixels, 2560x1440 viewBox) ---- */
+    .pic svg { font-family: "Segoe UI", system-ui, sans-serif; }
+    .ov { --c: #38bdf8; }
+    .ov .box { fill: none; stroke: var(--c); stroke-width: 3; }
+    .ov .fillbox { fill: color-mix(in srgb, var(--c) 14%, transparent); stroke: var(--c); stroke-width: 2.5; }
+    .ov .corner { fill: none; stroke: var(--c); stroke-width: 5; stroke-linecap: round; }
+    .ov .pillbg { fill: var(--c); }
+    .ov .pilltx { fill: #05070b; font-weight: 800; dominant-baseline: central; }
+    .ov .pilltx.lt { fill: #fff; }
+    .ov .dot { fill: var(--c); stroke: #000; stroke-width: 3; }
+    .ov .glow { filter: drop-shadow(0 0 6px var(--c)); }
+    .k-unit-hi { --c: #34d399; } .k-unit-mid { --c: #fbbf24; } .k-unit-lo { --c: #f87171; }
+    .k-item { --c: #facc15; } .k-bench { --c: #a3e635; } .k-aug { --c: #c084fc; } .k-hud { --c: #22d3ee; } .k-stage { --c: #f8fafc; }
+    .k-player { --c: #f472b6; } .k-trait { --c: #2dd4bf; } .k-shop { --c: #fb923c; } .k-raw { --c: #94a3b8; }
+    .k-region { --c: #38bdf8; } .k-owner { --c: #f8fafc; }
+    .ov.raw .box { stroke-dasharray: 6 5; stroke-width: 2; opacity: .8; }
+    .ov.region .box { stroke-dasharray: 14 8; stroke-width: 2.5; opacity: .75; }
+    .ov.sel .corner, .ov.sel .box { stroke-width: 8; }
+    .ov.unit { cursor: pointer; }
+    .scan .ov { animation: ov-in .45s cubic-bezier(.2, .8, .2, 1) both; animation-delay: var(--d, 0s);
+                transform-box: fill-box; transform-origin: center; }
+    @keyframes ov-in { from { opacity: 0; transform: scale(1.12); } }
+    .sweep { fill: url(#sweep); opacity: 0; }
+    .scan .sweep { animation: sweep 1.5s ease-in-out both; }
+    @keyframes sweep { 0% { opacity: .0; transform: translateY(-260px); } 15% { opacity: .9; } 85% { opacity: .9; }
+                       100% { opacity: 0; transform: translateY(1440px); } }
+    @media (prefers-reduced-motion: reduce) { .scan .ov, .scan .sweep { animation: none; } }
+    #legend { display: flex; flex-wrap: wrap; gap: .35rem .5rem; margin: .45rem .2rem 0; font-size: .8rem; }
+    #legend .chip { display: inline-flex; align-items: center; gap: .3rem; border: 1px solid var(--border); border-radius: 99px;
+                    padding: .05rem .55rem .05rem .35rem; }
+    #legend .chip i { width: .7rem; height: .7rem; border-radius: 50%; background: var(--c); display: inline-block;
+                      box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 35%, transparent); }
+    .pic:fullscreen { display: grid; place-items: center; background: #000; border: 0; border-radius: 0; }
+    .pic:fullscreen > .frame { position: relative; width: min(100vw, calc(100vh * 16 / 9)); }
+    .pic .frame { position: relative; }
+    .pic .fs-cap { display: none; }
+    .pic:fullscreen .fs-cap { display: block; position: absolute; left: 1.2rem; top: 1rem; color: #fff; font: 700 1.1rem system-ui;
+                              text-shadow: 0 1px 6px #000; z-index: 2; }
+    .pic:fullscreen .fs-cap small { display: block; font-weight: 500; opacity: .8; font-size: .85rem; }
+    #caption { margin: .45rem .2rem 0; font-size: .9rem; }
+    #panels { display: grid; gap: .6rem; }
+    .sec { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: .55rem .75rem; min-width: 0; }
+    .sec h2 { font-size: .9rem; margin: 0 0 .35rem; display: flex; justify-content: space-between; gap: .5rem; }
+    .sec h2 small { font-weight: 400; color: var(--muted); }
+    .sec table { font-size: .8rem; }
+    .sec th, .sec td { padding: .22rem .35rem; vertical-align: top; }
+    .sec .scroll { overflow-x: auto; }
+    .kv { display: grid; grid-template-columns: max-content 1fr; gap: .1rem .8rem; font-size: .83rem; }
+    .kv dt { color: var(--muted); } .kv dd { margin: 0; overflow-wrap: anywhere; }
+    .c-hi { color: var(--ok); } .c-mid { color: #d97706; } .c-lo { color: var(--rec); }
+    .crop { width: 46px; height: 46px; object-fit: cover; border-radius: 6px; display: block; background: #222; }
+    .acrop { height: 34px; display: block; border-radius: 4px; }
+    .tag { display: inline-block; font-size: .7rem; border: 1px solid var(--border); border-radius: 5px; padding: 0 .3rem; margin: 0 .15rem .1rem 0; white-space: nowrap; }
+    .tag.warn { border-color: var(--warn-border); background: var(--warn-bg); }
+    tr.sel td { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+    .top3 { color: var(--muted); font-size: .74rem; }
+    pre { font-size: .72rem; max-height: 420px; overflow: auto; background: var(--bg); padding: .5rem; border-radius: 6px; margin: .3rem 0 0; }
+    details summary { cursor: pointer; font-size: .83rem; }
+    #game summary { font-size: .95rem; }
+    #game .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: .8rem; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="panel bar">
+    <h1>Inspect</h1>
+    <label>Game <select id="session"></select></label>
+    <span class="seg" title="Final: the post-game export (smoothed, multi-frame). Live: what was read during the game.">
+      <button id="src-final">Final</button><button id="src-live">Live</button>
+    </span>
+    <label id="follow-wrap" hidden><input type="checkbox" id="follow" checked> follow the game</label>
+    <span><button id="prev" title="Previous view (←)">◀</button> <button id="next" title="Next view (→)">▶</button></span>
+    <span class="tog" title="What the picture shows">
+      <label><input type="checkbox" id="t-units" checked> units</label>
+      <label><input type="checkbox" id="t-items" checked> items</label>
+      <label><input type="checkbox" id="t-augs" checked> augments</label>
+      <label><input type="checkbox" id="t-hud" checked> HUD &amp; text</label>
+      <label><input type="checkbox" id="t-raw"> all OCR</label>
+      <label><input type="checkbox" id="t-regions"> regions</label>
+    </span>
+    <button id="replay" title="Draw the overlay again, one by one">Scan</button>
+    <button id="showcase" title="Full screen; ←/→ step through the views (Esc leaves)">Showcase</button>
+    <span id="state" class="muted"></span>
+  </div>
+  <div class="layout">
+    <aside id="list" aria-label="Views"></aside>
+    <section>
+      <div class="pic" id="pic"><div class="none">pick a game</div></div>
+      <div id="caption" class="muted"></div>
+      <div id="legend"></div>
+    </section>
+    <section id="panels"></section>
+  </div>
+  <div class="panel" id="game" style="margin-top:.8rem"></div>
+</main>
+<script>
+"use strict";
+renderChrome("inspect.html");
+
+// Everything the pipeline recognised, per view. Sources: the live feed (export/live.jsonl, read while playing)
+// and the post-game export (export/match.json). Both carry the same per-view snapshots keyed by view_idx.
+const $ = (id) => document.getElementById(id);
+const S = { sid: null, info: null, views: null, live: null, final: null, clock: [], src: "final", cur: null,
+            selUnit: null, next: 0, polling: false };
+const mmss = (s) => s == null ? "–" : `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const pct = (x) => x == null ? "–" : `${Math.round(100 * x)}%`;
+const cc = (x) => x == null ? "" : x >= 0.8 ? "c-hi" : x >= 0.5 ? "c-mid" : "c-lo";
+const conf = (x) => el("span", { class: cc(x) }, x == null ? "–" : x.toFixed(2));
+const tag = (t, warn) => el("span", { class: "tag" + (warn ? " warn" : "") }, t);
+const NS = "http://www.w3.org/2000/svg";
+function sv(tagName, attrs = {}, text) {
+  const e = document.createElementNS(NS, tagName);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  return e;
+}
+function sec(title, note, ...body) {
+  return el("div", { class: "sec" }, el("h2", {}, title, note ? el("small", {}, note) : ""), ...body);
+}
+function kv(pairs) {
+  const dl = el("dl", { class: "kv" });
+  for (const [k, v] of pairs) if (v !== undefined) dl.append(el("dt", {}, k), el("dd", {}, v instanceof Node ? v : String(v ?? "–")));
+  return dl;
+}
+function table(head, rows) {
+  const t = el("table", {}, el("thead", {}, el("tr", {}, ...head.map((h) => el("th", {}, h)))));
+  const tb = el("tbody");
+  for (const r of rows) tb.append(r instanceof Node ? r : el("tr", {}, ...r.map((c) => el("td", {}, c))));
+  t.append(tb);
+  return el("div", { class: "scroll" }, t);
+}
+
+// ------------------------------------------------------------------ data
+function emptyIndex() { return new Map(); }
+function slotFor(idx, vi) {
+  if (!idx.has(vi)) idx.set(vi, { board: null, players: null, self: null, shop: null, stage: null, recs: [] });
+  return idx.get(vi);
+}
+function addLive(recs) {
+  for (const r of recs) {
+    S.next = Math.max(S.next, r.seq + 1);
+    const d = r.data || {};
+    if (r.type === "round_clock") { S.clock.push(r); continue; }
+    if (d.view_idx == null) continue;
+    const v = slotFor(S.live, d.view_idx);
+    v.recs.push(r);
+    if (r.type === "board_snapshot") v.board = d;
+    else if (r.type === "player_status") v.players = d;
+    else if (r.type === "self_snapshot") v.self = d;
+    else if (r.type === "shop_snapshot") v.shop = d;
+    else if (r.type === "stage") v.stage = d;
+  }
+}
+function indexFinal(doc) {
+  const idx = emptyIndex();
+  const put = (list, key, type) => { for (const d of list || []) { const v = slotFor(idx, d.view_idx); v[key] = d; v.recs.push({ type, data: d }); } };
+  put(doc.board_snapshots, "board", "board_snapshot");
+  put(doc.player_status, "players", "player_status");
+  put(doc.self_snapshots, "self", "self_snapshot");
+  put(doc.shop_snapshots, "shop", "shop_snapshot");
+  return idx;
+}
+async function loadLive(sid) {
+  S.live = emptyIndex(); S.clock = []; S.next = 0;
+  for (;;) {
+    const r = await api(`/api/sessions/${sid}/live?since=${S.next}&limit=5000`);
+    if (!r || !r.records.length) break;
+    addLive(r.records);
+    if (S.next >= (r.available ?? S.next)) break;
+  }
+}
+const cur = () => (S.src === "final" ? S.final : S.live) || S.live || S.final || emptyIndex();
+function viewMeta(vi) {
+  const v = S.views && S.views.get(vi);
+  const any = (S.final && S.final.get(vi)) || (S.live && S.live.get(vi)) || {};
+  const snap = any.board || any.players || any.self || any.shop || {};
+  return { view_idx: vi, frame_idx: v ? v.frame_idx : snap.frame_idx, t_ns: v ? (v.t_ns ?? v.t_key_ns) : snap.t_ns,
+           t_s: snap.t_s ?? (v && S.info && S.info.t0_ns ? ((v.t_ns ?? v.t_key_ns) - S.info.t0_ns) / 1e9 : null),
+           key: v ? v.key : null, action: v ? v.action : null, status: v ? v.status : null, stability: v ? v.stability : null,
+           reason: v ? v.reason : null, stage: snap.stage, stage_source: snap.stage_source,
+           stage_confidence: snap.stage_confidence, phase: snap.phase };
+}
+function allViews() {
+  const ids = new Set();
+  for (const m of [S.views, S.live, S.final]) if (m) for (const k of m.keys()) ids.add(k);
+  return [...ids].sort((a, b) => a - b);
+}
+function clockAt(t_ns) {
+  // the last round_clock record before the view, and the seconds left at the view's moment
+  let best = null;
+  for (const r of S.clock) if (r.t_ns <= t_ns && (!best || r.t_ns > best.t_ns)) best = r;
+  if (!best) return null;
+  const d = best.data, left = (Date.parse(d.ends_wall) - (Date.parse(best.wall) + (t_ns - best.t_ns) / 1e6)) / 1000;
+  return { ...d, left: Math.max(0, left), late: left < -3 };
+}
+
+// ------------------------------------------------------------------ list
+function ownerText(v) {
+  const o = v && v.board && v.board.owner;
+  if (!o) return v && v.self && v.self.own_board ? "you" : "";
+  return o.is_self ? "you" : (o.player || "unknown owner");
+}
+function renderList() {
+  const list = $("list"), idx = cur();
+  const keepScroll = list.scrollTop;
+  list.replaceChildren();
+  let stage = undefined;
+  for (const vi of allViews()) {
+    const m = viewMeta(vi), v = idx.get(vi);
+    if (m.stage !== stage) { stage = m.stage; list.append(el("div", { class: "rnd" }, stage ? `Round ${stage}` : "Round ?")); }
+    const b = v && v.board;
+    const n = b ? (b.units || []).length : 0;
+    const row = el("div", { class: "vr" + (vi === S.cur ? " on" : ""), "data-vi": vi, onclick: () => show(vi) },
+      el("span", {}, `#${vi}`), el("span", { class: "muted" }, mmss(m.t_s)),
+      el("span", { class: "muted" }, b ? `${n} unit${n === 1 ? "" : "s"}${b.combat ? " · fight" : ""}` : (v ? "" : "not read")),
+      el("span", { class: "who" }, ownerText(v) || (m.key ? `${m.key} ${m.action || ""}` : "")));
+    list.append(row);
+  }
+  list.scrollTop = keepScroll;
+}
+function markList() {
+  for (const r of $("list").querySelectorAll(".vr")) r.classList.toggle("on", Number(r.dataset.vi) === S.cur);
+  const on = $("list").querySelector(".vr.on");
+  if (on) on.scrollIntoView({ block: "nearest" });
+}
+
+// ------------------------------------------------------------------ picture
+// Every recognised thing is drawn where it was read: OCR'd text (stage, timer, gold, level, XP, odds, streak,
+// player names and HP, traits, shop) labelled with what it became, units with their crop, bar, star and items,
+// the augment strip, and the board owner. Geometry: /api/sessions/<id>/inspect/geometry/<view>.
+const geoCache = new Map();
+async function geometry(vi) {
+  const k = `${S.sid}/${vi}`;
+  if (!geoCache.has(k)) geoCache.set(k, api(`/api/sessions/${S.sid}/inspect/geometry/${vi}`).catch(() => null));
+  return geoCache.get(k);
+}
+const FS = 24;                                  // label font size in image pixels
+function pill(x, y, text, opts = {}) {
+  // a label: coloured rounded box with dark text; anchor "start" | "end" | "middle"; y = vertical centre
+  const fs = opts.fs || FS, pad = fs * 0.42, w = Math.max(fs, text.length * fs * 0.56) + 2 * pad, h = fs * 1.45;
+  let x0 = opts.anchor === "end" ? x - w : opts.anchor === "middle" ? x - w / 2 : x;
+  x0 = Math.max(2, Math.min(x0, VW - w - 2));
+  const y0 = Math.max(2, Math.min(y - h / 2, VH - h - 2));
+  const g = sv("g");
+  g.append(sv("rect", { class: "pillbg", x: x0, y: y0, width: w, height: h, rx: h / 2 }));
+  g.append(sv("text", { class: "pilltx" + (opts.light ? " lt" : ""), x: x0 + pad, y: y0 + h / 2, "font-size": fs }, text));
+  return g;
+}
+function corners(x, y, w, h, len) {
+  const L = Math.min(len, w / 2, h / 2);
+  return sv("path", { class: "corner", d: [`M${x},${y + L}V${y}H${x + L}`, `M${x + w - L},${y}H${x + w}V${y + L}`,
+    `M${x + w},${y + h - L}V${y + h}H${x + w - L}`, `M${x + L},${y + h}H${x}V${y + h - L}`].join("") });
+}
+let VW = 2560, VH = 1440;
+const num = (t) => { const m = String(t || "").replace(/[oO]/g, "0").match(/^\D*(\d{1,3})\D*$/); return m ? Number(m[1]) : null; };
+const norm = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+function tagLines(geo, v) {
+  // [{line, kind, label}] for the OCR lines that became a recognised value; the rest stay "raw"
+  const out = [], used = new Set();
+  // group: lines that share one label (a player's row, a trait, the shop odds); its first line places the label
+  const take = (region, ln, kind, label, group) => { used.add(ln); out.push({ region, line: ln, kind, label, group }); };
+  const R = geo.ocr || {};
+  // stage + timer
+  const st = R.stage || [];
+  const sl = st.find((l) => /[1-9]\s*[-–—]\s*[1-9]/.test(l.text));
+  if (sl) {
+    take("stage", sl, "k-stage", `STAGE ${sl.text.match(/([1-9])\s*[-–—]\s*([1-9])/).slice(1).join("-")}`);
+    const tl = st.filter((l) => l !== sl && l.box[0] > sl.box[0] + sl.box[2] && num(l.text) != null && l.conf >= 0.3 && num(l.text) <= 120)
+      .sort((a, b) => b.box[0] - a.box[0])[0];
+    if (tl) take("stage", tl, "k-stage", `TIMER ${num(tl.text)} s`);
+  }
+  // your HUD
+  const me = v && v.self;
+  const hud = (R.own_hud || []).slice().sort((a, b) => a.box[0] - b.box[0]);
+  let odds = 0;
+  for (const l of hud) {
+    const t = l.text.trim();
+    if (/^lv/i.test(t)) take("own_hud", l, "k-hud", `LEVEL ${t.replace(/\D/g, "") || "?"}`);
+    else if (/^\d{1,3}\s*\/\s*\d{1,3}$/.test(t)) take("own_hud", l, "k-hud", `XP ${t.replace(/\s/g, "")}`);
+    else if (/^\d{1,3}\s*%$/.test(t)) { odds += 1; take("own_hud", l, "k-hud", t.replace(/[\s%]/g, ""), "odds"); }
+  }
+  if (me) {
+    const g = hud.find((l) => !used.has(l) && me.gold != null && num(l.text) === me.gold);
+    if (g) take("own_hud", g, "k-hud", `GOLD ${me.gold}`);
+    const k = hud.find((l) => !used.has(l) && me.streak != null && num(l.text) === Math.abs(me.streak));
+    if (k) take("own_hud", k, "k-hud", `STREAK ${me.streak}`);
+  }
+  // player list: names, HP, level
+  const pl = (R.player_list || []).filter((l) => l.conf >= 0.3);
+  const rows = (v && v.players && v.players.rows) || [];
+  const hpLeft = [];
+  rows.forEach((r, i) => {
+    const grp = `p${i}`;
+    const nl = r.name_ocr ? pl.find((l) => !used.has(l) && norm(l.text) === norm(r.name_ocr)) : null;
+    if (nl) {
+      take("player_list", nl, "k-player", `${r.highlighted ? "▶ " : ""}${r.player || r.name_ocr}`, grp);
+      const cy = nl.box[1] + nl.box[3] / 2;
+      const hp = pl.find((l) => !used.has(l) && num(l.text) === r.health && Math.abs(l.box[1] + l.box[3] / 2 - cy) < 28);
+      if (hp) take("player_list", hp, "k-player", `HP ${r.health}`, grp);
+      const lv = pl.find((l) => !used.has(l) && r.level != null && num(l.text) === r.level && l.box[1] > cy + 10 && l.box[1] - cy < 75);
+      if (lv) take("player_list", lv, "k-player", `LV ${r.level}`, grp);
+    } else if (r.health != null) hpLeft.push([r, grp]);
+  });
+  for (const [r, grp] of hpLeft) {              // you, and players whose names OCR can't read: HP badge only
+    const hp = pl.filter((l) => !used.has(l) && num(l.text) === r.health).sort((a, b) => b.box[3] - a.box[3])[0];
+    if (hp) take("player_list", hp, "k-player", r.is_self ? `YOU · HP ${r.health}` : `${r.player || "name unreadable"} · HP ${r.health}`, grp);
+  }
+  // traits panel
+  const tp = R.traits_panel || [];
+  ((v && v.board && v.board.traits) || []).forEach((t, i) => {
+    const l = tp.find((x) => !used.has(x) && norm(x.text) === norm(t.name_ocr));
+    if (!l) return;
+    take("traits_panel", l, "k-trait", `${t.name}${t.count != null ? " " + t.count : ""}${t.active ? " ✓" : ""}`, `t${i}`);
+    const cy = l.box[1] + l.box[3] / 2;
+    const d = t.detail ? tp.find((x) => !used.has(x) && x.text.replace(/\s/g, "") === t.detail.replace(/\s/g, "")
+                                     && Math.abs(x.box[1] - cy) < 40) : null;
+    if (d) take("traits_panel", d, "k-trait", `(${t.detail})`, `t${i}`);
+  });
+  // shop
+  const sh = R.shop || [];
+  for (const x of (v && v.shop && v.shop.slots) || []) {
+    if (!x) continue;
+    const l = sh.find((y) => !used.has(y) && norm(y.text) === norm(x.name_ocr));
+    if (l) take("shop", l, "k-shop", `${x.name}${x.cost ? " · " + x.cost + "g" : ""}`);
+  }
+  const raw = [];
+  for (const [region, lines] of Object.entries(R)) for (const l of lines) if (!used.has(l) && l.text && l.conf >= 0.3) raw.push({ region, line: l });
+  return { tagged: out, raw };
+}
+
+let scanNext = true;
+async function renderPic(vi, v) {
+  const pic = $("pic"), m = viewMeta(vi);
+  const res = (S.info && (S.info.profile?.resolution || S.info.resolution)) || [2560, 1440];
+  [VW, VH] = res;
+  const geo = await geometry(vi);
+  if (S.cur !== vi) return;                       // the user moved on while it loaded
+  const img = el("img", { src: `/api/sessions/${S.sid}/files/views/view_${String(vi).padStart(4, "0")}.png`, alt: `view ${vi}` });
+  img.onerror = () => pic.replaceChildren(el("div", { class: "none" }, "no picture for this view"));
+  const svg = sv("svg", { viewBox: `0 0 ${VW} ${VH}`, preserveAspectRatio: "none" });
+  const defs = sv("defs");
+  const grad = sv("linearGradient", { id: "sweep", x1: 0, y1: 0, x2: 0, y2: 1 });
+  grad.append(sv("stop", { offset: "0", "stop-color": "#22d3ee", "stop-opacity": "0" }),
+              sv("stop", { offset: "0.85", "stop-color": "#22d3ee", "stop-opacity": "0.28" }),
+              sv("stop", { offset: "1", "stop-color": "#e0f2fe", "stop-opacity": "0.9" }));
+  defs.append(grad);
+  svg.append(defs);
+  const counts = {};
+  let n = 0;
+  const layer = (cls, kind) => {
+    const g = sv("g", { class: `ov ${cls} ${kind}`, style: `--d:${Math.min(1.6, 0.18 + n * 0.035).toFixed(2)}s` });
+    n += 1;
+    svg.append(g);
+    return g;
+  };
+  const count = (k) => { counts[k] = (counts[k] || 0) + 1; };
+
+  if ($("t-regions").checked && S.info?.profile) {
+    for (const [name, r] of Object.entries(S.info.profile.regions)) {
+      const g = layer("region", "k-region");
+      g.append(sv("rect", { class: "box", x: r.x, y: r.y, width: r.w, height: r.h, rx: 6 }), pill(r.x + 4, r.y + 18, name, { fs: 18 }));
+    }
+  }
+  const b = v && v.board;
+  // OCR: tagged values and (optionally) every other line
+  const tl = geo ? tagLines(geo, v) : { tagged: [], raw: [] };
+  if ($("t-raw").checked) {
+    for (const { line } of tl.raw) {
+      const [x, y, w, h] = line.box, g = layer("raw", "k-raw");
+      g.append(sv("rect", { class: "box", x, y, width: w, height: h, rx: 3 }), pill(x, y - 13, `${line.text} ${line.conf.toFixed(2)}`, { fs: 15 }));
+      count("text");
+    }
+  }
+  if ($("t-hud").checked) {
+    const groups = new Map();
+    for (const t of tl.tagged) {
+      const [x, y, w, h] = t.line.box, g = layer("txt", t.kind);
+      g.append(sv("rect", { class: "fillbox glow", x: x - 3, y: y - 3, width: w + 6, height: h + 6, rx: 5 }));
+      count("text");
+      if (t.group) { if (!groups.has(t.group)) groups.set(t.group, { g, items: [] }); groups.get(t.group).items.push(t); continue; }
+      const big = t.kind === "k-hud" || t.kind === "k-stage";
+      if (t.region === "stage") g.append(pill(x + w / 2, y + h + 22, t.label, { anchor: "middle", fs: 22 }));
+      else g.append(pill(x + w / 2, y - 20, t.label, { anchor: "middle", fs: big ? 22 : 18 }));
+    }
+    // one label per group, where there's room: left of the player list, right of the traits panel, above the odds
+    const regs = S.info?.profile?.regions || {};
+    for (const [key, { g, items }] of groups) {
+      const xs = items.map((t) => t.line.box[0]), first = items[0].line.box;
+      const label = items.map((t) => t.label).join(" · ");
+      if (key === "odds") {
+        const x0 = Math.min(...xs), x1 = Math.max(...items.map((t) => t.line.box[0] + t.line.box[2]));
+        const me = v && v.self, od = me && me.shop_odds;
+        const txt = od ? `ODDS ${od.join(" · ")} %${me.shop_odds_source === "level" ? " (from level)" : ""}` : `ODDS ${label} %`;
+        g.append(pill((x0 + x1) / 2, first[1] - 20, txt, { anchor: "middle", fs: 20 }));
+      } else if (items[0].region === "player_list") {
+        g.append(pill(Math.min(...xs) - 10, first[1] + first[3] / 2, label, { anchor: "end", fs: 18 }));
+      } else {
+        const tr = regs.traits_panel;
+        g.append(pill(tr ? tr.x + tr.w + 10 : first[0] + first[2] + 10, first[1] + first[3] / 2, label, { fs: 18 }));
+      }
+    }
+    const c = clockAt(m.t_ns), sr = S.info?.profile?.regions?.stage;
+    if (c && sr && !c.late) {
+      const g = layer("txt", "k-stage");
+      g.append(pill(sr.x + sr.w + 14, sr.y + sr.h / 2, `${c.round_phase.toUpperCase()} · ${Math.round(c.left)} s left`, { fs: 22 }));
+    }
+  }
+  // augments
+  if ($("t-augs").checked && geo && geo.augments) {
+    const a = geo.augments, [x, y, w, h] = a.strip || [0, 0, 0, 0];
+    if (a.strip) { const g = layer("aug", "k-aug"); g.append(sv("rect", { class: "box glow", x: x - 4, y: y - 4, width: w + 8, height: h + 8, rx: 8 })); }
+    for (const c of a.cells || []) {
+      const [cx, cy, cw, ch] = c.box, g = layer("aug", "k-aug");
+      g.append(sv("rect", { class: "fillbox", x: cx, y: cy, width: cw, height: ch, rx: 6 }),
+               pill(cx + cw / 2, cy + ch + 20, `${c.name || "augment?"}${c.tier_seen ? " · " + c.tier_seen : ""}`, { anchor: "middle", fs: 18 }));
+      count("augments");
+    }
+  }
+  // units: crop with lock-on corners, health bar, star, champion; items under it
+  const gUnits = geo && geo.units;
+  if ($("t-units").checked && b) {
+    const byIdx = new Map((b.units || []).map((u) => [u.unit_idx, u]));
+    const list = gUnits || (b.units || []).map((u) => ({ idx: u.unit_idx, foot: u.foot, items: [] }));
+    for (const gu of list) {
+      const u = byIdx.get(gu.idx) || {};
+      const name = u.name ?? gu.champion, conf_ = u.confidence ?? gu.confidence, star = u.star ?? gu.star;
+      const kind = name == null ? "k-unit-lo" : conf_ >= 0.8 ? "k-unit-hi" : conf_ >= 0.5 ? "k-unit-mid" : "k-unit-lo";
+      const g = layer("unit" + (S.selUnit === gu.idx ? " sel" : ""), kind);
+      g.addEventListener("click", () => { S.selUnit = gu.idx; show(vi, true); });
+      const label = `${name || "?"}${star ? " " + "★".repeat(star) : ""}${conf_ != null ? " " + Math.round(conf_ * 100) + "%" : ""}`;
+      if (gu.crop) {
+        const [x, y, w, h] = gu.crop;
+        g.append(sv("rect", { class: "fillbox", x, y, width: w, height: h, rx: 10, style: "stroke:none" }), corners(x, y, w, h, 34));
+        if (gu.bar) { const [bx, by, bw, bh] = gu.bar; g.append(sv("rect", { class: "box", x: bx - 3, y: by - 3, width: bw + 6, height: bh + 6, rx: 3 })); }
+        g.append(pill(x + w / 2, (gu.bar ? gu.bar[1] : y) - 22, label, { anchor: "middle", fs: 22 }));
+      } else if (gu.foot) {
+        const [x, y] = gu.foot;
+        g.append(sv("circle", { class: "dot", cx: x, cy: y, r: 11 }), pill(x + 16, y - 10, label, { fs: 22 }));
+      }
+      count("units");
+      if ($("t-items").checked) {
+        const its = (gu.items || []).filter((i) => i.box);
+        its.forEach((it, i) => {
+          const [ix, iy, iw, ih] = it.box, gi = layer("item", "k-item");
+          gi.append(sv("rect", { class: "fillbox glow", x: ix - 2, y: iy - 2, width: iw + 4, height: ih + 4, rx: 5 }));
+          gi.append(pill(ix + iw / 2, iy + ih + 16 + i * 0, it.name || "item?", { anchor: "middle", fs: 15 }));
+          count("items");
+        });
+        if (!gu.crop && (u.items || []).length) {         // live only: no item boxes, list them under the label
+          const [x, y] = gu.foot, gi = layer("item", "k-item");
+          gi.append(pill(x + 16, y + 22, u.items.map((i) => i.name || "item?").join(" · "), { fs: 17 }));
+          count("items");
+        }
+      }
+    }
+  }
+  // the owner's unused items: the fixed slot column at the left edge (analysis/item_bench.py, 1440p geometry)
+  if ($("t-items").checked && b && (b.item_bench || []).length) {
+    const s = VH / 1440;
+    for (const it of b.item_bench) {
+      const x = 12 * s, y = (347 + 72 * (it.slot - 1)) * s, w = 63 * s, h = 62 * s, g = layer("item", "k-bench");
+      g.append(sv("rect", { class: "fillbox glow", x: x - 2, y: y - 2, width: w + 4, height: h + 4, rx: 6 }));
+      g.append(pill(x + w + 8, y + h / 2, `${it.name || "item?"}${it.confidence != null ? " " + Math.round(it.confidence * 100) + "%" : ""}`, { fs: 18 }));
+      count("bench items");
+    }
+  }
+  // the board owner, bottom left
+  if (b) {
+    const o = b.owner || {}, g = layer("own", "k-owner");
+    g.append(pill(20, VH - 46, `BOARD: ${ownerText(v).toUpperCase()}${o.method ? " · " + o.method : ""}${o.confidence != null ? " " + Math.round(o.confidence * 100) + "%" : ""}${b.combat ? " · FIGHTING" : ""}`, { fs: 28 }));
+  }
+  svg.append(sv("rect", { class: "sweep", x: 0, y: 0, width: VW, height: 260 }));
+  if (scanNext) svg.classList.add("scan");
+  scanNext = false;
+  const frame = el("div", { class: "frame" }, img);
+  frame.append(svg);
+  const fsCap = el("div", { class: "fs-cap" }, `HexEdge · view #${vi}${m.stage ? " · round " + m.stage : ""}`,
+                   el("small", {}, Object.entries(counts).map(([k, c]) => `${c} ${k}`).join(" · ") || "nothing recognised here"));
+  pic.replaceChildren(fsCap, frame);
+  const c = clockAt(m.t_ns);
+  $("caption").textContent = [`#${vi}`, mmss(m.t_s), m.stage ? `round ${m.stage}` : null,
+    m.key ? `key ${m.key} (${m.action})` : (vi === 0 ? "start of recording" : null),
+    c ? `${c.round_phase}${c.late ? "" : `, ${Math.round(c.left)} s left`}` : null,
+    geo && geo.units_source ? null : "unit boxes after the post-game analysis"].filter(Boolean).join(" · ");
+  const chips = [["k-unit-hi", "unit, sure"], ["k-unit-mid", "unit, unsure"], ["k-unit-lo", "unit, not recognised"],
+    ["k-item", "item"], ["k-bench", "item bench"], ["k-aug", "augment"], ["k-hud", "your HUD"], ["k-stage", "stage & timer"], ["k-player", "player list"],
+    ["k-trait", "trait"], ["k-shop", "shop"]];
+  $("legend").replaceChildren(...chips.map(([k, t]) => el("span", { class: `chip ov ${k}` }, el("i"), t)),
+    el("span", { class: "muted" }, Object.entries(counts).map(([k, c]) => `${c} ${k}`).join(" · ")));
+}
+
+// ------------------------------------------------------------------ panels
+function viewSection(vi, v) {
+  const m = viewMeta(vi), c = clockAt(m.t_ns);
+  return sec("View", m.status ? `picked: ${m.status}${m.stability != null ? " " + m.stability.toFixed(2) : ""}` : "", kv([
+    ["view", `#${vi} · frame ${m.frame_idx ?? "–"} · ${mmss(m.t_s)}`],
+    ["trigger", m.key ? `${m.key} (${m.action})` : (vi === 0 ? "start of recording" : "–")],
+    ["stage", el("span", {}, m.stage || "–", " ", el("span", { class: "muted" }, m.stage_source ? `${m.stage_source}, ` : ""), conf(m.stage_confidence))],
+    ["phase", m.phase || "–"],
+    ["round clock", c ? `${c.stage || "?"} ${c.round_phase}${c.late ? " (ended)" : `, ${Math.round(c.left)} s left`}` : "no clock record before this view"],
+    m.reason ? ["note", m.reason] : ["", undefined],
+  ]));
+}
+function ownerSection(b) {
+  if (!b) return null;
+  const o = b.owner || {}, tc = b.trait_consistency;
+  return sec("Board owner", b.status !== "ok" ? `status: ${b.status}` : "", kv([
+    ["player", o.is_self ? "you" : (o.player || "unknown")],
+    ["confidence", conf(o.confidence)], ["decided by", `${o.method || "–"}${o.source ? " (" + o.source + ")" : ""}`],
+    ["seen twice", o.duplicate_in_round ? "yes: already seen in this scouting cycle" : "no"],
+    ["fighting", b.combat == null ? "units not analysed" : b.combat ? "yes (no hexes)" : "no"],
+    ["traits vs units", tc ? `${tc.score == null ? "–" : pct(tc.score)} of ${tc.compared} traits match${tc.unknown_units ? `, ${tc.unknown_units} unknown units` : ""}` : "–"],
+  ]));
+}
+function unitsSection(b, vi) {
+  if (!b) return null;
+  const us = [...(b.units || [])].sort((a, c) => (a.zone === c.zone ? 0 : a.zone === "board" ? -1 : 1) ||
+    ((a.row ?? 9) - (c.row ?? 9)) || ((a.col ?? a.bench_slot ?? 9) - (c.col ?? c.bench_slot ?? 9)));
+  const rows = us.map((u) => {
+    const crop = u.crop_id ? el("img", { class: "crop", src: `/api/labels/crop/${encodeURIComponent(u.crop_id)}`, alt: "", loading: "lazy" }) : el("span", { class: "muted" }, "–");
+    if (crop.tagName === "IMG") crop.onerror = () => crop.replaceWith(el("span", { class: "muted" }, "no crop"));
+    const where = u.zone === "bench" ? `bench ${u.bench_slot ?? "?"}` : (u.cell ? `${u.cell} (r${u.row} c${u.col})` : "board, no hex");
+    const flags = el("span", {});
+    if (u.anchor !== "bar") flags.append(tag(`found by ${u.anchor}`));
+    if (u.covered >= 0.25) flags.append(tag(`${pct(u.covered)} covered`, true));
+    if (u.occluded > 0) flags.append(tag(`plate ${pct(u.occluded)}`, true));
+    if (u.animated > 0) flags.append(tag(`animated ${pct(u.animated)}`, true));
+    if (u.frames > 1) flags.append(tag(`${u.frames} frames`));
+    if (u.track_len > 1) flags.append(tag(`track ×${u.track_len}`));
+    if (u.visible === false) flags.append(tag("not visible", true));
+    const tr = el("tr", { class: S.selUnit === u.unit_idx ? "sel" : "", onclick: () => { S.selUnit = u.unit_idx; show(vi, true); } },
+      el("td", {}, crop),
+      el("td", {}, el("b", {}, u.name || "?"), " ", conf(u.confidence), el("div", { class: "top3" },
+        (u.top3 || []).map((t) => `${t.name} ${t.score.toFixed(2)}`).join(" · "), u.source ? ` (${u.source})` : "")),
+      el("td", {}, u.star ? "★".repeat(u.star) : "–", " ", conf(u.star_confidence)),
+      el("td", {}, where),
+      el("td", {}, ...(u.items || []).map((i) => el("div", {}, `${i.slot}: ${i.name || "unknown item"} `, conf(i.confidence)))),
+      el("td", {}, u.hp == null ? "–" : pct(u.hp)),
+      el("td", {}, flags));
+    return tr;
+  });
+  const board = us.filter((u) => u.zone === "board").length;
+  return sec("Units", `${board} on the board, ${us.length - board} on the bench`,
+             us.length ? table(["", "champion", "star", "where", "items", "HP", "notes"], rows) : el("div", { class: "muted" }, "no units found"));
+}
+function traitsSection(b) {
+  if (!b) return null;
+  const ts = b.traits || [];
+  return sec("Traits panel", `${ts.length}`, ts.length ? table(["trait", "count", "active", "shown", "conf"],
+    ts.map((t) => [el("span", {}, t.name, t.name_ocr !== t.name ? el("span", { class: "muted" }, ` (read “${t.name_ocr}”)`) : ""),
+                   t.count ?? "–", t.active ? "yes" : "no", t.detail || "–", conf(t.confidence)])) : el("div", { class: "muted" }, "none read"));
+}
+function augmentsSection(b) {
+  if (!b) return null;
+  const as = b.augments || [];
+  if (!as.length) return sec("Augments", "", el("div", { class: "muted" }, "none on this board"));
+  return sec("Augments", `${as.length}`, table(["", "slot", "augment", "tier", "conf", "other guesses"], as.map((a) => {
+    const im = a.crop_id ? el("img", { class: "acrop", src: `/api/augments/crop/${encodeURIComponent(a.crop_id)}`, alt: "", loading: "lazy" }) : "";
+    if (im) im.onerror = () => im.remove();
+    return [im, a.slot, el("span", {}, el("b", {}, a.name || "?"), a.source ? el("span", { class: "muted" }, ` (${a.source})`) : "",
+                           (a.same_look || []).length ? el("div", { class: "top3" }, `looks like: ${a.same_look.join(", ")}`) : ""),
+            a.tier_seen || (a.tier ? ["", "Silver", "Gold", "Prismatic"][a.tier] : "–"), conf(a.confidence),
+            el("span", { class: "top3" }, (a.top3 || []).map((t) => `${t.name || t.augment_id} ${t.score.toFixed(2)}`).join(" · "))];
+  })));
+}
+function playersSection(p) {
+  if (!p) return null;
+  return sec("Player list", p.source ? `${p.rows.length} rows (${p.source})` : `${p.rows.length} rows`,
+    table(["#", "player", "read as", "HP", "level", "", "conf"], p.rows.map((r) => [
+      r.position, r.is_self ? "you" : (r.player || el("span", { class: "muted" }, "name not read")),
+      r.name_ocr || "–", r.health ?? "–", r.level ?? "–", r.highlighted ? tag("on screen") : "", conf(r.confidence)])));
+}
+function selfSection(s) {
+  if (!s) return null;
+  return sec("Your HUD", s.own_board ? "your board" : "not your board: only HP is readable", kv([
+    ["HP", s.health], ["gold", s.gold], ["level", s.level], ["XP", s.xp != null ? `${s.xp} / ${s.xp_max ?? "?"}` : null],
+    ["streak", s.streak],
+    ["shop odds", s.shop_odds ? `${s.shop_odds.join(" / ")} %${s.shop_odds_source === "level" ? " (from the level: OCR missed a value)" : ""}` : null],
+    ["level from", s.level_source === "odds" ? "the shop odds (the level text wasn't read)" : (s.level_source || null)],
+    ["confidence", conf(s.confidence)], ["source", s.source]]));
+}
+function benchSection(b) {
+  if (!b) return null;
+  const its = b.item_bench || [];
+  return sec("Item bench", its.length ? `${its.length} unused item${its.length === 1 ? "" : "s"}` : "",
+    its.length ? table(["slot", "item", "conf"], its.map((x) => [x.slot, x.name || el("span", { class: "muted" }, "not identified"), conf(x.confidence)]))
+               : el("div", { class: "muted" }, "empty"));
+}
+function shopSection(sh) {
+  if (!sh) return null;
+  return sec("Shop", "", table(["slot", "champion", "cost", "traits", "conf"], (sh.slots || []).map((x, i) => x
+    ? [x.slot, el("span", {}, x.name, x.name_ocr !== x.name ? el("span", { class: "muted" }, ` (read “${x.name_ocr}”)`) : ""),
+       x.cost ?? "–", (x.traits || []).join(", "), conf(x.confidence)]
+    : [i + 1, el("span", { class: "muted" }, "empty / sold"), "", "", ""])));
+}
+function rawSection(v) {
+  if (!v || !v.recs.length) return null;
+  const d = el("details", {}, el("summary", {}, `${v.recs.length} record${v.recs.length === 1 ? "" : "s"} as stored`));
+  for (const r of v.recs) d.append(el("pre", {}, `${r.type}${r.seq != null ? " #" + r.seq : ""}\n` + JSON.stringify(r.data, null, 1)));
+  return sec("Raw", S.src === "final" ? "export/match.json" : "export/live.jsonl", d);
+}
+function renderPanels(vi, v) {
+  const parts = [viewSection(vi, v)];
+  if (!v) parts.push(sec("Nothing read", "", el("div", { class: "muted" },
+    S.src === "final" ? "This view isn't in the post-game export (try Live)." : "No live records for this view (OCR backed off or still queued).")));
+  else parts.push(ownerSection(v.board), unitsSection(v.board, vi), benchSection(v.board), traitsSection(v.board), augmentsSection(v.board),
+                  playersSection(v.players), selfSection(v.self), shopSection(v.shop), rawSection(v));
+  $("panels").replaceChildren(...parts.filter(Boolean));
+}
+function show(vi, keepUnit) {
+  if (vi == null) return;
+  if (!keepUnit && vi !== S.cur) S.selUnit = null;
+  if (vi !== S.cur) scanNext = true;
+  S.cur = vi;
+  const v = cur().get(vi);
+  renderPic(vi, v);
+  renderPanels(vi, v);
+  markList();
+  const q = new URLSearchParams(location.search);
+  q.set("session", S.sid); q.set("view", vi); q.set("source", S.src);
+  history.replaceState(null, "", `?${q}`);
+}
+
+// ------------------------------------------------------------------ whole game
+function renderGame() {
+  const g = $("game"), f = S.finalDoc;
+  const parts = [];
+  const cols = el("div", { class: "cols" });
+  if (f) {
+    cols.append(el("div", {}, el("h3", {}, "Rounds"), table(["round", "time", "views", "boards seen"],
+      (f.rounds || []).map((r) => [r.stage, `${mmss(r.t_start_s)}–${mmss(r.t_end_s)}`, (r.views || []).length,
+        (r.owners || []).map((o) => o === "self" ? "you" : o).join(", ")]))));
+    cols.append(el("div", {}, el("h3", {}, "Augments per player"), table(["player", "augments"],
+      (f.player_augments || []).map((p) => [p.player === "self" ? "you" : p.player,
+        el("span", {}, ...(p.augments || []).map((a, i) => el("div", {}, `${a.slot}. ${a.name || "?"} `, conf(a.confidence),
+          el("span", { class: "muted" }, p.first_stages && p.first_stages[i] ? ` from ${p.first_stages[i]}` : ""))))]))));
+    cols.append(el("div", {}, el("h3", {}, "Players and coverage"), kv([["players", (f.players || []).join(", ")],
+      ["provisional", f.provisional ? "yes" : "no"]]), el("pre", {}, JSON.stringify(f.coverage, null, 1))));
+  } else {
+    cols.append(el("div", { class: "muted" }, S.info && S.info.recording ? "The post-game export comes after Stop." : "No post-game export for this game."));
+  }
+  if (S.clock.length) {
+    const plans = S.clock.filter((r) => r.data.event === "phase" && r.data.round_phase === "planning");
+    const scouts = S.clock.filter((r) => r.data.event === "scout");
+    cols.append(el("div", {}, el("h3", {}, "Round clock"), table(["round", "planning", "reminder at"],
+      plans.map((p) => {
+        const s = scouts.find((x) => x.data.stage === p.data.stage);
+        return [p.data.stage || "?", `${p.data.seconds_left} s at ${mmss(p.t_s)}`, s ? mmss(s.t_s) : el("span", { class: "muted" }, "none")];
+      }))));
+  }
+  const d = el("details", {}, el("summary", {}, el("b", {}, "Whole game"),
+    " · rounds, every player's augments, coverage, round clock"), ...parts, cols);
+  try { d.open = localStorage.getItem("inspect-game-open") === "1"; } catch (e) { /* storage blocked */ }
+  d.addEventListener("toggle", () => { try { localStorage.setItem("inspect-game-open", d.open ? "1" : "0"); } catch (e) { /* ignore */ } });
+  g.replaceChildren(d);
+}
+
+// ------------------------------------------------------------------ loading
+async function loadSession(sid, wantView) {
+  S.sid = sid; S.cur = null; S.views = null; S.live = null; S.final = null; S.finalDoc = null; S.clock = [];
+  $("state").textContent = "loading…";
+  $("panels").replaceChildren(); $("list").replaceChildren();
+  try { S.info = await api(`/api/sessions/${sid}/inspect`); } catch (e) { $("state").textContent = e.message; return; }
+  const jobs = [];
+  if (S.info.views_json) jobs.push(api(`/api/sessions/${sid}/views`).then((d) => { S.views = new Map(d.views.map((v) => [v.view_idx, v])); }).catch(() => {}));
+  if (S.info.live_feed) jobs.push(loadLive(sid).catch(() => { S.live = null; }));
+  if (S.info.export) jobs.push(api(`/api/sessions/${sid}/export`).then((d) => { S.finalDoc = d; S.final = indexFinal(d); }).catch(() => {}));
+  await Promise.all(jobs);
+  const want = new URLSearchParams(location.search).get("source");
+  S.src = S.final && (want !== "live" || !S.live) ? "final" : "live";
+  if (!S.final && !S.live) S.src = "live";
+  syncSourceButtons();
+  $("follow-wrap").hidden = !S.info.recording;
+  renderList(); renderGame();
+  const ids = allViews();
+  $("state").textContent = `${ids.length} views · ${S.live ? "live feed" : "no live feed"} · ${S.final ? "post-game export" : "no export yet"}` +
+    (S.info.recording ? " · recording" : "");
+  show(ids.includes(wantView) ? wantView : (S.info.recording ? ids[ids.length - 1] : ids[0]));
+  if (S.info.recording) follow(sid);
+}
+async function follow(sid) {
+  if (S.polling) return;
+  S.polling = true;
+  try {
+    while (S.sid === sid) {
+      let r;
+      try { r = await api(`/api/live?since=${S.next}&wait=10`); } catch (e) { await new Promise((ok) => setTimeout(ok, 2000)); continue; }
+      if (S.sid !== sid) break;
+      if (!r || r.session_id !== sid) { await new Promise((ok) => setTimeout(ok, 2000)); continue; }
+      if (r.records.length) {
+        const atEnd = S.cur === allViews().at(-1);
+        addLive(r.records);
+        renderList();
+        if ($("follow").checked && atEnd) show(allViews().at(-1)); else show(S.cur, true);
+        $("state").textContent = `${allViews().length} views · live feed · recording`;
+      }
+      if (!r.recording) { $("state").textContent += " · stopped: reload after the analysis for the final export"; break; }
+    }
+  } finally { S.polling = false; }
+}
+function syncSourceButtons() {
+  $("src-final").classList.toggle("on", S.src === "final"); $("src-live").classList.toggle("on", S.src === "live");
+  $("src-final").disabled = !S.final; $("src-live").disabled = !S.live;
+}
+function setSource(s) { S.src = s; syncSourceButtons(); renderList(); show(S.cur, true); }
+function step(d) {
+  const ids = allViews(), i = ids.indexOf(S.cur);
+  if (i < 0) return;
+  show(ids[Math.max(0, Math.min(ids.length - 1, i + d))]);
+}
+
+$("src-final").onclick = () => setSource("final");
+$("src-live").onclick = () => setSource("live");
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+for (const id of ["t-units", "t-items", "t-augs", "t-hud", "t-raw", "t-regions"]) $(id).onchange = () => show(S.cur, true);
+$("replay").onclick = () => { scanNext = true; show(S.cur, true); };
+$("showcase").onclick = async () => {
+  try { await $("pic").requestFullscreen(); } catch (e) { /* not allowed here */ }
+};
+document.addEventListener("fullscreenchange", () => { if (document.fullscreenElement) { scanNext = true; show(S.cur, true); } });
+document.addEventListener("keydown", (e) => {
+  if (e.target.closest("input, select, textarea")) return;
+  if (e.key === "ArrowLeft" || e.key === "k") { step(-1); e.preventDefault(); }
+  if (e.key === "ArrowRight" || e.key === "j") { step(1); e.preventDefault(); }
+});
+$("session").onchange = () => loadSession($("session").value);
+
+(async () => {
+  let rows = [];
+  try { rows = await api("/api/sessions"); } catch (e) { $("state").textContent = e.message; return; }
+  rows = rows.filter((r) => r.live_feed || r.export);
+  const sel = $("session");
+  for (const r of rows) sel.append(el("option", { value: r.id }, `${r.id}${r.active ? " ● recording" : ""}${r.export ? "" : " (live only)"}`));
+  if (!rows.length) { $("state").textContent = "No games with recognised data yet."; return; }
+  const q = new URLSearchParams(location.search);
+  const want = q.get("session"), active = rows.find((r) => r.active);
+  sel.value = rows.some((r) => r.id === want) ? want : (active ? active.id : rows[0].id);
+  loadSession(sel.value, q.has("view") ? Number(q.get("view")) : null);
+})();
+</script>
+</body>
+</html>

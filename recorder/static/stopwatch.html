@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stopwatch · HexEdge alignment test</title>
+  <style>
+    html, body { margin: 0; height: 100%; font-family: ui-monospace, Consolas, monospace; }
+    body { display: flex; flex-direction: column; align-items: center; justify-content: center;
+           background: #000; color: #fff; transition: none; user-select: none; }
+    body.white { background: #fff; color: #000; }
+    #t { font-size: 14vw; font-variant-numeric: tabular-nums; line-height: 1; }
+    #n { font-size: 3vw; margin-top: 2vh; }
+    #help { position: fixed; bottom: 1vh; font-size: 1.1vw; opacity: .7; text-align: center; }
+  </style>
+</head>
+<body>
+  <div id="t">0.000</div>
+  <div id="n">presses: 0</div>
+  <div id="help">Put this page on the <b>captured monitor</b> (#0 = primary) and press F11.
+    Press <b id="key">3</b> every few seconds for ~2 minutes while recording; the screen flips black/white on each press.
+    Then run: python -m hexedge_recorder check-alignment &lt;session&gt;</div>
+<script>
+"use strict";
+let key = "3", n = 0;
+fetch("/api/info").then(r => r.json()).then(info => {
+  for (const [k, action] of Object.entries(info.keymap)) if (action === "next_board") key = k;
+  document.getElementById("key").textContent = key.toUpperCase();
+}).catch(() => {});
+document.addEventListener("keydown", (e) => {
+  if (e.repeat) return;
+  const k = e.key.toLowerCase();
+  const code = (e.code || "").toLowerCase();   // "digit3", "keya", "f9", "numpad3"
+  const match = k === key || code === "digit" + key || code === "key" + key || code === key ||
+                (key.startsWith("num") && code === "numpad" + key.slice(3));
+  if (!match) return;
+  n += 1;
+  document.body.classList.toggle("white");
+  document.getElementById("n").textContent = "presses: " + n;
+});
+const t0 = performance.now();
+(function tick() {
+  document.getElementById("t").textContent = ((performance.now() - t0) / 1000).toFixed(3);
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

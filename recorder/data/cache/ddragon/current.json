@@ -1,0 +1,2923 @@
+{
+ "version": "16.23.1",
+ "set": 18,
+ "locale": "en_US",
+ "champions": [
+  {
+   "id": "DA_18_Ahri",
+   "name": "Ahri",
+   "icon": "16.23.1/img/tft-champion/TFT18_Ahri_splash_centered_27.TFT_Set18.png",
+   "cost": 4
+  },
+  {
+   "id": "DA_18_Akali_AD",
+   "name": "Akali",
+   "icon": "16.23.1/img/tft-champion/TFT18_Akali_splash_centered_2.TFT_Set18.png",
+   "cost": 1
+  },
+  {
+   "id": "DA_18_Alistar",
+   "name": "Alistar",
+   "icon": "16.23.1/img/tft-champion/TFT18_Alistar_splash_centered_40.TFT_Set18.png",
+   "cost": 2
+  },
+  {
+   "id": "DA_18_Alune",
+   "name": "Alune",
+   "icon": "16.23.1/img/tft-champion/DA_18_Alune.TFT_Set18.png",
+   "cost": 5
+  },
+  {
+   "id": "DA_18_Aphelios",
+   "name": "Aphelios",
+   "icon": "16.23.1/img/tft-champion/TFT18_Aphelios_splash_centered_0.TFT_Set18.png",
+   "cost": 4
+  },
+  {
+   "id": "DA_18_Ashe",
+   "name": "Ashe",
+   "icon": "16.23.1/img/tft-champion/TFT18_Ashe_splash_centered_76.TFT_Set18.png",
+   "cost": 5
+  },
+  {
+   "id": "DA_18_Azir",
+   "name": "Azir",
+   "icon": "16.23.1/img/tft-champion/TFT18_Azir_splash_centered_5.TFT_Set18.png",
+   "cost": 3
+  },
+  {
+   "id": "DA_18_Caitlyn",
+   "name": "Caitlyn",
+   "icon": "16.23.1/img/tft-champion/TFT18_Caitlyn_splash_centered_30.TFT_Set18.png",
+   "cost": 2
+  },
+  {
+   "id": "DA_18_Camille",
+   "name": "Camille",
+   "icon": "16.23.1/img/tft-champion/TFT18_Camille_splash_centered_2.TFT_Set18.png",
+   "cost": 1
+  },
+  {
+   "id": "DA_18_Cassiopeia",
+   "name": "Cassiopeia",
+   "icon": "16.23.1/img/tft-champion/TFT18_Cassiopeia_splash_centered_18.TFT_Set18.png",
+   "cost": 3
+  },
+  {
+   "id": "DA_18_Diana",
+   "name": "Diana",
+   "icon": "16.23.1/img/tft-champion/TFT18_Diana_splash_centered_0.TFT_Set18.png",
+   "cost": 3
+  },
+  {
+   "id": "DA_18_ElderDragon",
+   "name": "Elder Dragon",
+   "icon": "16.23.1/img/tft-champion/DA_18_ElderDragon.TFT_Set18.png",
+   "cost": 5
+  },
+  {
+   "id": "DA_18_Elise",
+   "name": "Elise",
+   "icon": "16.23.1/img/tft-champion/TFT18_Elise_splash_centered_24.TFT_Set18.png",
+   "cost": 2
+  },
+  {
+   "id": "DA_18_Ezreal",
+   "name": "Ezreal",
+   "icon": "16.23.1/img/tft-champion/TFT18_Ezreal_splash_centered_1.TFT_Set18.png",
+   "cost": 4
+  },
+  {
+   "id": "DA_18_GnarSmall",
+   "name": "Gnar",
+   "icon": "16.23.1/img/tft-champion/TFT18_Gnar_splash_centered_0.TFT_Set18.png",
+   "cost": 5
+  },
+  {
+   "id": "DA_18_Hecarim",
+   "name": "Hecarim",
+   "icon": "16.23.1/img/tft-champion/TFT18_Hecarim_splash_centered_5.TFT_Set18.png",
+   "cost": 3
+  },
+  {
+   "id": "DA_18_Ivern",
+   "name": "Ivern",
+   "icon": "16.23.1/img/tft-champion/TFT18_Ivern_splash_centered_0.TFT_Set18.png",
+   "cost": 5
+  },
+  {
+   "id": "DA_18_Kayle",
+   "name": "Kayle",
+   "icon": "16.23.1/img/tft-champion/TFT18_Kayle_splash_centered_42.TFT_Set18.png",
+   "cost": 2
+  },
+  {
+   "id": "DA_18_Kennen",
+   "name": "Kennen",
+   "icon": "16.23.1/img/tft-champion/TFT18_Kennen_splash_centered_8.TFT_Set18.png",
+   "cost": 5
+  },
+  {
+   "id": "DA_18_KhaZix",
+   "name": "Kha'Zix",
+   "icon": "16.23.1/img/tft-champion/TFT18_KhaZix_splash_centered_0.TFT_Set18.png",
+   "cost": 3
+  },
+  {
+   "id": "DA_18_Kobuko",
+   "name": "Kobuko",
+   "icon": "16.23.1/img/tft-champion/DA_18_Kobuko.TFT_Set18.png",
+   "cost": 1
+  },
+  {
+   "id": "DA_18_LeBlanc",
+   "name": "LeBlanc",
+   "icon": "16.23.1/img/tft-champion/TFT18_Leblanc_splash_centered_5.TFT_Set18.png",
+   "cost": 2
+  },
+  {
+   "id": "DA_18_Leona",
+   "name": "Leona",
+   "icon": "16.23.1/img/tft-champion/TFT18_Leona_splash_centered_10.TFT_Set18.png",
+   "cost": 1
+  },
+  {
+   "id": "DA_18_Lillia",
+   "name": "Lillia",
+   "icon": "16.23.1/img/tft-champion/TFT18_Lillia_splash_centered_28.TFT_Set18.png",
+   "cost": 4
+  },
+  {
+   "id": "DA_18_Lux_Coven",
+   "name": "Lux (Coven)",
+   "icon": "16.23.1/img/tft-champion/TFT18_Lux_splash_centered_7.TFT_Set18.png",
+   "cost": 5
+  },
+  {
+   "id": "DA_18_Lux_Elderwood",
+   "name": "Lux (Elderwood)",
+   "icon": "16.23.1/img/tft-champion/TFT18_Lux_splash_centered_7.TFT_Set18.png",
+   "cost": 5
+  },
+  {
+   "id": "DA_18_Lux_Fae",
+   "name": "Lux (Fae)",
+   "icon": "16.23.1/img/tft-champion/TFT18_Lux_splash_centered_7.TFT_Set18.png",
+   "cost": 5
+  },
+  {
+   "id": "DA_18_Lux_Inferno",
+   "name": "Lux (Inferno)",
+   "icon": "16.23.1/img/tft-champion/TFT18_Lux_splash_centered_7.TFT_Set18.png",
+   "cost": 5
+  },
+  {
+   "id": "DA_18_Lux_Moonbeam",
+   "name": "Lux (Lunar)",
+   "icon": "16.23.1/img/tft-champion/TFT18_Lux_splash_centered_7.TFT_Set18.png",
+   "cost": 5
+  },
+  {
+   "id": "DA_18_Lux_Primal",
+   "name": "Lux (Primal)",
+   "icon": "16.23.1/img/tft-champion/TFT18_Lux_splash_centered_7.TFT_Set18.png",
+   "cost": 5
+  },
+  {
+   "id": "DA_18_Lux_Sunbeam",
+   "name": "Lux (Solar)",
+   "icon": "16.23.1/img/tft-champion/TFT18_Lux_splash_centered_7.TFT_Set18.png",
+   "cost": 5
+  },
+  {
+   "id": "DA_18_Malphite",
+   "name": "Malphite",
+   "icon": "16.23.1/img/tft-champion/TFT18_Malphite_splash_centered_27.TFT_Set18.png",
+   "cost": 4
+  },
+  {
+   "id": "DA_18_Maokai",
+   "name": "Maokai",
+   "icon": "16.23.1/img/tft-champion/TFT18_Maokai_splash_centered_0.TFT_Set18.png",
+   "cost": 5
+  },
+  {
+   "id": "DA_18_MasterYi_AD",
+   "name": "Master Yi",
+   "icon": "16.23.1/img/tft-champion/TFT18_MasterYi_splash_centered_52.TFT_Set18.png",
+   "cost": 3
+  },
+  {
+   "id": "DA_18_Morgana",
+   "name": "Morgana",
+   "icon": "16.23.1/img/tft-champion/TFT18_Morgana_splash_centered_26.TFT_Set18.png",
+   "cost": 4
+  },
+  {
+   "id": "DA_18_Ornn",
+   "name": "Ornn",
+   "icon": "16.23.1/img/tft-champion/TFT18_Ornn_splash_centered_2.TFT_Set18.png",
+   "cost": 1
+  },
+  {
+   "id": "DA_18_Rakan",
+   "name": "Rakan",
+   "icon": "16.23.1/img/tft-champion/TFT18_Rakan_splash_centered_9.TFT_Set18.png",
+   "cost": 1
+  },
+  {
+   "id": "DA_18_Rammus",
+   "name": "Rammus",
+   "icon": "16.23.1/img/tft-champion/TFT18_Rammus_splash_centered_26.TFT_Set18.png",
+   "cost": 3
+  },
+  {
+   "id": "DA_18_RekSai",
+   "name": "Rek'Sai",
+   "icon": "16.23.1/img/tft-champion/TFT18_RekSai_splash_centered_17.TFT_Set18.png",
+   "cost": 1
+  },
+  {
+   "id": "DA_18_Rengar",
+   "name": "Rengar",
+   "icon": "16.23.1/img/tft-champion/TFT18_Rengar_splash_centered_0.TFT_Set18.png",
+   "cost": 3
+  },
+  {
+   "id": "DA_18_Sejuani",
+   "name": "Sejuani",
+   "icon": "16.23.1/img/tft-champion/TFT18_Sejuani_splash_centered_26.TFT_Set18.png",
+   "cost": 2
+  },
+  {
+   "id": "DA_18_Sentry",
+   "name": "Pebbles",
+   "icon": "16.23.1/img/tft-champion/DA_18_Sentry.TFT_Set18.png",
+   "cost": 1
+  },
+  {
+   "id": "DA_18_Sett",
+   "name": "Sett",
+   "icon": "16.23.1/img/tft-champion/TFT18_Sett_splash_centered_38.TFT_Set18.png",
+   "cost": 4
+  },
+  {
+   "id": "DA_18_Shen",
+   "name": "Shen",
+   "icon": "16.23.1/img/tft-champion/TFT18_Shen_splash_centered_16.TFT_Set18.png",
+   "cost": 2
+  },
+  {
+   "id": "DA_18_Sivir",
+   "name": "Sivir",
+   "icon": "16.23.1/img/tft-champion/TFT18_Sivir_splash_centered_61.TFT_Set18.png",
+   "cost": 4
+  },
+  {
+   "id": "DA_18_Soraka",
+   "name": "Soraka",
+   "icon": "16.23.1/img/tft-champion/TFT18_Soraka_splash_centered_53.TFT_Set18.png",
+   "cost": 4
+  },
+  {
+   "id": "DA_18_Teemo",
+   "name": "Teemo",
+   "icon": "16.23.1/img/tft-champion/DA_18_Teemo.TFT_Set18.png",
+   "cost": 2
+  },
+  {
+   "id": "DA_18_Tristana",
+   "name": "Tristana",
+   "icon": "16.23.1/img/tft-champion/TFT18_Tristana_splash_centered_61.TFT_Set18.png",
+   "cost": 3
+  },
+  {
+   "id": "DA_18_Varus",
+   "name": "Varus",
+   "icon": "16.23.1/img/tft-champion/TFT18_Varus_splash_centered_9.TFT_Set18.png",
+   "cost": 1
+  },
+  {
+   "id": "DA_18_Veigar",
+   "name": "Veigar",
+   "icon": "16.23.1/img/tft-champion/TFT18_Veigar_splash_centered_13.TFT_Set18.png",
+   "cost": 1
+  },
+  {
+   "id": "DA_18_Warwick",
+   "name": "Warwick",
+   "icon": "16.23.1/img/tft-champion/TFT18_Warwick_splash_centered_35.TFT_Set18.png",
+   "cost": 2
+  },
+  {
+   "id": "DA_18_Xayah",
+   "name": "Xayah",
+   "icon": "16.23.1/img/tft-champion/TFT18_Xayah_splash_centered_8.TFT_Set18.png",
+   "cost": 1
+  },
+  {
+   "id": "DA_18_Yorick",
+   "name": "Yorick",
+   "icon": "16.23.1/img/tft-champion/TFT18_Yorick_splash_centered_30.TFT_Set18.png",
+   "cost": 1
+  },
+  {
+   "id": "DA_18_Yunara",
+   "name": "Yunara",
+   "icon": "16.23.1/img/tft-champion/TFT18_Yunara_splash_centered_0.TFT_Set18.png",
+   "cost": 2
+  },
+  {
+   "id": "DA_18_Zyra",
+   "name": "Zyra",
+   "icon": "16.23.1/img/tft-champion/TFT18_Zyra_splash_centered_0.TFT_Set18.png",
+   "cost": 4
+  },
+  {
+   "id": "DA_Amumu18",
+   "name": "Amumu",
+   "icon": "16.23.1/img/tft-champion/TFT18_Amumu_splash_centered_17.TFT_Set18.png",
+   "cost": 4
+  },
+  {
+   "id": "DA_Brambleback18",
+   "name": "Brambleback",
+   "icon": "16.23.1/img/tft-champion/DA_Brambleback18.TFT_Set18.png",
+   "cost": 4
+  },
+  {
+   "id": "DA_Cinderling18",
+   "name": "Cinderling",
+   "icon": "16.23.1/img/tft-champion/DA_Cinderling18.TFT_Set18.png",
+   "cost": 1
+  },
+  {
+   "id": "DA_CrimsonRaptor18",
+   "name": "Mama Beak",
+   "icon": "16.23.1/img/tft-champion/DA_CrimsonRaptor18.TFT_Set18.png",
+   "cost": 3
+  },
+  {
+   "id": "DA_Draven18",
+   "name": "Draven",
+   "icon": "16.23.1/img/tft-champion/TFT18_Draven_splash_centered_5.TFT_Set18.png",
+   "cost": 5
+  },
+  {
+   "id": "DA_Fiddlesticks18",
+   "name": "Fiddlesticks",
+   "icon": "16.23.1/img/tft-champion/TFT18_Fiddlesticks_splash_centered_46.TFT_Set18.png",
+   "cost": 3
+  },
+  {
+   "id": "DA_Gromp18_AP",
+   "name": "Gromp",
+   "icon": "16.23.1/img/tft-champion/DA_Gromp18_AP.TFT_Set18.png",
+   "cost": 2
+  },
+  {
+   "id": "DA_Karma18",
+   "name": "Karma",
+   "icon": "16.23.1/img/tft-champion/TFT18_Karma_splash_centered_70.TFT_Set18.png",
+   "cost": 1
+  },
+  {
+   "id": "DA_KogMaw18_AD",
+   "name": "Kog'Maw",
+   "icon": "16.23.1/img/tft-champion/TFT18_KogMaw_splash_centered_3.TFT_Set18.png",
+   "cost": 3
+  },
+  {
+   "id": "DA_Krug18",
+   "name": "Krug",
+   "icon": "16.23.1/img/tft-champion/DA_Krug18.TFT_Set18.png",
+   "cost": 3
+  },
+  {
+   "id": "DA_Lux18_Base",
+   "name": "Lux",
+   "icon": "16.23.1/img/tft-champion/TFT18_Lux_splash_centered_7.TFT_Set18.png",
+   "cost": 5
+  },
+  {
+   "id": "DA_Lux18_Blackthorn",
+   "name": "Lux (Blackthorn)",
+   "icon": "16.23.1/img/tft-champion/TFT18_Lux_splash_centered_7.TFT_Set18.png",
+   "cost": 5
+  },
+  {
+   "id": "DA_Lux18_Blossom",
+   "name": "Lux (Blossom)",
+   "icon": "16.23.1/img/tft-champion/TFT18_Lux_splash_centered_7.TFT_Set18.png",
+   "cost": 5
+  },
+  {
+   "id": "DA_Murkwolf18",
+   "name": "Murkwolf",
+   "icon": "16.23.1/img/tft-champion/DA_Murkwolf18.TFT_Set18.png",
+   "cost": 2
+  },
+  {
+   "id": "DA_Nidalee18_AP",
+   "name": "Nidalee",
+   "icon": "16.23.1/img/tft-champion/TFT18_Nidalee_splash_centered_0.TFT_Set18.png",
+   "cost": 4
+  },
+  {
+   "id": "DA_Scuttlecrab18",
+   "name": "Scuttlecrab",
+   "icon": "16.23.1/img/tft-champion/DA_Scuttlecrab18.TFT_Set18.png",
+   "cost": 2
+  },
+  {
+   "id": "DA_Sentinel18",
+   "name": "Sentinel",
+   "icon": "16.23.1/img/tft-champion/DA_Sentinel18.TFT_Set18.png",
+   "cost": 4
+  },
+  {
+   "id": "DA_Taric18",
+   "name": "Taric",
+   "icon": "16.23.1/img/tft-champion/TFT18_Taric_splash_centered_1.TFT_Set18.png",
+   "cost": 5
+  },
+  {
+   "id": "DA_Vi18",
+   "name": "Vi",
+   "icon": "16.23.1/img/tft-champion/TFT18_Vi_splash_centered_39.TFT_Set18.png",
+   "cost": 3
+  }
+ ],
+ "traits": [
+  {
+   "id": "DA_18_Adaptor",
+   "name": "Adaptor",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_Adaptor.TFT_Set18.png"
+  },
+  {
+   "id": "DA_18_ApexPredator",
+   "name": "Apex Predator",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_ApexPredator.TFT_Set18.png"
+  },
+  {
+   "id": "DA_18_Battlemage",
+   "name": "Monolith",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_Monolith.TFT_Set18.png"
+  },
+  {
+   "id": "DA_18_Blackthorn",
+   "name": "Blackthorn",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_OldGod.TFT_Set18.png"
+  },
+  {
+   "id": "DA_18_Blossom",
+   "name": "Blossom",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_Blossom.TFT_Set18.png"
+  },
+  {
+   "id": "DA_18_Brawler",
+   "name": "Brawler",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_Brawler.TFT_Set18.png"
+  },
+  {
+   "id": "DA_18_Caustic",
+   "name": "Caustic",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_Caustic.TFT_Set18.png"
+  },
+  {
+   "id": "DA_18_Coven",
+   "name": "Coven",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_Coven.TFT_Set18.png"
+  },
+  {
+   "id": "DA_18_Defender",
+   "name": "Defender",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_Defender.TFT_Set18.png"
+  },
+  {
+   "id": "DA_18_Eclipse",
+   "name": "Eclipse",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_Eclipse.TFT_Set18.png"
+  },
+  {
+   "id": "DA_18_Elderwood",
+   "name": "Elderwood",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_Elderwood.TFT_Set18.png"
+  },
+  {
+   "id": "DA_18_Executioner",
+   "name": "Executioner",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_Executioner.TFT_Set18.png"
+  },
+  {
+   "id": "DA_18_Fae",
+   "name": "Fae",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_Fae.TFT_Set18.png"
+  },
+  {
+   "id": "DA_18_Greenfather",
+   "name": "Greenfather",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_Greenfather.TFT_Set18.png"
+  },
+  {
+   "id": "DA_18_Hunter",
+   "name": "Hunter",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_Hunter.TFT_Set18.png"
+  },
+  {
+   "id": "DA_18_Inferno",
+   "name": "Inferno",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_Inferno.TFT_Set18.png"
+  },
+  {
+   "id": "DA_18_Invoker",
+   "name": "Invoker",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_Invoker.TFT_Set18.png"
+  },
+  {
+   "id": "DA_18_Lunar",
+   "name": "Lunar",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_Lunar.TFT_Set18.png"
+  },
+  {
+   "id": "DA_18_LuxUniqueTrait",
+   "name": "Avatar",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_Avatar.TFT_Set18.png"
+  },
+  {
+   "id": "DA_18_Maokai_UniqueTrait",
+   "name": "Old Growth",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_OldGrowth.TFT_Set18.png"
+  },
+  {
+   "id": "DA_18_Rapidfire",
+   "name": "Rapidfire",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_Rapidfire.TFT_Set18.png"
+  },
+  {
+   "id": "DA_18_Rival",
+   "name": "Rival",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_Rival.TFT_Set18.png"
+  },
+  {
+   "id": "DA_18_Slayer",
+   "name": "Ravager",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_Ravager.TFT_Set18.png"
+  },
+  {
+   "id": "DA_18_Solar",
+   "name": "Solar",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_Solar.TFT_Set18.png"
+  },
+  {
+   "id": "DA_18_Spellweaver",
+   "name": "Spellweaver",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_Spellweaver.TFT_Set18.png"
+  },
+  {
+   "id": "DA_18_Sprykin",
+   "name": "Sprykin",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_Sprykin.TFT_Set18.png"
+  },
+  {
+   "id": "DA_18_Summoner",
+   "name": "Summoner",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_Summoner.TFT_Set18.png"
+  },
+  {
+   "id": "DA_18_Vanguard",
+   "name": "Vanguard",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_Vanguard.TFT_Set18.png"
+  },
+  {
+   "id": "DA_18_ZyraUniqueTrait",
+   "name": "Thornmaiden",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_ZyraOrigin.TFT_Set18.png"
+  },
+  {
+   "id": "DA_AluneUniqueTrait18",
+   "name": "Attuned",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_Attuned.TFT_Set18.png"
+  },
+  {
+   "id": "DA_DravenUniqueTrait18",
+   "name": "Bounty Seeker",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_BountySeeker.TFT_Set18.png"
+  },
+  {
+   "id": "DA_Emerald18",
+   "name": "Emerald Aspect",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_EmeraldAspect.TFT_Set18.png"
+  },
+  {
+   "id": "DA_FloraFatalis18",
+   "name": "Flora Fatalis",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_FloraFatalis.TFT_Set18.png"
+  },
+  {
+   "id": "DA_Juggernaut18",
+   "name": "Juggernaut",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_Juggernaut.TFT_Set18.png"
+  },
+  {
+   "id": "DA_Primal18",
+   "name": "Primal",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_Primal.TFT_Set18.png"
+  },
+  {
+   "id": "DA_Riftbeast18",
+   "name": "Riftbeast",
+   "icon": "16.23.1/img/tft-trait/Trait_Icon_18_Riftbeast.TFT_Set18.png"
+  }
+ ],
+ "items": [
+  {
+   "id": "DA_18_EmblemBlackthorn",
+   "name": "Blackthorn Emblem",
+   "icon": "16.23.1/img/tft-item/DA_18_EmblemBlackthorn.png"
+  },
+  {
+   "id": "DA_18_EmblemBlossom",
+   "name": "Blossom Emblem",
+   "icon": "16.23.1/img/tft-item/DA_18_EmblemBlossom.png"
+  },
+  {
+   "id": "DA_18_EmblemBrawler",
+   "name": "Brawler Emblem",
+   "icon": "16.23.1/img/tft-item/DA_18_EmblemBrawler.png"
+  },
+  {
+   "id": "DA_18_EmblemCoven",
+   "name": "Coven Emblem",
+   "icon": "16.23.1/img/tft-item/DA_18_EmblemCoven.png"
+  },
+  {
+   "id": "DA_18_EmblemDefender",
+   "name": "Defender Emblem",
+   "icon": "16.23.1/img/tft-item/DA_18_EmblemDefender.png"
+  },
+  {
+   "id": "DA_18_EmblemElderwood",
+   "name": "Elderwood Emblem",
+   "icon": "16.23.1/img/tft-item/DA_18_EmblemElderwood.png"
+  },
+  {
+   "id": "DA_18_EmblemExecutioner",
+   "name": "Executioner Emblem",
+   "icon": "16.23.1/img/tft-item/DA_18_EmblemExecutioner.png"
+  },
+  {
+   "id": "DA_18_EmblemFae",
+   "name": "Fae Emblem",
+   "icon": "16.23.1/img/tft-item/DA_18_EmblemFae.png"
+  },
+  {
+   "id": "DA_18_EmblemFloraFatalis",
+   "name": "Flora Fatalis Emblem",
+   "icon": "16.23.1/img/tft-item/DA_18_EmblemFloraFatalis.png"
+  },
+  {
+   "id": "DA_18_EmblemFloraFatalisAugment",
+   "name": "Flora Fatalis Emblem",
+   "icon": "16.23.1/img/tft-item/DA_18_EmblemFloraFatalisAugment.png"
+  },
+  {
+   "id": "DA_18_EmblemHunter",
+   "name": "Hunter Emblem",
+   "icon": "16.23.1/img/tft-item/DA_18_EmblemHunter.png"
+  },
+  {
+   "id": "DA_18_EmblemInferno",
+   "name": "Inferno Emblem",
+   "icon": "16.23.1/img/tft-item/DA_18_EmblemInferno.png"
+  },
+  {
+   "id": "DA_18_EmblemInvoker",
+   "name": "Invoker Emblem",
+   "icon": "16.23.1/img/tft-item/DA_18_EmblemInvoker.png"
+  },
+  {
+   "id": "DA_18_EmblemJuggernaut",
+   "name": "Juggernaut Emblem",
+   "icon": "16.23.1/img/tft-item/DA_18_EmblemJuggernaut.png"
+  },
+  {
+   "id": "DA_18_EmblemLunar",
+   "name": "Lunar Emblem",
+   "icon": "16.23.1/img/tft-item/DA_18_EmblemLunar.png"
+  },
+  {
+   "id": "DA_18_EmblemPrimal",
+   "name": "Primal Emblem",
+   "icon": "16.23.1/img/tft-item/DA_18_EmblemPrimal.png"
+  },
+  {
+   "id": "DA_18_EmblemRapidfire",
+   "name": "Rapidfire Emblem",
+   "icon": "16.23.1/img/tft-item/DA_18_EmblemRapidfire.png"
+  },
+  {
+   "id": "DA_18_EmblemSlayer",
+   "name": "Ravager Emblem",
+   "icon": "16.23.1/img/tft-item/DA_18_EmblemSlayer.png"
+  },
+  {
+   "id": "DA_18_EmblemSpellweaver",
+   "name": "Spellweaver Emblem",
+   "icon": "16.23.1/img/tft-item/DA_18_EmblemSpellweaver.png"
+  },
+  {
+   "id": "DA_18_EmblemSprykin",
+   "name": "Sprykin Emblem",
+   "icon": "16.23.1/img/tft-item/DA_18_EmblemSprykin.png"
+  },
+  {
+   "id": "DA_18_EmblemVanguard",
+   "name": "Vanguard Emblem",
+   "icon": "16.23.1/img/tft-item/DA_18_EmblemVanguard.png"
+  },
+  {
+   "id": "DA_AbilityBooster18",
+   "name": "Ability Power Booster",
+   "icon": "16.23.1/img/tft-item/DA_AbilityBooster18.png"
+  },
+  {
+   "id": "DA_AdaptiveHelm",
+   "name": "Adaptive Helm",
+   "icon": "16.23.1/img/tft-item/DA_AdaptiveHelm.png"
+  },
+  {
+   "id": "DA_AdaptiveHelm_Radiant",
+   "name": "Radiant Adaptive Helm",
+   "icon": "16.23.1/img/tft-item/DA_AdaptiveHelm_Radiant.png"
+  },
+  {
+   "id": "DA_ArchangelsStaff",
+   "name": "Archangel's Staff",
+   "icon": "16.23.1/img/tft-item/DA_ArchangelsStaff.png"
+  },
+  {
+   "id": "DA_ArchangelsStaffRadiant",
+   "name": "Radiant Archangel's Staff",
+   "icon": "16.23.1/img/tft-item/DA_ArchangelsStaffRadiant.png"
+  },
+  {
+   "id": "DA_ArmorMRBooster18",
+   "name": "Armor and Magic Resist Booster",
+   "icon": "16.23.1/img/tft-item/DA_ArmorMRBooster18.png"
+  },
+  {
+   "id": "DA_Artifact_AegisOfDawn",
+   "name": "Aegis of Dawn",
+   "icon": "16.23.1/img/tft-item/DA_Artifact_AegisOfDawn.png"
+  },
+  {
+   "id": "DA_Artifact_AegisOfDusk",
+   "name": "Aegis of Dusk",
+   "icon": "16.23.1/img/tft-item/DA_Artifact_AegisOfDusk.png"
+  },
+  {
+   "id": "DA_Artifact_BlightingJewel",
+   "name": "Blighting Jewel",
+   "icon": "16.23.1/img/tft-item/DA_Artifact_BlightingJewel.png"
+  },
+  {
+   "id": "DA_Artifact_Dawncore",
+   "name": "Dawncore",
+   "icon": "16.23.1/img/tft-item/DA_Artifact_Dawncore.png"
+  },
+  {
+   "id": "DA_Artifact_EternalPact",
+   "name": "Eternal Pact",
+   "icon": "16.23.1/img/tft-item/DA_Artifact_EternalPact.png"
+  },
+  {
+   "id": "DA_Artifact_Fishbones",
+   "name": "Fishbones",
+   "icon": "16.23.1/img/tft-item/DA_Artifact_Fishbones.png"
+  },
+  {
+   "id": "DA_Artifact_ForbiddenIdol",
+   "name": "Forbidden Idol",
+   "icon": "16.23.1/img/tft-item/DA_Artifact_ForbiddenIdol.png"
+  },
+  {
+   "id": "DA_Artifact_GamblersBlade",
+   "name": "Gambler's Blade",
+   "icon": "16.23.1/img/tft-item/DA_Artifact_GamblersBlade.png"
+  },
+  {
+   "id": "DA_Artifact_GoldCollector",
+   "name": "Gold Collector",
+   "icon": "16.23.1/img/tft-item/DA_Artifact_GoldCollector.png"
+  },
+  {
+   "id": "DA_Artifact_HellfireHatchet",
+   "name": "Hellfire Hatchet",
+   "icon": "16.23.1/img/tft-item/DA_Artifact_HellfireHatchet.png"
+  },
+  {
+   "id": "DA_Artifact_HorizonFocus",
+   "name": "Horizon Focus",
+   "icon": "16.23.1/img/tft-item/DA_Artifact_HorizonFocus.png"
+  },
+  {
+   "id": "DA_Artifact_Hullcrusher",
+   "name": "Hullcrusher",
+   "icon": "16.23.1/img/tft-item/DA_Artifact_Hullcrusher.png"
+  },
+  {
+   "id": "DA_Artifact_InfinityForce",
+   "name": "Infinity Force",
+   "icon": "16.23.1/img/tft-item/DA_Artifact_InfinityForce.png"
+  },
+  {
+   "id": "DA_Artifact_LichBane",
+   "name": "Lich Bane",
+   "icon": "16.23.1/img/tft-item/DA_Artifact_LichBane.png"
+  },
+  {
+   "id": "DA_Artifact_LightshieldCrest",
+   "name": "Lightshield Crest",
+   "icon": "16.23.1/img/tft-item/DA_Artifact_LightshieldCrest.png"
+  },
+  {
+   "id": "DA_Artifact_LudensTempest",
+   "name": "Luden's Tempest",
+   "icon": "16.23.1/img/tft-item/DA_Artifact_LudensTempest.png"
+  },
+  {
+   "id": "DA_Artifact_Manazane",
+   "name": "Manazane",
+   "icon": "16.23.1/img/tft-item/DA_Artifact_Manazane.png"
+  },
+  {
+   "id": "DA_Artifact_Mittens",
+   "name": "Mittens",
+   "icon": "16.23.1/img/tft-item/DA_Artifact_Mittens.png"
+  },
+  {
+   "id": "DA_Artifact_MogulsMail",
+   "name": "Mogul's Mail",
+   "icon": "16.23.1/img/tft-item/DA_Artifact_MogulsMail.png"
+  },
+  {
+   "id": "DA_Artifact_NavoriFlickerblade",
+   "name": "Flickerblades",
+   "icon": "16.23.1/img/tft-item/DA_Artifact_NavoriFlickerblade.png"
+  },
+  {
+   "id": "DA_Artifact_RapidFireCannon",
+   "name": "Rapid Firecannon",
+   "icon": "16.23.1/img/tft-item/DA_Artifact_RapidFireCannon.png"
+  },
+  {
+   "id": "DA_Artifact_SeekersArmguard",
+   "name": "Seeker's Armguard",
+   "icon": "16.23.1/img/tft-item/DA_Artifact_SeekersArmguard.png"
+  },
+  {
+   "id": "DA_Artifact_SilvermereDawn",
+   "name": "Silvermere Dawn",
+   "icon": "16.23.1/img/tft-item/DA_Artifact_SilvermereDawn.png"
+  },
+  {
+   "id": "DA_Artifact_StatikkShiv",
+   "name": "Statikk Shiv",
+   "icon": "16.23.1/img/tft-item/DA_Artifact_StatikkShiv.png"
+  },
+  {
+   "id": "DA_Artifact_TheIndomitable",
+   "name": "The Indomitable",
+   "icon": "16.23.1/img/tft-item/DA_Artifact_TheIndomitable.png"
+  },
+  {
+   "id": "DA_Artifact_TitanicHydra",
+   "name": "Titanic Hydra",
+   "icon": "16.23.1/img/tft-item/DA_Artifact_TitanicHydra.png"
+  },
+  {
+   "id": "DA_Artifact_VoidGauntlet",
+   "name": "Void Gauntlet",
+   "icon": "16.23.1/img/tft-item/DA_Artifact_VoidGauntlet.png"
+  },
+  {
+   "id": "DA_Artifact_WitsEnd",
+   "name": "Wit's End",
+   "icon": "16.23.1/img/tft-item/DA_Artifact_WitsEnd.png"
+  },
+  {
+   "id": "DA_Artifact_ZhonyasParadox",
+   "name": "Zhonya's Paradox",
+   "icon": "16.23.1/img/tft-item/DA_Artifact_ZhonyasParadox.png"
+  },
+  {
+   "id": "DA_AttackBooster18",
+   "name": "Attack Damage Booster",
+   "icon": "16.23.1/img/tft-item/DA_AttackBooster18.png"
+  },
+  {
+   "id": "DA_BlastPotion18",
+   "name": "Blast Potion",
+   "icon": "16.23.1/img/tft-item/DA_BlastPotion18.png"
+  },
+  {
+   "id": "DA_BlastPotion18_Radiant",
+   "name": "Radiant Blast Potion",
+   "icon": "16.23.1/img/tft-item/DA_BlastPotion18_Radiant.png"
+  },
+  {
+   "id": "DA_Bloodthirster",
+   "name": "Bloodthirster",
+   "icon": "16.23.1/img/tft-item/DA_Bloodthirster.png"
+  },
+  {
+   "id": "DA_BloodthirsterRadiant",
+   "name": "Radiant Bloodthirster",
+   "icon": "16.23.1/img/tft-item/DA_BloodthirsterRadiant.png"
+  },
+  {
+   "id": "DA_BlueBuff",
+   "name": "Blue Buff",
+   "icon": "16.23.1/img/tft-item/DA_BlueBuff.png"
+  },
+  {
+   "id": "DA_BlueBuffRadiant",
+   "name": "Radiant Blue Buff",
+   "icon": "16.23.1/img/tft-item/DA_BlueBuffRadiant.png"
+  },
+  {
+   "id": "DA_BrambleVest",
+   "name": "Bramble Vest",
+   "icon": "16.23.1/img/tft-item/DA_BrambleVest.png"
+  },
+  {
+   "id": "DA_BrambleVestRadiant",
+   "name": "Radiant Bramble Vest",
+   "icon": "16.23.1/img/tft-item/DA_BrambleVestRadiant.png"
+  },
+  {
+   "id": "DA_Component_BFSword",
+   "name": "B.F. Sword",
+   "icon": "16.23.1/img/tft-item/DA_Component_BFSword.png"
+  },
+  {
+   "id": "DA_Component_ChainVest",
+   "name": "Chain Vest",
+   "icon": "16.23.1/img/tft-item/DA_Component_ChainVest.png"
+  },
+  {
+   "id": "DA_Component_FryingPan",
+   "name": "Frying Pan",
+   "icon": "16.23.1/img/tft-item/DA_Component_FryingPan.png"
+  },
+  {
+   "id": "DA_Component_GiantsBelt",
+   "name": "Giant's Belt",
+   "icon": "16.23.1/img/tft-item/DA_Component_GiantsBelt.png"
+  },
+  {
+   "id": "DA_Component_NeedlesslyLargeRod",
+   "name": "Needlessly Large Rod",
+   "icon": "16.23.1/img/tft-item/DA_Component_NeedlesslyLargeRod.png"
+  },
+  {
+   "id": "DA_Component_NegatronCloak",
+   "name": "Negatron Cloak",
+   "icon": "16.23.1/img/tft-item/DA_Component_NegatronCloak.png"
+  },
+  {
+   "id": "DA_Component_RecurveBow",
+   "name": "Recurve Bow",
+   "icon": "16.23.1/img/tft-item/DA_Component_RecurveBow.png"
+  },
+  {
+   "id": "DA_Component_SparringGloves",
+   "name": "Sparring Gloves",
+   "icon": "16.23.1/img/tft-item/DA_Component_SparringGloves.png"
+  },
+  {
+   "id": "DA_Component_Spatula",
+   "name": "Spatula",
+   "icon": "16.23.1/img/tft-item/DA_Component_Spatula.png"
+  },
+  {
+   "id": "DA_Component_TearOfTheGoddess",
+   "name": "Tear Of The Goddess",
+   "icon": "16.23.1/img/tft-item/DA_Component_TearOfTheGoddess.png"
+  },
+  {
+   "id": "DA_Consumable_ChampionDuplicator",
+   "name": "Champion Duplicator",
+   "icon": "16.23.1/img/tft-item/DA_Consumable_ChampionDuplicator.png"
+  },
+  {
+   "id": "DA_Consumable_GoldenItemRemover",
+   "name": "Golden Item Remover",
+   "icon": "16.23.1/img/tft-item/DA_Consumable_GoldenItemRemover.png"
+  },
+  {
+   "id": "DA_Consumable_ItemRemover",
+   "name": "Item Remover",
+   "icon": "16.23.1/img/tft-item/DA_Consumable_ItemRemover.png"
+  },
+  {
+   "id": "DA_Consumable_LesserChampionDuplicator",
+   "name": "Lesser Champion Duplicator",
+   "icon": "16.23.1/img/tft-item/DA_Consumable_LesserChampionDuplicator.png"
+  },
+  {
+   "id": "DA_Crownguard",
+   "name": "Crownguard",
+   "icon": "16.23.1/img/tft-item/DA_Crownguard.png"
+  },
+  {
+   "id": "DA_CrownguardRadiant",
+   "name": "Radiant Crownguard",
+   "icon": "16.23.1/img/tft-item/DA_CrownguardRadiant.png"
+  },
+  {
+   "id": "DA_Deathblade",
+   "name": "Deathblade",
+   "icon": "16.23.1/img/tft-item/DA_Deathblade.png"
+  },
+  {
+   "id": "DA_DeathbladeRadiant",
+   "name": "Radiant Deathblade",
+   "icon": "16.23.1/img/tft-item/DA_DeathbladeRadiant.png"
+  },
+  {
+   "id": "DA_DragonsClaw",
+   "name": "Dragon's Claw",
+   "icon": "16.23.1/img/tft-item/DA_DragonsClaw.png"
+  },
+  {
+   "id": "DA_DragonsClawRadiant",
+   "name": "Radiant Dragon's Claw",
+   "icon": "16.23.1/img/tft-item/DA_DragonsClawRadiant.png"
+  },
+  {
+   "id": "DA_EdgeOfNight",
+   "name": "Edge of Night",
+   "icon": "16.23.1/img/tft-item/DA_EdgeOfNight.png"
+  },
+  {
+   "id": "DA_EdgeOfNightRadiant",
+   "name": "Radiant Edge of Night",
+   "icon": "16.23.1/img/tft-item/DA_EdgeOfNightRadiant.png"
+  },
+  {
+   "id": "DA_Evenshroud",
+   "name": "Evenshroud",
+   "icon": "16.23.1/img/tft-item/DA_Evenshroud.png"
+  },
+  {
+   "id": "DA_EvenshroudRadiant",
+   "name": "Radiant Evenshroud",
+   "icon": "16.23.1/img/tft-item/DA_EvenshroudRadiant.png"
+  },
+  {
+   "id": "DA_GargoyleStoneplate",
+   "name": "Gargoyle Stoneplate",
+   "icon": "16.23.1/img/tft-item/DA_GargoyleStoneplate.png"
+  },
+  {
+   "id": "DA_GargoyleStoneplate_Radiant",
+   "name": "Radiant Gargoyle Stoneplate",
+   "icon": "16.23.1/img/tft-item/DA_GargoyleStoneplate_Radiant.png"
+  },
+  {
+   "id": "DA_GiantSlayer",
+   "name": "Giant Slayer",
+   "icon": "16.23.1/img/tft-item/DA_GiantSlayer.png"
+  },
+  {
+   "id": "DA_GiantSlayer_Radiant",
+   "name": "Radiant Giant Slayer",
+   "icon": "16.23.1/img/tft-item/DA_GiantSlayer_Radiant.png"
+  },
+  {
+   "id": "DA_GuinsoosRageblade",
+   "name": "Guinsoo's Rageblade",
+   "icon": "16.23.1/img/tft-item/DA_GuinsoosRageblade.png"
+  },
+  {
+   "id": "DA_GuinsoosRagebladeRadiant",
+   "name": "Radiant Guinsoo's Rageblade",
+   "icon": "16.23.1/img/tft-item/DA_GuinsoosRagebladeRadiant.png"
+  },
+  {
+   "id": "DA_HandOfJustice",
+   "name": "Hand Of Justice",
+   "icon": "16.23.1/img/tft-item/DA_HandOfJustice.png"
+  },
+  {
+   "id": "DA_HandOfJusticeRadiant",
+   "name": "Radiant Hand of Justice",
+   "icon": "16.23.1/img/tft-item/DA_HandOfJusticeRadiant.png"
+  },
+  {
+   "id": "DA_HealthBooster18",
+   "name": "Health Booster",
+   "icon": "16.23.1/img/tft-item/DA_HealthBooster18.png"
+  },
+  {
+   "id": "DA_HealthPotion18",
+   "name": "Health Potion",
+   "icon": "16.23.1/img/tft-item/DA_HealthPotion18.png"
+  },
+  {
+   "id": "DA_HealthPotion18_Radiant",
+   "name": "Radiant Health Potion",
+   "icon": "16.23.1/img/tft-item/DA_HealthPotion18_Radiant.png"
+  },
+  {
+   "id": "DA_HextechGunblade",
+   "name": "Hextech Gunblade",
+   "icon": "16.23.1/img/tft-item/DA_HextechGunblade.png"
+  },
+  {
+   "id": "DA_HextechGunbladeRadiant",
+   "name": "Radiant Hextech Gunblade",
+   "icon": "16.23.1/img/tft-item/DA_HextechGunbladeRadiant.png"
+  },
+  {
+   "id": "DA_InfinityEdge",
+   "name": "Infinity Edge",
+   "icon": "16.23.1/img/tft-item/DA_InfinityEdge.png"
+  },
+  {
+   "id": "DA_InfinityEdgeRadiant",
+   "name": "Radiant Infinity Edge",
+   "icon": "16.23.1/img/tft-item/DA_InfinityEdgeRadiant.png"
+  },
+  {
+   "id": "DA_IonicSpark",
+   "name": "Ionic Spark",
+   "icon": "16.23.1/img/tft-item/DA_IonicSpark.png"
+  },
+  {
+   "id": "DA_IonicSparkRadiant",
+   "name": "Radiant Ionic Spark",
+   "icon": "16.23.1/img/tft-item/DA_IonicSparkRadiant.png"
+  },
+  {
+   "id": "DA_Item_Artifact_TalismanOfAscension",
+   "name": "Talisman of Ascension",
+   "icon": "16.23.1/img/tft-item/DA_Item_Artifact_TalismanOfAscension.png"
+  },
+  {
+   "id": "DA_JeweledGauntlet",
+   "name": "Jeweled Gauntlet",
+   "icon": "16.23.1/img/tft-item/DA_JeweledGauntlet.png"
+  },
+  {
+   "id": "DA_JeweledGauntletRadiant",
+   "name": "Radiant Jeweled Gauntlet",
+   "icon": "16.23.1/img/tft-item/DA_JeweledGauntletRadiant.png"
+  },
+  {
+   "id": "DA_KrakensFury",
+   "name": "Kraken's Fury",
+   "icon": "16.23.1/img/tft-item/DA_KrakensFury.png"
+  },
+  {
+   "id": "DA_KrakensFury_Radiant",
+   "name": "Radiant Kraken's Fury",
+   "icon": "16.23.1/img/tft-item/DA_KrakensFury_Radiant.png"
+  },
+  {
+   "id": "DA_LastWhisper",
+   "name": "Last Whisper",
+   "icon": "16.23.1/img/tft-item/DA_LastWhisper.png"
+  },
+  {
+   "id": "DA_LastWhisperRadiant",
+   "name": "Radiant Last Whisper",
+   "icon": "16.23.1/img/tft-item/DA_LastWhisperRadiant.png"
+  },
+  {
+   "id": "DA_LuckyItemChest",
+   "name": "Lucky Item Chest",
+   "icon": "16.23.1/img/tft-item/DA_LuckyItemChest.png"
+  },
+  {
+   "id": "DA_ManaPotion18",
+   "name": "Mana Potion",
+   "icon": "16.23.1/img/tft-item/DA_ManaPotion18.png"
+  },
+  {
+   "id": "DA_ManaPotion18_Radiant",
+   "name": "Radiant Mana Potion",
+   "icon": "16.23.1/img/tft-item/DA_ManaPotion18_Radiant.png"
+  },
+  {
+   "id": "DA_ManaRegenBooster18",
+   "name": "Mana Regen Booster",
+   "icon": "16.23.1/img/tft-item/DA_ManaRegenBooster18.png"
+  },
+  {
+   "id": "DA_MasterworkUpgrade",
+   "name": "Masterwork Upgrade",
+   "icon": "16.23.1/img/tft-item/DA_MasterworkUpgrade.png"
+  },
+  {
+   "id": "DA_Morellonomicon",
+   "name": "Morellonomicon",
+   "icon": "16.23.1/img/tft-item/DA_Morellonomicon.png"
+  },
+  {
+   "id": "DA_MorellonomiconRadiant",
+   "name": "Radiant Morellonomicon",
+   "icon": "16.23.1/img/tft-item/DA_MorellonomiconRadiant.png"
+  },
+  {
+   "id": "DA_NashorsTooth",
+   "name": "Nashor's Tooth",
+   "icon": "16.23.1/img/tft-item/DA_NashorsTooth.png"
+  },
+  {
+   "id": "DA_NashorsToothRadiant",
+   "name": "Radiant Nashor's Tooth",
+   "icon": "16.23.1/img/tft-item/DA_NashorsToothRadiant.png"
+  },
+  {
+   "id": "DA_ProtectorsVow",
+   "name": "Protector's Vow",
+   "icon": "16.23.1/img/tft-item/DA_ProtectorsVow.png"
+  },
+  {
+   "id": "DA_ProtectorsVowRadiant",
+   "name": "Radiant Protector's Vow",
+   "icon": "16.23.1/img/tft-item/DA_ProtectorsVowRadiant.png"
+  },
+  {
+   "id": "DA_Quicksilver",
+   "name": "Quicksilver",
+   "icon": "16.23.1/img/tft-item/DA_Quicksilver.png"
+  },
+  {
+   "id": "DA_QuicksilverRadiant",
+   "name": "Radiant Quicksilver",
+   "icon": "16.23.1/img/tft-item/DA_QuicksilverRadiant.png"
+  },
+  {
+   "id": "DA_RabadonsDeathcap",
+   "name": "Rabadon's Deathcap",
+   "icon": "16.23.1/img/tft-item/DA_RabadonsDeathcap.png"
+  },
+  {
+   "id": "DA_RabadonsDeathcap_Radiant",
+   "name": "Radiant Rabadon's Deathcap",
+   "icon": "16.23.1/img/tft-item/DA_RabadonsDeathcap_Radiant.png"
+  },
+  {
+   "id": "DA_RadiantLuckyItemChest",
+   "name": "Radiant Lucky Item Chest",
+   "icon": "16.23.1/img/tft-item/DA_RadiantLuckyItemChest.png"
+  },
+  {
+   "id": "DA_RedBuff",
+   "name": "Red Buff",
+   "icon": "16.23.1/img/tft-item/DA_RedBuff.png"
+  },
+  {
+   "id": "DA_RedBuffRadiant",
+   "name": "Radiant Red Buff",
+   "icon": "16.23.1/img/tft-item/DA_RedBuffRadiant.png"
+  },
+  {
+   "id": "DA_Reforger",
+   "name": "Reforger",
+   "icon": "16.23.1/img/tft-item/DA_Reforger.png"
+  },
+  {
+   "id": "DA_SpearOfShojin",
+   "name": "Spear of Shojin",
+   "icon": "16.23.1/img/tft-item/DA_SpearOfShojin.png"
+  },
+  {
+   "id": "DA_SpearOfShojinRadiant",
+   "name": "Radiant Spear of Shojin",
+   "icon": "16.23.1/img/tft-item/DA_SpearOfShojinRadiant.png"
+  },
+  {
+   "id": "DA_SpeedBooster18",
+   "name": "Attack Speed Booster",
+   "icon": "16.23.1/img/tft-item/DA_SpeedBooster18.png"
+  },
+  {
+   "id": "DA_SpiritVisage",
+   "name": "Spirit Visage",
+   "icon": "16.23.1/img/tft-item/DA_SpiritVisage.png"
+  },
+  {
+   "id": "DA_SpiritVisage_Radiant",
+   "name": "Radiant Spirit Visage",
+   "icon": "16.23.1/img/tft-item/DA_SpiritVisage_Radiant.png"
+  },
+  {
+   "id": "DA_SteadfastHeart",
+   "name": "Steadfast Heart",
+   "icon": "16.23.1/img/tft-item/DA_SteadfastHeart.png"
+  },
+  {
+   "id": "DA_SteadfastHeartRadiant",
+   "name": "Radiant Steadfast Heart",
+   "icon": "16.23.1/img/tft-item/DA_SteadfastHeartRadiant.png"
+  },
+  {
+   "id": "DA_SteraksGage",
+   "name": "Sterak's Gage",
+   "icon": "16.23.1/img/tft-item/DA_SteraksGage.png"
+  },
+  {
+   "id": "DA_SteraksGageRadiant",
+   "name": "Radiant Sterak's Gage",
+   "icon": "16.23.1/img/tft-item/DA_SteraksGageRadiant.png"
+  },
+  {
+   "id": "DA_StrikersFlail",
+   "name": "Striker's Flail",
+   "icon": "16.23.1/img/tft-item/DA_StrikersFlail.png"
+  },
+  {
+   "id": "DA_StrikersFlailRadiant",
+   "name": "Radiant Striker's Flail",
+   "icon": "16.23.1/img/tft-item/DA_StrikersFlailRadiant.png"
+  },
+  {
+   "id": "DA_SunfireCape",
+   "name": "Sunfire Cape",
+   "icon": "16.23.1/img/tft-item/DA_SunfireCape.png"
+  },
+  {
+   "id": "DA_SunfireCape_Radiant",
+   "name": "Radiant Sunfire Cape",
+   "icon": "16.23.1/img/tft-item/DA_SunfireCape_Radiant.png"
+  },
+  {
+   "id": "DA_TacticiansCape",
+   "name": "Tactician's Cape",
+   "icon": "16.23.1/img/tft-item/DA_TacticiansCape.png"
+  },
+  {
+   "id": "DA_TacticiansCrown",
+   "name": "Tacticians Crown",
+   "icon": "16.23.1/img/tft-item/DA_TacticiansCrown.png"
+  },
+  {
+   "id": "DA_TacticiansShield",
+   "name": "Tacticians Shield",
+   "icon": "16.23.1/img/tft-item/DA_TacticiansShield.png"
+  },
+  {
+   "id": "DA_ThiefsGloves",
+   "name": "Thief's Gloves",
+   "icon": "16.23.1/img/tft-item/DA_ThiefsGloves.png"
+  },
+  {
+   "id": "DA_ThiefsGlovesRadiant",
+   "name": "Radiant Thief's Gloves",
+   "icon": "16.23.1/img/tft-item/DA_ThiefsGlovesRadiant.png"
+  },
+  {
+   "id": "DA_TitansResolve",
+   "name": "Titan's Resolve",
+   "icon": "16.23.1/img/tft-item/DA_TitansResolve.png"
+  },
+  {
+   "id": "DA_TitansResolve_Radiant",
+   "name": "Radiant Titan's Resolve",
+   "icon": "16.23.1/img/tft-item/DA_TitansResolve_Radiant.png"
+  },
+  {
+   "id": "DA_VoidStaff",
+   "name": "Void Staff",
+   "icon": "16.23.1/img/tft-item/DA_VoidStaff.png"
+  },
+  {
+   "id": "DA_VoidStaffRadiant",
+   "name": "Radiant Void Staff",
+   "icon": "16.23.1/img/tft-item/DA_VoidStaffRadiant.png"
+  },
+  {
+   "id": "DA_WarmogsArmor",
+   "name": "Warmog's Armor",
+   "icon": "16.23.1/img/tft-item/DA_WarmogsArmor.png"
+  },
+  {
+   "id": "DA_WarmogsArmorRadiant",
+   "name": "Radiant Warmog's Armor",
+   "icon": "16.23.1/img/tft-item/DA_WarmogsArmorRadiant.png"
+  }
+ ],
+ "augments": [
+  {
+   "id": "DA_18_BlossomTraitAugment",
+   "name": "Blossom's Call",
+   "icon": "16.23.1/img/tft-augment/Missing-T2.png",
+   "description": "When you buy a Wisp, gain a random Blossom champion based on the Wisp's cost. Gain a Yunara, a Yorick, and a Karma."
+  },
+  {
+   "id": "DA_18_CaretakersAlly",
+   "name": "Caretaker's Ally",
+   "icon": "16.23.1/img/tft-augment/Caretaker_s-Chosen-I.png",
+   "description": "Gain a random 2-cost champion now. Gain the same one again every time you level up.<br><br><rules>Champion: 0</rules>"
+  },
+  {
+   "id": "DA_18_CovenTraitAugment",
+   "name": "Coven Acolyte",
+   "icon": "16.23.1/img/tft-augment/Missing-T2.png",
+   "description": "When you choose to continue gathering Coven essence, heal 2 Tactician health. Gain a Camille, an Elise, and a Caitlyn."
+  },
+  {
+   "id": "DA_18_CovenTraitAugment_LootToAP",
+   "name": "Dark Ritual",
+   "icon": "16.23.1/img/tft-augment/Missing-T2.png",
+   "description": "Converting Coven Essence to rewards grants Coven champions Ability Power instead of loot. Gain a Camille, an Elise, and a Caitlyn."
+  },
+  {
+   "id": "DA_18_DuoQueue",
+   "name": "Duo Queue",
+   "icon": "16.23.1/img/tft-augment/DuoQueue_II.png",
+   "description": "Gain 2 random 5-cost champions and 2 copies of a random component."
+  },
+  {
+   "id": "DA_18_ElderwoodTraitAugment",
+   "name": "Nature's Shelter",
+   "icon": "16.23.1/img/tft-augment/Missing-T2.png",
+   "description": "Champions that start combat adjacent to an Elderwood plant gain 15% Attack Speed and heal 2% of their maximum Health every 2 seconds. Gain an Alistar, an Ornn, and a Xayah."
+  },
+  {
+   "id": "DA_18_FOURcing",
+   "name": "FOURcing",
+   "icon": "16.23.1/img/tft-augment/Missing-T2.png",
+   "description": "Gain a random 4-cost champion. For each item equipped to that champion, your team gains 100 health."
+  },
+  {
+   "id": "DA_18_FaeTraitAugment",
+   "name": "Embiggen",
+   "icon": "16.23.1/img/tft-augment/Missing-T2.png",
+   "description": "Fae pixies are now larger and grant 35% more Attack Damage and Ability Power. Fae champions gain 18% Attack Damage and Ability Power immediately. Gain a Xayah and a Rakan."
+  },
+  {
+   "id": "DA_18_FloraFatalisAugment",
+   "name": "Consuming Flora",
+   "icon": "16.23.1/img/tft-augment/Missing-T2.png",
+   "description": "Gain a Flora Fatalis emblem. The champion holding the emblem gains 70% increased benefits from Flora Fatalis. Gain 3 gold."
+  },
+  {
+   "id": "DA_18_InfernoTraitAugment",
+   "name": "Flame On",
+   "icon": "16.23.1/img/tft-augment/Missing-T1.png",
+   "description": "Your 1 and 2-cost Inferno champions gain 0.2 Attack Damage and Ability Power. The one who did the most damage last combat gains double. Gain a Varus and an Akali."
+  },
+  {
+   "id": "DA_18_LunarTraitAugment",
+   "name": "Sun and Moon",
+   "icon": "16.23.1/img/tft-augment/Missing-T2.png",
+   "description": "Your Lunar champions gain 100 Health and 8% Damage Amp for each unique Solar champion fielded. Gain a Leona, a Kayle, and a Diana."
+  },
+  {
+   "id": "DA_18_LunarTraitAugmentPlus",
+   "name": "Sun and Moon+",
+   "icon": "16.23.1/img/tft-augment/Missing-T2.png",
+   "description": "Your Lunar champions gain 100 Health and 8% Damage Amp for each unique Solar champion fielded. Gain a Leona, a Kayle, and an Aphelios."
+  },
+  {
+   "id": "DA_18_LuxAugmentII",
+   "name": "Master of All Origins",
+   "icon": "16.23.1/img/tft-augment/Missing-T3.png",
+   "description": "Open an armory and choose one of  3 traits. Gain a Lux with that trait and a Spear of Shojin.<br><br><dim>Traits on your board are more likely to appear in the armory. Lux provides +2 to her chosen trait</dim>"
+  },
+  {
+   "id": "DA_18_OnesTwosThree",
+   "name": "Ones Two Three",
+   "icon": "16.23.1/img/tft-augment/Missing-T1.png",
+   "description": "Gain 2 1-cost champions, 1 2-cost champion, and 1 3-cost champion."
+  },
+  {
+   "id": "DA_18_PrimalAugmentPlus_Nidalee",
+   "name": "Beast Within+",
+   "icon": "16.23.1/img/tft-augment/Missing-T2.png",
+   "description": "Primal grants an additional Blessing. Gain a Vi and a Nidalee."
+  },
+  {
+   "id": "DA_18_PrimalAugmentPlus_Sivir",
+   "name": "Beast Within+",
+   "icon": "16.23.1/img/tft-augment/Missing-T2.png",
+   "description": "Primal grants an additional Blessing. Gain a Vi and a Sivir."
+  },
+  {
+   "id": "DA_18_PrimalAugment_Nidalee",
+   "name": "Beast Within",
+   "icon": "16.23.1/img/tft-augment/Missing-T2.png",
+   "description": "Primal grants an additional Blessing. Gain a Vi now and a Nidalee after 3 rounds."
+  },
+  {
+   "id": "DA_18_PrimalAugment_Sivir",
+   "name": "Beast Within",
+   "icon": "16.23.1/img/tft-augment/Missing-T2.png",
+   "description": "Primal grants an additional Blessing.  Gain a Vi now and a Sivir after 3 rounds."
+  },
+  {
+   "id": "DA_18_ResidualMagic",
+   "name": "Residual Magic",
+   "icon": "16.23.1/img/tft-augment/Missing-T1.png",
+   "description": "Your team gains 60 Health. Each time you purchase a Wisp, increase this by 10."
+  },
+  {
+   "id": "DA_18_ResidualMagicPlus",
+   "name": "Residual Magic +",
+   "icon": "16.23.1/img/tft-augment/Missing-T1.png",
+   "description": "Your team gains 75 Health. Each time you purchase a Wisp, increase this by 10."
+  },
+  {
+   "id": "DA_18_ResidualMagicPlusPlus",
+   "name": "Residual Magic ++",
+   "icon": "16.23.1/img/tft-augment/Missing-T1.png",
+   "description": "Your team gains 90 Health. Each time you purchase a Wisp, increase this by 10."
+  },
+  {
+   "id": "DA_18_RiftbeastTraitAugment",
+   "name": "Omega Riftbeast",
+   "icon": "16.23.1/img/tft-augment/Missing-T2.png",
+   "description": "You can now choose a second Alpha Riftbeast. Alpha Riftbeasts gain 8% max Health and 8% Attack Speed. Gain a Scuttlecrab, a Cinderling, and a Pebbles."
+  },
+  {
+   "id": "DA_18_RivalsAugment",
+   "name": "Unrivaled",
+   "icon": "16.23.1/img/tft-augment/Missing-T2.png",
+   "description": "You can field Rengar and Kha'Zix together with no penalties, and they gain bonuses when the other casts. Gain a Rengar and a Kha'Zix."
+  },
+  {
+   "id": "DA_18_SolarTraitAugment",
+   "name": "Chosen of the Sun",
+   "icon": "16.23.1/img/tft-augment/Missing-T1.png",
+   "description": "Gain a Leona, a Kayle, and a Sejuani. Leona gains 70 permanent max Health each round, increased by 10 for each unique 3-star champion fielded."
+  },
+  {
+   "id": "DA_18_SprykinAugment",
+   "name": "Small Furry Friend",
+   "icon": "16.23.1/img/tft-augment/Missing-T2.png",
+   "description": "While Sprykin is active, gain a second BFF summon that is 45% as powerful. Gain a Teemo, a Veigar, and a Kobuko."
+  },
+  {
+   "id": "DA_18_WeightTheWorth",
+   "name": "Weight The Worth",
+   "icon": "16.23.1/img/tft-augment/Missing-T2.png",
+   "description": "The first time you 3-star a champion, gain a copy of them each round for the rest of the game. 3-starring the same champion again grants additional copies. Gain a Lesser Champion Duplicator."
+  },
+  {
+   "id": "DA_18_WispRebatePlus",
+   "name": "Wisp Rebate",
+   "icon": "16.23.1/img/tft-augment/Missing-T1.png",
+   "description": "Each time you purchase a Wisp, gain 2 gold. Gain 4 gold now."
+  },
+  {
+   "id": "DA_18_WispRebatePlusPlus",
+   "name": "Wisp Rebate+",
+   "icon": "16.23.1/img/tft-augment/Missing-T1.png",
+   "description": "Each time you purchase a Wisp, gain 2 gold. Gain 8 gold now."
+  },
+  {
+   "id": "DA_AdvancedLoan",
+   "name": "Advanced Loan",
+   "icon": "16.23.1/img/tft-augment/AdvancedLoan_II.png",
+   "description": "Gain 20 Gold. Your next augment is one tier lower."
+  },
+  {
+   "id": "DA_AdvancedLoanPlus",
+   "name": "Advanced Loan+",
+   "icon": "16.23.1/img/tft-augment/AdvancedLoan_II.png",
+   "description": "Gain 33 Gold. Your next augment is one tier lower."
+  },
+  {
+   "id": "DA_ArcaneViktory",
+   "name": "Arcane Viktor-y",
+   "icon": "16.23.1/img/tft-augment/ArcaneViktory_II.png",
+   "description": "After 8 seconds of combat, stun the enemy team for 1.5 seconds. Repeat this after 18 seconds of combat.<br><br><rules>TFT Macao Open, 2024</rules>"
+  },
+  {
+   "id": "DA_Ascension",
+   "name": "Ascension",
+   "icon": "16.23.1/img/tft-augment/Ascension2.png",
+   "description": "After 12 seconds of combat, your units gain 35% Damage Amp."
+  },
+  {
+   "id": "DA_AugmentedPower",
+   "name": "Augmented Power",
+   "icon": "16.23.1/img/tft-augment/PowerUp_I.png",
+   "description": "Your next augment is one tier higher."
+  },
+  {
+   "id": "DA_BacklineBlueprint",
+   "name": "Backline Blueprint",
+   "icon": "16.23.1/img/tft-augment/BacklineBlueprint_II.png",
+   "description": "Gain a 3-cost non-Tank champion and an Emblem that matches their class."
+  },
+  {
+   "id": "DA_BackupBows",
+   "name": "Backup Bows",
+   "icon": "16.23.1/img/tft-augment/RecurveWrecker_I.png",
+   "description": "Gain a Recurve Bow. After your champions attack 1000 times, get 2 more."
+  },
+  {
+   "id": "DA_BandOfThieves",
+   "name": "Band of Thieves",
+   "icon": "16.23.1/img/tft-augment/BandThieves1.png",
+   "description": "Gain 1 Thief's Gloves."
+  },
+  {
+   "id": "DA_BandOfThievesII",
+   "name": "Band of Thieves II",
+   "icon": "16.23.1/img/tft-augment/BandThieves3.png",
+   "description": "Gain 2 Thief's Gloves. After 5 player combats, gain another."
+  },
+  {
+   "id": "DA_BandOfThievesIIPlus",
+   "name": "Band of Thieves II+",
+   "icon": "16.23.1/img/tft-augment/BandThieves3.png",
+   "description": "Gain 2 Thief's Gloves. After 5 player combats, gain another."
+  },
+  {
+   "id": "DA_BandOfThievesIIPlusPlus",
+   "name": "Band of Thieves II++",
+   "icon": "16.23.1/img/tft-augment/BandThieves3.png",
+   "description": "Gain 2 Thief's Gloves. After 3 player combats, gain another."
+  },
+  {
+   "id": "DA_BaronsLair",
+   "name": "Baron's Lair",
+   "icon": "16.23.1/img/tft-augment/TheBaronsLair_III.png",
+   "description": "Gain a random Tank item. After 8 seconds of combat, your team gains 4% bonus Attack Damage and Ability Power every second for the rest of combat.<br><br><rules>TFT Paris Open, 2025</rules>"
+  },
+  {
+   "id": "DA_BeltOverflow",
+   "name": "Belt Overflow",
+   "icon": "16.23.1/img/tft-augment/BeltOverflow_III.png",
+   "description": "Gain 4 Giant's Belts. Your Giant's Belts grant +85 bonus Health."
+  },
+  {
+   "id": "DA_BigGrabBag",
+   "name": "Big Grab Bag",
+   "icon": "16.23.1/img/tft-augment/Grab-Bag-II.png",
+   "description": "Gain 3 random components, 2 gold, and 1 Reforger."
+  },
+  {
+   "id": "DA_BirthdayPresent",
+   "name": "Birthday Present",
+   "icon": "16.23.1/img/tft-augment/Golden-Gifts-III.png",
+   "description": "Gain a 2-star champion and 1 gold each time you level up. The champion's cost tier is your level minus 4 (max: 5-cost)."
+  },
+  {
+   "id": "DA_BirthdayReunion",
+   "name": "Birthday Reunion",
+   "icon": "16.23.1/img/tft-augment/BirthdayReunion_II.png",
+   "description": "Gain a random 2-star 2-cost champion. At Level 6, gain a random item component. At Level 9, gain a random 2-star 5-cost champion.<br><br><rules>Inkborn Fables Tactician's Crown, 2024</rules>"
+  },
+  {
+   "id": "DA_BlackthornTraitAugment",
+   "name": "Item Extraction",
+   "icon": "16.23.1/img/tft-augment/Missing-T2.png",
+   "description": "The first 3 times you sacrifice a champion in the Blackthorn hex, gain a copy of a random component they're holding. Gain an Azir and a Rek'Sai."
+  },
+  {
+   "id": "DA_BodyguardTraining",
+   "name": "Bodyguard Training",
+   "icon": "16.23.1/img/tft-augment/BodyguardsTraining_II.png",
+   "description": "Allies gain 15 Armor and Magic Resist, increased by 2 per player level.<br><br><rules>Gizmos & Gadgets Championship, 2022</rules>"
+  },
+  {
+   "id": "DA_BonusGift",
+   "name": "Bonus Gifts",
+   "icon": "16.23.1/img/tft-augment/Missing-T2.png",
+   "description": "Whenever you open a loot orb, you have a 25% chance to gain a gray loot orb. Gain 1 gray loot orbs."
+  },
+  {
+   "id": "DA_BonusGiftPlus",
+   "name": "Bonus Gifts+",
+   "icon": "16.23.1/img/tft-augment/Missing-T2.png",
+   "description": "Whenever you open a loot orb, you have a 25% chance to gain a gray loot orb. Gain 2 gray loot orbs."
+  },
+  {
+   "id": "DA_BoosterPack",
+   "name": "Booster Pack",
+   "icon": "16.23.1/img/tft-augment/BoosterPack1_II.png",
+   "description": "Gain 12 gold of random champions. (At least one 3-cost guaranteed!)"
+  },
+  {
+   "id": "DA_BoosterPackPlus",
+   "name": "Booster Pack+",
+   "icon": "16.23.1/img/tft-augment/BoosterPack1_II.png",
+   "description": "Gain 18 gold of random champions. (At least one 4-cost guaranteed!)"
+  },
+  {
+   "id": "DA_BoosterPackPlusPlus",
+   "name": "Booster Pack++",
+   "icon": "16.23.1/img/tft-augment/BoosterPack1_II.png",
+   "description": "Gain 26 gold of random champions. (At least one 5-cost guaranteed!)"
+  },
+  {
+   "id": "DA_BoxingLessons",
+   "name": "Boxing Lessons",
+   "icon": "16.23.1/img/tft-augment/BoxingLessons_I.png",
+   "description": "Your team gains 30 Health for each champion that starts combat in the front row."
+  },
+  {
+   "id": "DA_BranchingOut",
+   "name": "Branching Out",
+   "icon": "16.23.1/img/tft-augment/Branching-Out-I.png",
+   "description": "Gain a random Emblem."
+  },
+  {
+   "id": "DA_BranchingOutPlus",
+   "name": "Branching Out+",
+   "icon": "16.23.1/img/tft-augment/Branching-Out-I.png",
+   "description": "Gain a random Emblem and a Reforger."
+  },
+  {
+   "id": "DA_BronzeForLifeI",
+   "name": "Bronze For Life I",
+   "icon": "16.23.1/img/tft-augment/BronzeForLife_II.png",
+   "description": "Your team gains 2.5% Damage Amp for each Bronze-tier trait."
+  },
+  {
+   "id": "DA_BronzeForLifeII",
+   "name": "Bronze For Life II",
+   "icon": "16.23.1/img/tft-augment/BronzeForLife_III.png",
+   "description": "Your team gains 2.5% Damage Amp and 2.5 Armor and Magic Resist for each Bronze-tier trait."
+  },
+  {
+   "id": "DA_BuildABud",
+   "name": "Build A Bud",
+   "icon": "16.23.1/img/tft-augment/ConstructaCompanion_III.png",
+   "description": "Gain a random 3-star 1-cost champion. Gain 9 gold."
+  },
+  {
+   "id": "DA_BuriedTreasuresIII",
+   "name": "Buried Treasures III",
+   "icon": "16.23.1/img/tft-augment/Buried-Treasures-III.png",
+   "description": "Gain a random item component now and at the start of the next 6 rounds."
+  },
+  {
+   "id": "DA_CalculatedLoss",
+   "name": "Calculated Loss",
+   "icon": "16.23.1/img/tft-augment/CalculatedLoss2.png",
+   "description": "After losing your combat, gain 2 gold and a free Shop reroll."
+  },
+  {
+   "id": "DA_CallToChaos",
+   "name": "Call To Chaos",
+   "icon": "16.23.1/img/tft-augment/CallToChaos_III.png",
+   "description": "Gain a powerful and random reward."
+  },
+  {
+   "id": "DA_CalledShot",
+   "name": "Called Shot",
+   "icon": "16.23.1/img/tft-augment/CalledShot_I.png",
+   "description": "Set your win streak to +4. Gain 4 gold."
+  },
+  {
+   "id": "DA_CapitalGainsI",
+   "name": "Capital Gains I",
+   "icon": "16.23.1/img/tft-augment/Missing-T1.png",
+   "description": "Store gold equal to the interest you earn. On 3-3, gain gold equal to 100% of the stored gold. Gain 1 gold now."
+  },
+  {
+   "id": "DA_CapitalGainsII",
+   "name": "Capital Gains II",
+   "icon": "16.23.1/img/tft-augment/Missing-T2.png",
+   "description": "Store gold equal to the interest you earn. On 3-3, gain gold equal to 125% of the stored gold. Gain 3 gold now."
+  },
+  {
+   "id": "DA_CaretakersFavor",
+   "name": "Caretaker's Favor",
+   "icon": "16.23.1/img/tft-augment/Caretaker_s-Chosen-II.png",
+   "description": "Gain a component anvil when you reach level 5, 6, 7, and 8.<br><br><rules>Component anvils offer 4 choices.</rules>"
+  },
+  {
+   "id": "DA_CarveAPath",
+   "name": "Carve a Path",
+   "icon": "16.23.1/img/tft-augment/CarveAPath_I.png",
+   "description": "Gain a B.F. Sword. After your champions deal 65000 physical damage, gain 2 more."
+  },
+  {
+   "id": "DA_CelestialBlessingI",
+   "name": "Celestial Blessing I",
+   "icon": "16.23.1/img/tft-augment/CelestialBlessing1.png",
+   "description": "Your team gains 12% Omnivamp. Excess healing is converted to a shield up to 200 Health."
+  },
+  {
+   "id": "DA_CelestialBlessingII",
+   "name": "Celestial Blessing II",
+   "icon": "16.23.1/img/tft-augment/CelestialBlessing2.png",
+   "description": "Your team gains 18% Omnivamp. Excess healing is converted to a shield up to 400 Health."
+  },
+  {
+   "id": "DA_CelestialBlessingIII",
+   "name": "Celestial Blessing III",
+   "icon": "16.23.1/img/tft-augment/CelestialBlessing3.png",
+   "description": "Your team gains 25% Omnivamp. Excess healing is converted to a shield up to 1000 Health."
+  },
+  {
+   "id": "DA_ChampDelivery",
+   "name": "Champ Delivery",
+   "icon": "16.23.1/img/tft-augment/Missing-T1.png",
+   "description": "Gain 3 2-cost champions. After 6 rounds, gain 3 more."
+  },
+  {
+   "id": "DA_ChampDeliveryPlus",
+   "name": "Champ Delivery+",
+   "icon": "16.23.1/img/tft-augment/Missing-T1.png",
+   "description": "Gain 3 3-cost champions. After 6 rounds, gain 3 more."
+  },
+  {
+   "id": "DA_ChampDeliveryPlusPlus",
+   "name": "Champ Delivery++",
+   "icon": "16.23.1/img/tft-augment/Missing-T1.png",
+   "description": "Gain 3 4-cost champions. After 6 rounds, gain 3 more."
+  },
+  {
+   "id": "DA_ClearMind",
+   "name": "Clear Mind",
+   "icon": "16.23.1/img/tft-augment/ClearMind2.png",
+   "description": "If there are no champions on your bench at the end of player combat, gain 3 XP."
+  },
+  {
+   "id": "DA_ClockworkAccelerator",
+   "name": "Clockwork Accelerator",
+   "icon": "16.23.1/img/tft-augment/ClockworkAccelerator_II.png",
+   "description": "Your team gains 12% Attack Speed every 3 seconds in combat."
+  },
+  {
+   "id": "DA_ClutteredMind",
+   "name": "Cluttered Mind",
+   "icon": "16.23.1/img/tft-augment/Dizzy-II.png",
+   "description": "Gain 4 1-cost champions now. If your bench is full at the end of player combat, gain 3 XP."
+  },
+  {
+   "id": "DA_CognitiveOverload",
+   "name": "Cognitive Overload",
+   "icon": "16.23.1/img/tft-augment/CognitiveOverload_II.png",
+   "description": "Gain 7 gold, 1 2-star 1-cost champion, 1 2-cost champion, 2 3-cost champions, 1 XP, and 1 Shop reroll."
+  },
+  {
+   "id": "DA_CognitiveTax",
+   "name": "Cognitive Tax",
+   "icon": "16.23.1/img/tft-augment/CognitiveTax_I.png",
+   "description": "Gain 8 gold and 1 XP."
+  },
+  {
+   "id": "DA_CognitiveTaxPlus",
+   "name": "Cognitive Tax+",
+   "icon": "16.23.1/img/tft-augment/CognitiveTax_I.png",
+   "description": "Gain 12 gold and 3 XP."
+  },
+  {
+   "id": "DA_ComebackStory",
+   "name": "Comeback Story",
+   "icon": "16.23.1/img/tft-augment/ComebackStory_III.png",
+   "description": "Your team gains 4 Health and 0.3% Attack Speed per missing player Health."
+  },
+  {
+   "id": "DA_CommerceCore",
+   "name": "Commerce Core",
+   "icon": "16.23.1/img/tft-augment/Trade3.png",
+   "description": "Gain 16 free Shop rerolls now and 3 every round for the rest of the game."
+  },
+  {
+   "id": "DA_ComponentBuffet",
+   "name": "Component Buffet",
+   "icon": "16.23.1/img/tft-augment/The-customer-is-always-right-I.png",
+   "description": "Whenever you would get a component, gain a component anvil instead. Gain a random component.The anvil offers 4 choices."
+  },
+  {
+   "id": "DA_ComponentQuest",
+   "name": "Component Quest",
+   "icon": "16.23.1/img/tft-augment/Missing-T3.png",
+   "description": "Gain a random component and 1 gold. The next 7 times you win a player combat, gain a different random component. Afterwards, gain 1 gold."
+  },
+  {
+   "id": "DA_ConstructACompanion",
+   "name": "Construct a Companion",
+   "icon": "16.23.1/img/tft-augment/ConstructaCompanion_III.png",
+   "description": "The next 1-cost champion you buy is 3-star. Gain 2 gold."
+  },
+  {
+   "id": "DA_CookingPot",
+   "name": "Cooking Pot",
+   "icon": "16.23.1/img/tft-augment/CookingPot_II.png",
+   "description": "At the start of each turn, all allies holding a Frying Pan or Spatula item grant the nearest champion 70 permanent Health. Gain a Frying Pan."
+  },
+  {
+   "id": "DA_Coronation",
+   "name": "Coronation",
+   "icon": "16.23.1/img/tft-augment/Coronation_III.png",
+   "description": "Gain a Tactician's Crown. Tactician's Crown, Cape, and Shield grant the holder 20% Attack Speed, 25% Attack Damage, and 30% Ability Power."
+  },
+  {
+   "id": "DA_Corrosion",
+   "name": "Corrosion",
+   "icon": "16.23.1/img/tft-augment/Corrosion_I.png",
+   "description": "Enemies in the first two rows lose 4 Armor and Magic Resist every 2 seconds."
+  },
+  {
+   "id": "DA_CraftedCrafting",
+   "name": "Crafted Crafting",
+   "icon": "16.23.1/img/tft-augment/CraftedCrafting_I.png",
+   "description": "Whenever you craft a completed item, gain 2 rerolls."
+  },
+  {
+   "id": "DA_CryMeARiver",
+   "name": "Cry Me A River",
+   "icon": "16.23.1/img/tft-augment/CryMeARiver_II.png",
+   "description": "Gain a Tear of the Goddess. Your team gains 1 Mana Regen. After 12 seconds in combat, increase this to 3."
+  },
+  {
+   "id": "DA_CyberneticImplants_Gold",
+   "name": "Cybernetic Implants",
+   "icon": "16.23.1/img/tft-augment/Cybernetic2.png",
+   "description": "Your champions holding an item gain 100 Health and 15% Attack Damage. Gain a B.F. Sword."
+  },
+  {
+   "id": "DA_CyberneticUplink_Gold",
+   "name": "Cybernetic Uplink",
+   "icon": "16.23.1/img/tft-augment/Cybernetic-Uplink-II.png",
+   "description": "Your champions holding an item gain 100 Health and 2 Mana Regen. Gain a Tear of the Goddess."
+  },
+  {
+   "id": "DA_DeadlierBlades",
+   "name": "Deadlier Blades",
+   "icon": "16.23.1/img/tft-augment/DeadlierBlades_II.png",
+   "description": "Gain a Deathblade. Deathblades permanently gain 1% Attack Damage whenever their holders score a takedown."
+  },
+  {
+   "id": "DA_DeadlierCaps",
+   "name": "Deadlier Caps",
+   "icon": "16.23.1/img/tft-augment/DeadlierCaps_II.png",
+   "description": "Gain a Rabadon's Deathcap. Rabadon's Deathcaps grant 1 Mana Regen and permanently gain 1% Ability Power whenever their holders score a takedown."
+  },
+  {
+   "id": "DA_Dummify",
+   "name": "Dummify",
+   "icon": "16.23.1/img/tft-augment/Dummify_I.png",
+   "description": "Lose all champions on your board and bench. Gain a Training Dummy with 60% of their combined health. The dummy gains 1150 Health per stage. Gain a random non-tank 2-star 2 cost champion."
+  },
+  {
+   "id": "DA_EarlyLearnings",
+   "name": "Early Learnings",
+   "icon": "16.23.1/img/tft-augment/EarlyLearning_II.png",
+   "description": "Your team gains 3% Attack Damage & Ability Power. This increases by 1% after each player combat. 1-cost champions gain double."
+  },
+  {
+   "id": "DA_ElectrochargeI",
+   "name": "Electrocharge I",
+   "icon": "16.23.1/img/tft-augment/Electrocharge-I.png",
+   "description": "Every 4 attacks an ally takes, they deal 25-80 (based on current Stage) magic damage to nearby enemies (1 second cooldown)."
+  },
+  {
+   "id": "DA_ElectrochargeII",
+   "name": "Electrocharge II",
+   "icon": "16.23.1/img/tft-augment/Electrocharge-II.png",
+   "description": "Every 4 attacks an ally takes, they deal 50-140 (based on current Stage) magic damage to nearby enemies (1 second cooldown)."
+  },
+  {
+   "id": "DA_EpicRolldown",
+   "name": "Epic Rolldown",
+   "icon": "16.23.1/img/tft-augment/EpicRolldown_II.png",
+   "description": "When you reach Level 8, gain 20 Shop rerolls.<br><br><rules>Runeterra Reforged Championship, 2023</rules>"
+  },
+  {
+   "id": "DA_Epoch",
+   "name": "Epoch",
+   "icon": "16.23.1/img/tft-augment/Epoch_II.png",
+   "description": "Now, and at the start of every stage, gain 4 XP and 2 free rerolls."
+  },
+  {
+   "id": "DA_EpochPlus",
+   "name": "Epoch+",
+   "icon": "16.23.1/img/tft-augment/Epoch_II.png",
+   "description": "Now, and at the start of every stage, gain 8 XP and 2 free rerolls."
+  },
+  {
+   "id": "DA_ExclusiveCustomization",
+   "name": "Exclusive Customization",
+   "icon": "16.23.1/img/tft-augment/ExclusiveCustomization_II.png",
+   "description": "Gain a Lucky Item Chest, a Magnetic Remover and 7 gold."
+  },
+  {
+   "id": "DA_ExpectedUnexpectedness",
+   "name": "Expected Unexpectedness",
+   "icon": "16.23.1/img/tft-augment/Addicted-to-Rolling-III.png",
+   "description": "Now and at the start of the next 2 stages, roll 3 dice. Gain various rewards based on their total."
+  },
+  {
+   "id": "DA_Expedition",
+   "name": "Expedition",
+   "icon": "16.23.1/img/tft-augment/Expedition_I.png",
+   "description": "At the start of every round, lose the champion in the rightmost bench slot. After losing 33 gold of champions in this way, gain a powerful reward. Gain a 3-cost champion now."
+  },
+  {
+   "id": "DA_ExplosiveGrowth",
+   "name": "Explosive Growth",
+   "icon": "16.23.1/img/tft-augment/ExplosiveGrowth_II.png",
+   "description": "Now and at the start of the next 3 rounds, gain 7 XP."
+  },
+  {
+   "id": "DA_ExplosiveGrowthPlus",
+   "name": "Explosive Growth+",
+   "icon": "16.23.1/img/tft-augment/ExplosiveGrowth_II.png",
+   "description": "Now and at the start of the next 3 rounds, gain 9 XP."
+  },
+  {
+   "id": "DA_ExtraBuckles",
+   "name": "Extra Buckles",
+   "icon": "16.23.1/img/tft-augment/ExtraBuckles_I.png",
+   "description": "Gain a Giant's Belt. After your champions take 75000 damage, get 2 more."
+  },
+  {
+   "id": "DA_FeelingLucky",
+   "name": "Feeling Lucky",
+   "icon": "16.23.1/img/tft-augment/FeelingLucky_I.png",
+   "description": "Gain 12 gold, then flip a coin. If heads, gain 4 more gold."
+  },
+  {
+   "id": "DA_FindYourCenter",
+   "name": "Find Your Center",
+   "icon": "16.23.1/img/tft-augment/FindYourCenter_I.png",
+   "description": "Your champion that starts combat in the center of the front row gains 15% Damage Amp and 25% max Health."
+  },
+  {
+   "id": "DA_Flexible",
+   "name": "Flexible",
+   "icon": "16.23.1/img/tft-augment/Flexible_II.png",
+   "description": "Gain 1 random Emblem. At the start of every Stage, gain a random Emblem. Your team gains 30 Health for each Emblem they are holding."
+  },
+  {
+   "id": "DA_FlowingTears",
+   "name": "Flowing Tears",
+   "icon": "16.23.1/img/tft-augment/GriefoftheGreatGoddess_I.png",
+   "description": "Gain a Tear of the Goddess. After your champions spend 7000 Mana, gain 2 more."
+  },
+  {
+   "id": "DA_FocusedFire",
+   "name": "Focused Fire",
+   "icon": "16.23.1/img/tft-augment/MarksMan_I.png",
+   "description": "Your team gains 10% Attack Damage. Every 5 seconds, they gain 5% more."
+  },
+  {
+   "id": "DA_ForgeAFriend",
+   "name": "Forge A Friend",
+   "icon": "16.23.1/img/tft-augment/ConstructaCompanion_III.png",
+   "description": "The next 1-cost champion you buy is 3-star. Gain 5 gold."
+  },
+  {
+   "id": "DA_ForgedInStrength",
+   "name": "Forged In Strength",
+   "icon": "16.23.1/img/tft-augment/ForgedInStrength_III.png",
+   "description": "Gain 1 random Artifact. When you drop below 35 Health, gain 1 more random Artifact, 1 random completed item, and 2 random components.<br><br><rules>Remix Rumble Championship, 2023</rules>"
+  },
+  {
+   "id": "DA_FrontlineFoundation",
+   "name": "Frontline Foundation",
+   "icon": "16.23.1/img/tft-augment/FrontlineFoundation_II.png",
+   "description": "Gain a 2-star 1-cost Tank champion and an Emblem that matches their class."
+  },
+  {
+   "id": "DA_FutureFocused",
+   "name": "Future Focused",
+   "icon": "16.23.1/img/tft-augment/Missing-T1.png",
+   "description": "Your Tactician loses 20 Health, but after 5 player combats, gain 3 4-cost champions and 5 gold."
+  },
+  {
+   "id": "DA_GainGold",
+   "name": "Gain 21 Gold",
+   "icon": "16.23.1/img/tft-augment/Windfall2.png",
+   "description": "Gain 21 gold."
+  },
+  {
+   "id": "DA_GiantAndMighty",
+   "name": "Giant and Mighty",
+   "icon": "16.23.1/img/tft-augment/GiantandMighty_III.png",
+   "description": "Your team becomes large, gaining 225 Health and 10% max Health."
+  },
+  {
+   "id": "DA_GildedSteel",
+   "name": "Gilded Steel",
+   "icon": "16.23.1/img/tft-augment/GildedSteel_II.png",
+   "description": "Gain two 5-cost champions. If you field at least one 5-cost champion, your 1 to 4-cost champions gain 8% Durability.<br><br><rules>K.O. Coliseum Tactician's Crown, 2025</rules>"
+  },
+  {
+   "id": "DA_GlassCannon_Gold",
+   "name": "Glass Cannon II",
+   "icon": "16.23.1/img/tft-augment/GlassCannon_II.png",
+   "description": "Allies that start combat in the back row begin combat at 80% Health but gain 25% Damage Amp."
+  },
+  {
+   "id": "DA_GlassCannon_Silver",
+   "name": "Glass Cannon I",
+   "icon": "16.23.1/img/tft-augment/GlassCannon_I.png",
+   "description": "Allies that start combat in the back row begin combat at 80% Health but gain 16% Damage Amp."
+  },
+  {
+   "id": "DA_GoingLong",
+   "name": "Going Long",
+   "icon": "16.23.1/img/tft-augment/Going-Long-III.png",
+   "description": "You no longer gain interest. Gain 10 gold now. Gain 4 XP after every player combat.<br><br><rules>Interest is extra gold you gain per </rules>10<rules>g saved.</rules>"
+  },
+  {
+   "id": "DA_GoldDestiny",
+   "name": "Gold Destiny",
+   "icon": "16.23.1/img/tft-augment/GoldenDestiny_II.png",
+   "description": "Gain a random Gold Augment and 3 gold."
+  },
+  {
+   "id": "DA_GoldDestinyPlus",
+   "name": "Gold Destiny+",
+   "icon": "16.23.1/img/tft-augment/GoldenDestiny_II.png",
+   "description": "Gain a random Gold Augment and 5 gold."
+  },
+  {
+   "id": "DA_GoldenEgg",
+   "name": "The Golden Egg",
+   "icon": "16.23.1/img/tft-augment/The-Golden-Egg-III.png",
+   "description": "Gain a golden egg that hatches in 11 turns for a huge amount of loot. Winning player combat speeds up the hatch timer by an extra turn."
+  },
+  {
+   "id": "DA_GoldenGamble",
+   "name": "Golden Gamble",
+   "icon": "16.23.1/img/tft-augment/GoldenGamble_III.png",
+   "description": "Gain 2 gold and flip a coin. If heads, gain a Radiant Lucky Item Chest. If tails, gain 2 Completed Item anvils."
+  },
+  {
+   "id": "DA_GoldenGamblePlus",
+   "name": "Golden Gamble+",
+   "icon": "16.23.1/img/tft-augment/GoldenGamble_III.png",
+   "description": "Gain 3 gold and flip a coin. If heads, gain a Radiant Lucky Item Chest. If tails, gain 2 Completed Item anvils."
+  },
+  {
+   "id": "DA_GoldenGamblePlusPlus",
+   "name": "Golden Gamble++",
+   "icon": "16.23.1/img/tft-augment/GoldenGamble_III.png",
+   "description": "Gain 6 gold and flip a coin. If heads, gain a Radiant Lucky Item Chest. If tails, gain 2 Completed Item anvils."
+  },
+  {
+   "id": "DA_GoodForSomethingI",
+   "name": "Good For Something I",
+   "icon": "16.23.1/img/tft-augment/Good-For-Something-I.png",
+   "description": "Champions that aren't holding items have a 40% chance to drop 1 gold on death."
+  },
+  {
+   "id": "DA_GroupHugI",
+   "name": "Group Hug I",
+   "icon": "16.23.1/img/tft-augment/GroupHug1_I.png",
+   "description": "Combat start: Champions grant other adjacent champions 7 Armor and Magic Resist. This effect stacks."
+  },
+  {
+   "id": "DA_GroupHugII",
+   "name": "Group Hug II",
+   "icon": "16.23.1/img/tft-augment/GroupHug2_II.png",
+   "description": "Combat start: Champions grant other adjacent champions 10 Armor and Magic Resist. This effect stacks."
+  },
+  {
+   "id": "DA_HardBargain",
+   "name": "Hard Bargain",
+   "icon": "16.23.1/img/tft-augment/HardBargain_II.png",
+   "description": "You cannot choose your Carousel rewards. Gain an additional 6 player health and 8 gold each carousel round.<br><rules>When you do not pick a Carousel Reward, you are given an unpicked champion and the item it carries.</rules>"
+  },
+  {
+   "id": "DA_HardCommit",
+   "name": "Hard Commit",
+   "icon": "16.23.1/img/tft-augment/HardCommit_III.png",
+   "description": "Gain a random emblem. Now and at the start of each stage, gain a 1-star champion of that trait with a cost equal to the Stage (max 5) and 3 gold."
+  },
+  {
+   "id": "DA_HealingOrbsI",
+   "name": "Healing Orbs I",
+   "icon": "16.23.1/img/tft-augment/Healing-Orbs-I.png",
+   "description": "When an enemy dies, a nearby ally is healed for 250 Health."
+  },
+  {
+   "id": "DA_HealingOrbsII",
+   "name": "Healing Orbs II",
+   "icon": "16.23.1/img/tft-augment/Healing-Orbs-II.png",
+   "description": "When an enemy dies, a nearby ally is healed for 575 Health."
+  },
+  {
+   "id": "DA_HedgeFund",
+   "name": "Hedge Fund",
+   "icon": "16.23.1/img/tft-augment/RichGetRicher3.png",
+   "description": "Gain 22 gold. Your max interest is increased to 10."
+  },
+  {
+   "id": "DA_HeroicGrabBag",
+   "name": "Heroic Grab Bag",
+   "icon": "16.23.1/img/tft-augment/Heroic-Grab-Bag-II.png",
+   "description": "Gain 2 Lesser Champion Duplicators. Gain 6 gold."
+  },
+  {
+   "id": "DA_HeroicGrabBagPlus",
+   "name": "Heroic Grab Bag+",
+   "icon": "16.23.1/img/tft-augment/Heroic-Grab-Bag-II.png",
+   "description": "Gain 2 Lesser Champion Duplicators. Gain 8 gold."
+  },
+  {
+   "id": "DA_HeroicGrabBagPlusPlus",
+   "name": "Heroic Grab Bag++",
+   "icon": "16.23.1/img/tft-augment/Heroic-Grab-Bag-II.png",
+   "description": "Gain 2 Lesser Champion Duplicators. Gain 14 gold."
+  },
+  {
+   "id": "DA_HoldTheLine",
+   "name": "Hold the Line",
+   "icon": "16.23.1/img/tft-augment/HoldTheLine_III.png",
+   "description": "Champions in your back 2 rows gain 11% Ability Power and 11% Attack Damage for each champion that starts combat in your front row."
+  },
+  {
+   "id": "DA_Hustler",
+   "name": "Hustler",
+   "icon": "16.23.1/img/tft-augment/Hyperroll2.png",
+   "description": "You no longer gain interest but gain 3 gold at the start of every player combat round. Gain 3 gold now.<br><br><rules>Interest is extra gold you gain per</rules> 10<rules>g saved.</rules>"
+  },
+  {
+   "id": "DA_InfinityProtection",
+   "name": "Infinity Protection",
+   "icon": "16.23.1/img/tft-augment/InfinityProtection_II.png",
+   "description": "Gain 3 gold now. On Stage 3-7, gain an Infinity Force. Infinity Force gives allies in the same row a 12% Health shield.<br><br><rules>Monsters Attack Championship, 2023</rules>"
+  },
+  {
+   "id": "DA_InvestedPlus",
+   "name": "Invested+",
+   "icon": "16.23.1/img/tft-augment/Invested-III.png",
+   "description": "Gain 26 gold. At the start of each round, gain 1 Shop reroll for every 10 gold above 50 (max 80 gold)."
+  },
+  {
+   "id": "DA_InvestedPlusPlus",
+   "name": "Invested++",
+   "icon": "16.23.1/img/tft-augment/Invested-III.png",
+   "description": "Gain 45 gold. At the start of each round, gain 1 Shop reroll for every 10 gold above 50 (max 80 gold)."
+  },
+  {
+   "id": "DA_InvestmentStrategy",
+   "name": "Investment Strategy II",
+   "icon": "16.23.1/img/tft-augment/InvestmentStrategy_III.png",
+   "description": "Your champions gain 12 permanent max health per interest you earn. Your max interest is increased by 2. Gain 6 gold now."
+  },
+  {
+   "id": "DA_InvestmentStrategyI",
+   "name": "Investment Strategy I",
+   "icon": "16.23.1/img/tft-augment/InvestmentStrategy_II.png",
+   "description": "Your champions gain 9 permanent max health per interest you earn. Gain 3 gold now."
+  },
+  {
+   "id": "DA_IronAssets",
+   "name": "Iron Assets",
+   "icon": "16.23.1/img/tft-augment/Iron-Assets-I.png",
+   "description": "Gain a component anvil and 3 gold."
+  },
+  {
+   "id": "DA_ItemGrabBag",
+   "name": "Item Grab Bag I",
+   "icon": "16.23.1/img/tft-augment/ItemGrabBag1.png",
+   "description": "Gain 1 random completed item."
+  },
+  {
+   "id": "DA_ItsMeBaby",
+   "name": "It's Me, Baby",
+   "icon": "16.23.1/img/tft-augment/Missing-T2.png",
+   "description": "Gain a championship hex in the bottom right corner. The champion in it gains 15% Damage Amp and 15% Attack Speed, and drops 1 gold every 5 takedowns.<br><br><rules>Lore & Legends Tactician's Crown, 2026</rules>"
+  },
+  {
+   "id": "DA_JeweledLotus_I",
+   "name": "Jeweled Lotus I",
+   "icon": "16.23.1/img/tft-augment/Jeweled-Lotus-II.png",
+   "description": "Your team gains 15% Critical Strike Chance and <TFTKeyword>Precision.</TFTKeyword><br><br><rules>Precision: Ability damage can critically strike. Additional Precision grants 10% Critical Strike Damage.</rules>"
+  },
+  {
+   "id": "DA_JeweledLotus_II",
+   "name": "Jeweled Lotus II",
+   "icon": "16.23.1/img/tft-augment/Jeweled-Lotus-III.png",
+   "description": "Your team gains 25% Critical Strike Chance, 10% Critical Strike Damage, and <TFTKeyword>Precision</TFTKeyword>.<br><br><rules>Precision: Ability damage can critically strike. Additional Precision grants 10% Critical Strike Damage.</rules>"
+  },
+  {
+   "id": "DA_KickStart",
+   "name": "Kick Start",
+   "icon": "16.23.1/img/tft-augment/KickStart_I.png",
+   "description": "Gain a random 2-star 2-cost champion and 1 gold."
+  },
+  {
+   "id": "DA_Kingslayer",
+   "name": "Kingslayer",
+   "icon": "16.23.1/img/tft-augment/Kingslayer_I.png",
+   "description": "After winning player combat, gain 1 gold. If they had more health than you, gain 6 Gold instead. Gain 1 gold."
+  },
+  {
+   "id": "DA_KnowYourEnemy",
+   "name": "Know Your Enemy",
+   "icon": "16.23.1/img/tft-augment/Know-Your-Enemy-II.png",
+   "description": "You can see who you will fight next. Your team gains 8% Damage Amp, increased to 15% if you and your opponent have any of the same traits active."
+  },
+  {
+   "id": "DA_LateGameScaling",
+   "name": "Late Game Scaling",
+   "icon": "16.23.1/img/tft-augment/LateGameScaling_II.png",
+   "description": "Gain 2 XP at the start of player combat rounds. Your 5-cost champions gain 12% Health and 12% Attack Speed.<br><br><rules>Cyber City Tactician's Crown, 2025</rules>"
+  },
+  {
+   "id": "DA_LateGameSpecialist",
+   "name": "Late Game Specialist",
+   "icon": "16.23.1/img/tft-augment/Late-Game-Specialist-I.png",
+   "description": "When you reach Level 9, gain 27 gold."
+  },
+  {
+   "id": "DA_LatentForge",
+   "name": "Latent Forge",
+   "icon": "16.23.1/img/tft-augment/Long-time-Crafting-I.png",
+   "description": "After 8  player combats, gain an Artifact anvil."
+  },
+  {
+   "id": "DA_LegionOfThrees",
+   "name": "Legion Of Threes",
+   "icon": "16.23.1/img/tft-augment/LegionofThrees_II.png",
+   "description": "Gain a random Emblem. Your 3-cost champions and all allies equipped with an Emblem gain 150 Health and 12% Attack Speed.<br><br><rules>Reckoning Championship, 2021</rules>"
+  },
+  {
+   "id": "DA_LevelUp",
+   "name": "Level Up!",
+   "icon": "16.23.1/img/tft-augment/LevelUp3.png",
+   "description": "When you buy XP, gain an additional 2. Gain 10 immediately."
+  },
+  {
+   "id": "DA_LivingForge",
+   "name": "Living Forge",
+   "icon": "16.23.1/img/tft-augment/Living-Forge-III.png",
+   "description": "Gain an Artifact Anvil now and after every 10 player combats."
+  },
+  {
+   "id": "DA_LoadedDice",
+   "name": "Loaded Dice",
+   "icon": "16.23.1/img/tft-augment/Missing-T1.png",
+   "description": "Your dice and coins are luckier.<br><br>Roll a die and gain gold equal to the number rolled. Then flip a coin and gain 1 gold if you flip heads."
+  },
+  {
+   "id": "DA_LuckyGloves",
+   "name": "Lucky Gloves",
+   "icon": "16.23.1/img/tft-augment/Lucky-Gloves-III.png",
+   "description": "Thief's Gloves will always give your champions ideal items. Gain 2 Sparring Gloves and 4 gold."
+  },
+  {
+   "id": "DA_LuckyGlovesPlus",
+   "name": "Lucky Gloves+",
+   "icon": "16.23.1/img/tft-augment/Lucky-Gloves-III.png",
+   "description": "Thief's Gloves will always give your champions ideal items. Gain 2 Sparring Gloves now, then another after 4 player combats."
+  },
+  {
+   "id": "DA_LuxurySubscription",
+   "name": "Luxury Subscription",
+   "icon": "16.23.1/img/tft-augment/LuxurySubscription_III.png",
+   "description": "Gain a package containing a 5-cost champion, a 2-star 1-cost champion, and 5 gold.<br><br>At the start of the next 2 stages, gain the package again."
+  },
+  {
+   "id": "DA_MagicRoll",
+   "name": "Magic Roll",
+   "icon": "16.23.1/img/tft-augment/A-Magical-Roll-II.png",
+   "description": "Roll 3 dice. Gain rewards based on their total."
+  },
+  {
+   "id": "DA_MakeshiftArmorI",
+   "name": "Makeshift Armor I",
+   "icon": "16.23.1/img/tft-augment/Makeshift1.png",
+   "description": "Champions without items equipped gain 30 Armor and Magic Resist."
+  },
+  {
+   "id": "DA_MakeshiftArmorII",
+   "name": "Makeshift Armor II",
+   "icon": "16.23.1/img/tft-augment/Makeshift2.png",
+   "description": "Champions without items equipped gain 50 Armor and Magic Resist."
+  },
+  {
+   "id": "DA_MaliciousMonetization",
+   "name": "Malicious Monetization",
+   "icon": "16.23.1/img/tft-augment/MirroredMonetization_II.png",
+   "description": "Gain 6 gold. For the next 2 rounds, enemy champions drop 2 gold when killed."
+  },
+  {
+   "id": "DA_MaxBuild",
+   "name": "Max Build",
+   "icon": "16.23.1/img/tft-augment/MaxBuild_II.png",
+   "description": "Gain 10 free Shop rerolls. When you reach level 9, gain 3 free Shop rerolls and a Champion Duplicator.<br><br><rules>Galaxies Championship, 2020</rules>"
+  },
+  {
+   "id": "DA_Min_Max",
+   "name": "Min-Max",
+   "icon": "16.23.1/img/tft-augment/MinMax_III.png",
+   "description": "Gain a Golden Item Remover, 4 random components, and 4 gold."
+  },
+  {
+   "id": "DA_MissedConnections",
+   "name": "Missed Connections",
+   "icon": "16.23.1/img/tft-augment/Missed-Connections-I.png",
+   "description": "Gain a copy of each 1-cost champion."
+  },
+  {
+   "id": "DA_MoneyHungryPlus",
+   "name": "Money Hungry+",
+   "icon": "16.23.1/img/tft-augment/MoneyHungry2_II.png",
+   "description": "Gain 13 gold now, then 7 gold at the start of every stage. Picking up gold makes your Tactician larger."
+  },
+  {
+   "id": "DA_MoneyHungry_NotBroken",
+   "name": "Money Hungry",
+   "icon": "16.23.1/img/tft-augment/MoneyHungry1_II.png",
+   "description": "Gain 7 gold now, then 7 gold at the start of every stage. Picking up gold makes your Tactician larger."
+  },
+  {
+   "id": "DA_MoneyMonsoon",
+   "name": "Money Monsoon",
+   "icon": "16.23.1/img/tft-augment/MoneyMonsoon_III.png",
+   "description": "Gain 7 gold now and every round for the rest of the game."
+  },
+  {
+   "id": "DA_NestingAnvils",
+   "name": "Nesting Anvils",
+   "icon": "16.23.1/img/tft-augment/Missing-T3.png",
+   "description": "Gain an Artifact Anvil. After you open it, gain a Component Anvil. After you open that, gain 6 gold."
+  },
+  {
+   "id": "DA_NestingAnvilsPlus",
+   "name": "Nesting Anvils+",
+   "icon": "16.23.1/img/tft-augment/Missing-T3.png",
+   "description": "Gain an Artifact Anvil. After you open it, gain a Component Anvil. After you open that, gain 8 gold."
+  },
+  {
+   "id": "DA_NoScoutNoPivot",
+   "name": "NO SCOUT NO PIVOT",
+   "icon": "16.23.1/img/tft-augment/NoScoutNoPivot_II.png",
+   "description": "Champions that fight in player combat cannot be benched or sold. Your team gains 1% Health, and 1% Attack Damage and Ability Power after player combat."
+  },
+  {
+   "id": "DA_OneBuffTwoBuff",
+   "name": "One Buff Two Buff",
+   "icon": "16.23.1/img/tft-augment/OneBuffTwoBuff_III.png",
+   "description": "Gain a Red Buff, a Blue Buff, and a Champion Duplicator."
+  },
+  {
+   "id": "DA_OneTwoFive",
+   "name": "One, Two, Five!",
+   "icon": "16.23.1/img/tft-augment/One-Two-Five-I.png",
+   "description": "Gain 1 random component, 2 gold, and 1 random 5-cost champion"
+  },
+  {
+   "id": "DA_PandorasBench",
+   "name": "Pandora's Bench",
+   "icon": "16.23.1/img/tft-augment/Pandoras-Bench-II.png",
+   "description": "At the start of every round, champions on the 3 rightmost bench slots transform into random champions of the same cost. Gain 1 gold."
+  },
+  {
+   "id": "DA_PandorasItemsI",
+   "name": "Pandora's Items I",
+   "icon": "16.23.1/img/tft-augment/Pandora1.png",
+   "description": "Round start: items on your bench are randomized. <br><br>Gain 1 random component."
+  },
+  {
+   "id": "DA_PandorasItemsIII",
+   "name": "Pandora's Items III",
+   "icon": "16.23.1/img/tft-augment/Pandora3.png",
+   "description": "Round start: items on your bench are randomized. <br><br>Gain 1 Radiant item."
+  },
+  {
+   "id": "DA_PandorasItemsIIMinus",
+   "name": "Pandora's Items II",
+   "icon": "16.23.1/img/tft-augment/Pandora2.png",
+   "description": "Round start: items on your bench are randomized. <br><br>Gain 2 random components and 1 gold."
+  },
+  {
+   "id": "DA_PandorasItemsIIPlus",
+   "name": "Pandora's Items II+",
+   "icon": "16.23.1/img/tft-augment/Missing-T2.png",
+   "description": "Round start: items on your bench are randomized. <br><br>Gain 2 random components and 4 gold."
+  },
+  {
+   "id": "DA_PandorasItemsIIPlusPlus",
+   "name": "Pandora's Items II++",
+   "icon": "16.23.1/img/tft-augment/Missing-T2.png",
+   "description": "Round start: items on your bench are randomized. <br><br>Gain 2 random components and 6 gold."
+  },
+  {
+   "id": "DA_PartialAscension",
+   "name": "Partial Ascension",
+   "icon": "16.23.1/img/tft-augment/Ascension1.png",
+   "description": "After 12 seconds of combat, your units gain 20% Damage Amp."
+  },
+  {
+   "id": "DA_PatienceIsAVirtue",
+   "name": "Patience Is A Virtue",
+   "icon": "16.23.1/img/tft-augment/PatienceIsAVirtue_I.png",
+   "description": "Gain 5 rerolls now. Each round, gain 1 free reroll if you did not buy a champion last round."
+  },
+  {
+   "id": "DA_PatientStudy",
+   "name": "Patient Study",
+   "icon": "16.23.1/img/tft-augment/Learning-From-Experience-II.png",
+   "description": "After player combat, gain 2 XP if you won or 3 XP if you lost."
+  },
+  {
+   "id": "DA_Pilfer",
+   "name": "Pilfer",
+   "icon": "16.23.1/img/tft-augment/Pilfer_II.png",
+   "description": "Each round, gain a 1-star copy of the first champion you killed last combat. The first time you gain 21 gold worth of champions in this way, gain a Thief's Gloves."
+  },
+  {
+   "id": "DA_PlotArmor",
+   "name": "Plot Armor",
+   "icon": "16.23.1/img/tft-augment/PlotArmor_II.png",
+   "description": "Your team gains 10 Armor and Magic Resist. After falling below 50% Health, increase this to 40 for the rest of combat."
+  },
+  {
+   "id": "DA_PortableForge",
+   "name": "Portable Forge",
+   "icon": "16.23.1/img/tft-augment/PortableForge2.png",
+   "description": "Choose 1 of 4 Artifacts. Artifacts are more powerful items with a unique effect."
+  },
+  {
+   "id": "DA_PrismaticDestiny",
+   "name": "Prismatic Destiny",
+   "icon": "16.23.1/img/tft-augment/PrismaticDestiny_III.png",
+   "description": "Gain a random Prismatic Augment and 2 gold."
+  },
+  {
+   "id": "DA_PrismaticDestinyPlus",
+   "name": "Prismatic Destiny+",
+   "icon": "16.23.1/img/tft-augment/PrismaticDestiny_III.png",
+   "description": "Gain a random Prismatic Augment and 7 gold."
+  },
+  {
+   "id": "DA_PrismaticTicket",
+   "name": "Prismatic Ticket",
+   "icon": "16.23.1/img/tft-augment/GoldenTicket3.png",
+   "description": "Each time your shop is rerolled you have a 45% chance to gain a free reroll."
+  },
+  {
+   "id": "DA_PromisedProtection",
+   "name": "Promised Protection",
+   "icon": "16.23.1/img/tft-augment/PromisedProtection_II.png",
+   "description": "Gain a Protector's Vow. Protector's Vow grants its holder 20% additional Mana from all sources and 175 max Health."
+  },
+  {
+   "id": "DA_QuickStreaks",
+   "name": "Quick Streaks",
+   "icon": "16.23.1/img/tft-augment/Missing-T1.png",
+   "description": "You gain twice as much progress towards win and loss streaks. Gain 2 gold."
+  },
+  {
+   "id": "DA_RadiantRascal",
+   "name": "Radiant Rascal",
+   "icon": "16.23.1/img/tft-augment/Roll-the-Dice-III.png",
+   "description": "Gain a Radiant Thief's Gloves item. This equips 2 random Radiant items every round."
+  },
+  {
+   "id": "DA_RadiantRelic",
+   "name": "Radiant Relics",
+   "icon": "16.23.1/img/tft-augment/RadiantRelic-III.png",
+   "description": "Choose 1 of 5 Radiant Items. Gain a Magnetic Remover."
+  },
+  {
+   "id": "DA_Recombobulator",
+   "name": "Recombobulator",
+   "icon": "16.23.1/img/tft-augment/Recombobulator-I.png",
+   "description": "Champions on your board permanently transform into random champions 1 cost tier higher (max 5). Gain 2 Magnetic Removers and 3 free rerolls."
+  },
+  {
+   "id": "DA_Replication",
+   "name": "Replication",
+   "icon": "16.23.1/img/tft-augment/Replication-II.png",
+   "description": "Choose 1 of 3 components. For the next 2 rounds, gain a copy of that component."
+  },
+  {
+   "id": "DA_Retribution",
+   "name": "Retribution",
+   "icon": "16.23.1/img/tft-augment/Retribution_III.png",
+   "description": "Gain 2 Hands of Justice. Allies equipped with Hand of Justice gain <TFTKeyword>Precision</TFTKeyword> and 15% Critical Strike Chance.<br><br><rules>Precision: Ability damage can critically strike. Additional Precision grants 10% Critical Strike Damage.</rules>"
+  },
+  {
+   "id": "DA_RollingForDays",
+   "name": "Rolling For Days",
+   "icon": "16.23.1/img/tft-augment/Rolling-For-Days-I.png",
+   "description": "Gain 10 free Shop rerolls."
+  },
+  {
+   "id": "DA_SalvageBin",
+   "name": "Salvage Bin",
+   "icon": "16.23.1/img/tft-augment/Salvage2.png",
+   "description": "Gain 1 random completed item now, and 1 component after 8 player combats. Selling champions breaks completed items into components (excluding Tactician's items and Emblems)."
+  },
+  {
+   "id": "DA_SalvageBinPlus",
+   "name": "Salvage Bin+",
+   "icon": "16.23.1/img/tft-augment/Salvage2.png",
+   "description": "Gain 1 random completed item now, and 1 component after 4 player combats. Selling champions breaks completed items into components (excluding Tactician's items and Emblems)."
+  },
+  {
+   "id": "DA_SeraphimsStaff",
+   "name": "Seraphim's Staff",
+   "icon": "16.23.1/img/tft-augment/SeraphimsStaff_II.png",
+   "description": "Gain an Archangel's Staff. Archangel's Staff grants 2 additional Mana Regen if its holder has 110% or more Ability Power."
+  },
+  {
+   "id": "DA_ShimmerscaleEssence",
+   "name": "Shimmerscale Essence",
+   "icon": "16.23.1/img/tft-augment/ShimmerscaleEssence_III.png",
+   "description": "Gain a Gambler's Blade. After 6 player combats, gain a Mogul's Mail."
+  },
+  {
+   "id": "DA_ShoppingSpree",
+   "name": "Shopping Spree",
+   "icon": "16.23.1/img/tft-augment/Silver-ticket-III.png",
+   "description": "When you level up, gain a number of Shop refreshes equal to your level +1. Gain 7 gold."
+  },
+  {
+   "id": "DA_SilverDestiny",
+   "name": "Silver Destiny",
+   "icon": "16.23.1/img/tft-augment/SilverDestiny_I.png",
+   "description": "Gain a random Silver Augment and 2 gold."
+  },
+  {
+   "id": "DA_SilverDestinyPlus",
+   "name": "Silver Destiny+",
+   "icon": "16.23.1/img/tft-augment/SilverDestiny_I.png",
+   "description": "Gain a random Silver Augment and 4 gold."
+  },
+  {
+   "id": "DA_SilverDestinyPlusPlus",
+   "name": "Silver Destiny++",
+   "icon": "16.23.1/img/tft-augment/SilverDestiny_I.png",
+   "description": "Gain a random Silver Augment and 7 gold."
+  },
+  {
+   "id": "DA_SilverSpoon",
+   "name": "Silver Spoon",
+   "icon": "16.23.1/img/tft-augment/Silver-Spoon-I.png",
+   "description": "Gain 10 XP."
+  },
+  {
+   "id": "DA_Slammin",
+   "name": "Slammin'",
+   "icon": "16.23.1/img/tft-augment/Slammin_II.png",
+   "description": "Gain 3 gold. After each player combat, if there are no items on your bench (other than consumables), gain 2 XP."
+  },
+  {
+   "id": "DA_SlamminPlus",
+   "name": "Slammin'+",
+   "icon": "16.23.1/img/tft-augment/Slammin_II.png",
+   "description": "Gain 4 gold and 10 XP now. After each player combat, if there are no items on your bench (other than consumables), gain 2 XP."
+  },
+  {
+   "id": "DA_SliceOfLife",
+   "name": "Slice of Life",
+   "icon": "16.23.1/img/tft-augment/Slice_of_Life_I.png",
+   "description": "Twice per stage, gain a random champion. Its cost increases by Stage. This effect ends after receiving 1 5-cost champion."
+  },
+  {
+   "id": "DA_SlightlyMagicRoll",
+   "name": "Slightly Magic Roll",
+   "icon": "16.23.1/img/tft-augment/SlightlyMagicRoll_I.png",
+   "description": "Roll a die. Gain rewards based on the number rolled."
+  },
+  {
+   "id": "DA_SmallGrabBag",
+   "name": "Small Grab Bag",
+   "icon": "16.23.1/img/tft-augment/SmallGrabBag_I.png",
+   "description": "Gain 2 random item components."
+  },
+  {
+   "id": "DA_SoloLeveling",
+   "name": "Solo Leveling",
+   "icon": "16.23.1/img/tft-augment/SoloLeveling_II.png",
+   "description": "For the next 5 combats, your team size is 1, but the champion you field has massively increased stats. Gain 1 XP for every kill they get. Afterwards, gain 2 item components."
+  },
+  {
+   "id": "DA_SoloPlate",
+   "name": "Solo Plate",
+   "icon": "16.23.1/img/tft-augment/SoloPlate_II.png",
+   "description": "Gain a Gargoyle Stoneplate. Allies holding Gargoyle Stoneplate gain 17% max Health if they start combat alone in their row."
+  },
+  {
+   "id": "DA_SoulAwakening",
+   "name": "Soul Awakening",
+   "icon": "16.23.1/img/tft-augment/AwakenedSoul_III.png",
+   "description": "Combat start: Your team gains 1.5% Attack Damage and Ability Power per second for 10 seconds. At max stacks, deal 12% bonus true damage."
+  },
+  {
+   "id": "DA_SpeedyDoubleKill",
+   "name": "Speedy Double Kill",
+   "icon": "16.23.1/img/tft-augment/SpeedyDoubleKill_II.png",
+   "description": "Gain a Guinsoo's Rageblade. When 2 players are eliminated, gain 40 gold.<br><br><rules>Fates Championship, 2021</rules>"
+  },
+  {
+   "id": "DA_SpiritOfRedemption",
+   "name": "Spirit Of Redemption",
+   "icon": "16.23.1/img/tft-augment/SpiritofRedemption_II.png",
+   "description": "Gain a Spirit Visage. Every 5 seconds, Spirit Visage heals allies within 1 hex for 9% of their missing Health."
+  },
+  {
+   "id": "DA_SpreadingRoots",
+   "name": "Spreading Roots",
+   "icon": "16.23.1/img/tft-augment/SpreadingRoots_II.png",
+   "description": "Gain a random Emblems. After 3 combats, gain another."
+  },
+  {
+   "id": "DA_SpreadingRootsPlus",
+   "name": "Spreading Roots+",
+   "icon": "16.23.1/img/tft-augment/SpreadingRoots_II.png",
+   "description": "Gain 2 random Emblems and 2 gold."
+  },
+  {
+   "id": "DA_Staffsmith",
+   "name": "Staffsmith",
+   "icon": "16.23.1/img/tft-augment/Rodsmith_II.png",
+   "description": "Gain 2 random completed items that build from Needlessly Large Rod."
+  },
+  {
+   "id": "DA_StandUnited",
+   "name": "Stand United",
+   "icon": "16.23.1/img/tft-augment/StandUnited1.png",
+   "description": "Your units gain 1.5% Attack Damage and 1.5% Ability Power for each non-unique Trait active across your team."
+  },
+  {
+   "id": "DA_SweetTreats",
+   "name": "Sweet Treats",
+   "icon": "16.23.1/img/tft-augment/SweetTreats_III.png",
+   "description": "Gain an Artifact anvil. Your team gains 16 Health for each item equipped on champions."
+  },
+  {
+   "id": "DA_SwordOverflow",
+   "name": "Sword Overflow",
+   "icon": "16.23.1/img/tft-augment/BladeOverflow_III.png",
+   "description": "Gain 4 BF Swords. Your BF Swords grant +4% Attack Speed."
+  },
+  {
+   "id": "DA_Swordsmith",
+   "name": "Swordsmith",
+   "icon": "16.23.1/img/tft-augment/Swordsmith_II.png",
+   "description": "Gain 2 random completed items that build from B.F. Sword."
+  },
+  {
+   "id": "DA_TacticiansKitchen",
+   "name": "Tactician's Kitchen",
+   "icon": "16.23.1/img/tft-augment/TacticiansKitchen_III.png",
+   "description": "Gain a random Emblem. After 3 rounds, gain a Tactician's Cape."
+  },
+  {
+   "id": "DA_TeamBuilding",
+   "name": "Team Building",
+   "icon": "16.23.1/img/tft-augment/Building-an-army-I.png",
+   "description": "Gain a Lesser Champion Duplicator. Gain another after 5 player combats.<br><br><rules>This item allows you to copy a 3-cost or less champion.</rules>"
+  },
+  {
+   "id": "DA_TheGoldenDragon",
+   "name": "The Golden Dragon",
+   "icon": "16.23.1/img/tft-augment/TheGoldenDragon_II.png",
+   "description": "Gain a Mogul's Mail. Champions holding Mogul's Mail take up +1 team slot but gain 600 Health and 15% Durability.<br><br><rules>Mogul's Mail gives gold as well as combat power.</rules><br><rules>Dragonlands Championship, 2022</rules>"
+  },
+  {
+   "id": "DA_TheTower",
+   "name": "The Tower",
+   "icon": "16.23.1/img/tft-augment/TheTower_I.png",
+   "description": "Gain a giant Training Dummy. Every 4 seconds, it zaps the 3 nearest enemies dealing 5% max Health true damage."
+  },
+  {
+   "id": "DA_TheTraitTree",
+   "name": "The Trait Tree",
+   "icon": "16.23.1/img/tft-augment/TheTraitTree_III.png",
+   "description": "Gain 3 random Emblems and 2 gold."
+  },
+  {
+   "id": "DA_TheTraitTreePlus",
+   "name": "The Trait Tree+",
+   "icon": "16.23.1/img/tft-augment/TheTraitTree_III.png",
+   "description": "Gain 3 random Emblems, a Reforger, and 4 gold."
+  },
+  {
+   "id": "DA_TimeSkip",
+   "name": "Time Skip",
+   "icon": "16.23.1/img/tft-augment/TimeSkip_II.png",
+   "description": "Disable your Shop for the next 3 rounds. Then gain 32 XP."
+  },
+  {
+   "id": "DA_TonsOfStatsI",
+   "name": "Tons of Stats!",
+   "icon": "16.23.1/img/tft-augment/Tons-of-Stats-II.png",
+   "description": "Your team gains 44 Health, 4% Attack Damage, 4% Ability Power, 4 Armor, 4 Magic Resist, 4% Attack Speed, and 4 Mana."
+  },
+  {
+   "id": "DA_TonsOfStatsII",
+   "name": "TONS of Stats!",
+   "icon": "16.23.1/img/tft-augment/Tons-of-Stats-II.png",
+   "description": "Your team gains 88 Health, 8% Attack Damage, 8% Ability Power, 8 Armor, 8 Magic Resist, 8% Attack Speed, and 8 Mana."
+  },
+  {
+   "id": "DA_TradeSector",
+   "name": "Trade Sector",
+   "icon": "16.23.1/img/tft-augment/Trade2.png",
+   "description": "Gain a Shop reroll every round. Gain 2 gold."
+  },
+  {
+   "id": "DA_TradeSectorPlus",
+   "name": "Trade Sector+",
+   "icon": "16.23.1/img/tft-augment/Trade2.png",
+   "description": "Gain a Shop reroll every round. Gain 8 gold."
+  },
+  {
+   "id": "DA_TraitLadder",
+   "name": "Trait Ladder",
+   "icon": "16.23.1/img/tft-augment/Missing-T3.png",
+   "description": "Gain a random emblem. After fielding 2 non-unique traits in a player combat, gain a reward. Then increase the number of traits needed and the size of the reward."
+  },
+  {
+   "id": "DA_TwinGuardians",
+   "name": "Twin Guardians",
+   "icon": "16.23.1/img/tft-augment/TwinGuardians_I.png",
+   "description": "If you have exactly 2 allies in your first row, grant them 100 Health, 35 Armor, and 35 Magic Resist."
+  },
+  {
+   "id": "DA_URF",
+   "name": "U.R.F",
+   "icon": "16.23.1/img/tft-augment/UltraRapidFire_II.png",
+   "description": "Gain a Spatula. Champions holding Spatula or Frying Pan items gain 20% Attack Speed and 3 Mana Regen."
+  },
+  {
+   "id": "DA_UpwardMobility",
+   "name": "Upward Mobility",
+   "icon": "16.23.1/img/tft-augment/UpwardMobility_III.png",
+   "description": "Buying XP costs 1 less. Gain 2 Health and 2 Shop rerolls whenever you level up."
+  },
+  {
+   "id": "DA_UrfsGrabBag",
+   "name": "Urf's Grab Bag",
+   "icon": "16.23.1/img/tft-augment/Urfs-Grab-Bag-III.png",
+   "description": "Gain 1 Spatula, 3 random components, and 5 gold."
+  },
+  {
+   "id": "DA_VerticalityI",
+   "name": "Verticality I",
+   "icon": "16.23.1/img/tft-augment/Missing-T1.png",
+   "description": "Champions gain 1.5% Attack Damage, 1.5% Ability Power, 1.5 Armor, and 1.5 Magic Resist for each ally that shares a trait with them."
+  },
+  {
+   "id": "DA_VerticalityII",
+   "name": "Verticality II",
+   "icon": "16.23.1/img/tft-augment/Missing-T2.png",
+   "description": "Champions gain 2.5% Attack Damage, 2.5% Ability Power, 2 Armor, and 2 Magic Resist for each ally that shares a trait with them."
+  },
+  {
+   "id": "DA_VerticalityIII",
+   "name": "Verticality III",
+   "icon": "16.23.1/img/tft-augment/Missing-T3.png",
+   "description": "Champions gain 4% Attack Damage, 4% Ability Power, 3.5 Armor, and 3.5 Magic Resist for each ally that shares a trait with them."
+  },
+  {
+   "id": "DA_WandOverflow",
+   "name": "Wand Overflow",
+   "icon": "16.23.1/img/tft-augment/WandOverflow_III.png",
+   "description": "Gain 4 Needlessly Large Rods. Your Needlessly Large Rods grant +5% Attack Speed."
+  },
+  {
+   "id": "DA_Warpath",
+   "name": "Warpath",
+   "icon": "16.23.1/img/tft-augment/Warpath_II.png",
+   "description": "Gain a 2-star 2-cost champion. After dealing 80 player damage, gain a chest of high cost champions and items."
+  },
+  {
+   "id": "DA_WeStickTogether",
+   "name": "We Stick Together",
+   "icon": "16.23.1/img/tft-augment/WeStickTogether_III.png",
+   "description": "Gain an Emblem of a random trait and a completed item anvil. Allies with that trait gain 30% Attack Speed.<br>0 0<br><br><rules>Into The Arcane Tactician's Crown, 2025</rules>"
+  },
+  {
+   "id": "DA_WorththeWait",
+   "name": "Worth the Wait",
+   "icon": "16.23.1/img/tft-augment/WorthTheWait_II.png",
+   "description": "Gain a random 1-cost champion. Gain another copy of them at the start of each round for the rest of the game."
+  },
+  {
+   "id": "DA_WorththeWaitII",
+   "name": "Worth the Wait II",
+   "icon": "16.23.1/img/tft-augment/WorthTheWait_III.png",
+   "description": "Gain 2 copies of a random 2-cost champion. Gain another copy of them at the start of each round for the rest of the game."
+  },
+  {
+   "id": "DA_WovenMagic",
+   "name": "Woven Magic",
+   "icon": "16.23.1/img/tft-augment/WovenMagic_III.png",
+   "description": "Gain a random item component. Every 2200 Mana spent by your champions, grants an additional component (max: 0/3)."
+  },
+  {
+   "id": "DA_YoungAndWildAndFree",
+   "name": "Young and Wild and Free",
+   "icon": "16.23.1/img/tft-augment/Young-and-wild-and-free-I.png",
+   "description": "You can always move freely on Carousel rounds. Gain 5 gold."
+  }
+ ]
+}

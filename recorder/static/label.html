@@ -1,0 +1,1280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Label · HexEdge</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js"></script>
+  <style>
+    main { max-width: 1500px; }
+    .tabs button.on { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    .row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-start; }
+    .champs { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; max-height: 70vh; overflow: auto; }
+    .champ { padding: 3px; text-align: center; font-size: .75rem; line-height: 1.2; }
+    .champ img { width: 100%; aspect-ratio: 27/20; object-fit: cover; object-position: top; border-radius: 5px; display: block; }
+    .champ .n { color: var(--muted); }
+    .champ .todo { color: var(--accent); font-weight: 600; }
+    .champ.hit { border-color: var(--accent); }
+    .champ.special { font-weight: 600; min-height: 4.2rem; }
+    .bulkhead { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; position: sticky; top: 0; z-index: 2;
+                background: var(--panel); padding: .4rem 0; }
+    .bulkhead h2 { margin: 0; }
+    .bulkhead .ref { height: 64px; border-radius: 6px; }
+    .examples { display: flex; gap: 4px; }
+    .examples img { width: 64px; height: 64px; object-fit: cover; border-radius: 6px; opacity: .9; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--tile, 112px), 1fr)); gap: 6px; margin-top: .6rem; }
+    .tile { position: relative; cursor: pointer; border-radius: 8px; border: 3px solid transparent; background: #222;
+            user-select: none; aspect-ratio: 1; overflow: hidden; }
+    .tile img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .tile .meta { position: absolute; left: 0; right: 0; bottom: 0; font-size: .68rem; color: #fff; background: rgba(0,0,0,.55);
+                  padding: 1px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tile .ix { position: absolute; left: 3px; top: 1px; font-size: .68rem; color: #fff; text-shadow: 0 0 3px #000; }
+    .tile.sel { border-color: var(--ok); }
+    .tile.sel::after { content: "✓"; position: absolute; right: 5px; top: 1px; color: #fff; font-weight: 800; font-size: 1.2rem;
+                       text-shadow: 0 0 4px #000; }
+    .tile.focus { outline: 2px dashed var(--accent); outline-offset: 1px; }
+    .actions { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin-top: .8rem; }
+    .queue { display: grid; grid-template-columns: repeat(3, 72px); gap: 4px; max-height: 640px; overflow: auto; }
+    .queue img { width: 72px; height: 72px; object-fit: cover; border-radius: 6px; border: 2px solid transparent; cursor: pointer; background: #222; }
+    .sim img { width: var(--sim, 72px); height: var(--sim, 72px); object-fit: contain; border-radius: 6px; border: 2px solid transparent; cursor: pointer; background: #222; }
+    .queue img.cur { border-color: var(--accent); }
+    .cur-crop { width: 300px; height: 300px; object-fit: contain; background: #222; border-radius: 10px; }
+    .qchamps { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; max-height: 560px; overflow: auto; }
+    .stars button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .sim { display: grid; grid-template-columns: repeat(auto-fill, calc(var(--sim, 72px) + 12px)); gap: 6px; }
+    .sim label { display: flex; flex-direction: column; align-items: center; font-size: .7rem; }
+    .check img.ov { max-width: 100%; border-radius: 8px; display: block; }
+    .pick-wrap { position: relative; display: inline-block; max-width: 100%; }
+    #pick-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    #pick-layer.on { pointer-events: auto; cursor: crosshair; }
+    #pick-layer .placed { fill: rgba(56, 189, 248, .25); stroke: #38bdf8; stroke-width: 4; pointer-events: none; }
+    #pick-layer .placed-item { fill: none; stroke: #38bdf8; stroke-width: 3; pointer-events: none; }
+    #added-rows td img { width: 48px; height: 48px; object-fit: cover; border-radius: 4px; }
+    #pick-layer .pos { fill: rgba(250, 204, 21, .06); stroke: rgba(250, 204, 21, .85); stroke-width: 3; }
+    #pick-layer .pos:hover { fill: rgba(250, 204, 21, .35); }
+    #pick-layer text { fill: #fff; font: 600 22px system-ui; paint-order: stroke; stroke: #000; stroke-width: 4; pointer-events: none; }
+    #pick-layer .occ { stroke-width: 3; cursor: pointer; }
+    #pick-layer .occ.empty { fill: rgba(255, 255, 255, .02); stroke: rgba(255, 255, 255, .35); stroke-dasharray: 8 6; }
+    #pick-layer .occ.det { fill: rgba(34, 197, 94, .22); stroke: #22c55e; }
+    #pick-layer .occ.add { fill: rgba(56, 189, 248, .30); stroke: #38bdf8; }
+    #pick-layer .occ.sel { fill: rgba(250, 204, 21, .40); stroke: #facc15; stroke-width: 5; }
+    #pick-layer .occ:hover { fill: rgba(250, 204, 21, .30); }
+    #check-pane.no-pos .a-pos, #check-pane.no-champion .a-champion, #check-pane.no-star .a-star,
+    #check-pane.no-items .a-items { display: none; }
+    #aspects label { margin-right: .8rem; white-space: nowrap; }
+    tr.picking td { background: rgba(250, 204, 21, .18); }
+    .missing { outline: 2px solid var(--rec); outline-offset: 1px; border-radius: 4px; }
+    .check td img { width: 48px; height: 48px; object-fit: cover; border-radius: 4px; }
+    .ok { color: var(--ok); }
+    /* augments tab */
+    .aug-player { margin-bottom: .8rem; }
+    .aug-player h3 { margin: .2rem 0 .4rem; font-size: 1rem; }
+    .aug-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 8px; }
+    .aug-card { border: 1px solid var(--border); border-radius: 8px; padding: .5rem; display: flex; flex-direction: column; gap: .4rem; }
+    .aug-card.open { border-color: var(--warn-border); background: var(--warn-bg); }
+    .aug-card.done { border-color: var(--ok); }
+    .aug-crops { display: flex; gap: 3px; flex-wrap: wrap; }
+    .aug-crops img { width: 40px; height: 41px; image-rendering: pixelated; border-radius: 4px; border: 2px solid transparent;
+                     cursor: pointer; background: #1d1d1c; }
+    .aug-crops img.sel { border-color: var(--accent); }
+    .aug-crops img.other { opacity: .45; }
+    .aug-guess { display: flex; gap: .5rem; align-items: center; }
+    .aug-guess img, .aug-alt img { width: 44px; height: 45px; border-radius: 4px; background: #1d1d1c; }
+    .aug-alts { display: flex; gap: 4px; flex-wrap: wrap; }
+    .aug-alt { display: flex; flex-direction: column; align-items: center; font-size: .66rem; width: 76px; padding: 3px;
+               text-align: center; line-height: 1.15; }
+    .aug-tier { font-size: .7rem; padding: 0 .35rem; border-radius: 4px; border: 1px solid var(--border); }
+    .aug-tier.Silver { color: #8fb3d9; } .aug-tier.Gold { color: #d9a92b; } .aug-tier.Prismatic { color: #c07ee8; }
+    .aug-actions { display: flex; gap: .35rem; flex-wrap: wrap; align-items: center; }
+    .aug-actions input[type=text] { min-width: 190px; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="panel">
+    <h1>Label</h1>
+    <div class="row" style="align-items:center">
+      <span class="tabs"><button id="tab-label" class="on">Bulk label</button> <button id="tab-queue">Queue</button>
+        <button id="tab-check">Check views</button> <button id="tab-aug">Augments</button></span>
+      <span id="progress" class="muted"></span>
+      <button id="reclass" title="Re-run units, build and export for every session, with all your labels">Re-classify all sessions</button>
+      <span id="reclass-state" class="muted"></span>
+      <button id="dataset" title="Views with every unit and item as a box (COCO + YOLO), for training a whole-image detector">Export training set</button>
+      <label class="muted" style="font-size:.85rem"><input type="checkbox" id="dataset-checked"> checked views only</label>
+      <span id="dataset-state" class="muted"></span>
+    </div>
+    <div id="msg"></div>
+  </div>
+
+  <div id="label-pane">
+    <div class="panel" id="pick-panel">
+      <div class="row" style="align-items:center">
+        <h2 style="margin:0">1. Pick a label</h2>
+        <input id="filter" placeholder="Type to filter, Enter picks the first…" autocomplete="off"
+               style="flex:1;min-width:220px;font:inherit;padding:.4rem">
+        <label>Sort <select id="sort"><option value="todo">most to do</option><option value="cost">cost</option>
+          <option value="name">name</option><option value="labelled">fewest labels</option></select></label>
+        <label>Bulk <select id="bulk-size"><option>24</option><option selected>40</option><option>60</option><option>80</option>
+          <option>120</option></select></label>
+      </div>
+      <p class="muted" style="margin:.5rem 0"><span id="mt-info"></span>. Crops come from all sessions. "to do" = unlabelled crops the model currently
+        guesses as that champion. Labels keep the star the detector read.</p>
+      <div class="champs" id="champs"></div>
+    </div>
+
+    <div class="panel" id="bulk-panel" style="display:none">
+      <div class="bulkhead">
+        <img id="ref" class="ref" alt="" style="display:none">
+        <div><h2 id="bulk-title">–</h2><div id="bulk-info" class="muted" style="font-size:.85rem"></div></div>
+        <div class="examples" id="examples" title="Crops you already labelled this way"></div>
+        <span style="flex:1"></span>
+        <label>Size <select id="tile-size"><option value="88">S</option><option value="112" selected>M</option>
+          <option value="150">L</option><option value="200">XL</option></select></label>
+        <button id="review" title="Show the crops already labelled this way, to remove wrong labels">Review labelled</button>
+        <button id="back">Change label (Esc)</button>
+      </div>
+      <p id="review-help" class="muted" style="margin:.4rem 0 0;display:none">Crops labelled <b id="review-name"></b>, newest first.
+        Tick the <b>wrong</b> ones and press <b>Remove</b> (<kbd>Enter</kbd>): they go back to unlabelled. <b>Review labelled</b> again
+        returns to labelling.</p>
+      <p id="bulk-help" class="muted" style="margin:.4rem 0 0">2. Click every crop that shows <b id="bulk-name2"></b> (Shift-click selects a range).
+        Keys: arrows move, <kbd>Space</kbd> toggles, <kbd>A</kbd> all, <kbd>N</kbd> none, <kbd>Enter</kbd> save and next bulk.
+        Crops you leave unticked stay unlabelled and aren't shown again for this label.</p>
+      <div class="grid" id="grid"></div>
+      <div class="actions">
+        <button id="save" class="primary">Save</button>
+        <button id="all">All (A)</button> <button id="none">None (N)</button>
+        <span id="undo-wrap" class="muted"></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="queue-pane" style="display:none">
+    <div class="panel row">
+      <div><h2>Queue</h2>
+        <select id="q-session" style="max-width:230px;margin-bottom:.5rem"><option value="">All sessions</option></select>
+        <div class="queue" id="queue"></div>
+        <div id="q-count" class="muted" style="font-size:.8rem;margin-top:.3rem"></div></div>
+      <div style="width:300px">
+        <img id="q-crop" class="cur-crop" alt="unit crop">
+        <div id="q-info" class="muted" style="font-size:.85rem;margin-top:.4rem"></div>
+        <div class="stars" style="margin-top:.5rem">Star: <button data-s="1">1</button> <button data-s="2">2</button>
+          <button data-s="3">3</button></div>
+        <div style="margin-top:.6rem;display:flex;gap:.5rem">
+          <button id="q-notunit" class="danger" title="Not a unit: remove this detection for good">Remove detection</button>
+          <button id="q-notvisible" title="A unit, but you can't see which champion (e.g. fully behind another one)">Not visible</button>
+          <button id="q-skip">Skip</button></div>
+      </div>
+      <div style="flex:1;min-width:320px">
+        <input id="q-filter" placeholder="Filter champions…" style="width:100%;font:inherit;padding:.4rem;margin-bottom:.5rem"
+               autocomplete="off">
+        <div class="qchamps" id="q-champs"></div>
+      </div>
+    </div>
+    <p class="muted" style="margin:-.4rem 0 .8rem 0;font-size:.85rem">One crop at a time, most useful first: champions with
+      few labels, uncertain guesses, crops unlike anything labelled; at most 3 of one guessed champion per batch. Keys: type to
+      filter, <kbd>Enter</kbd> picks the first match, <kbd>1</kbd>–<kbd>3</kbd> star (empty filter), <kbd>Esc</kbd> skip.</p>
+    <div class="panel" id="similar-panel" style="display:none">
+      <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+        <h2 id="similar-title" style="margin:0">Similar crops</h2>
+        <label>Size <select id="sim-size"><option value="72">S</option><option value="112">M</option>
+          <option value="150">L</option><option value="200">XL</option></select></label></div>
+      <p class="muted" style="margin-top:0">From all sessions. Tick the ones that show the same champion, then <b>Save</b>.
+        Unticked ones stay in the queue.</p>
+      <div class="sim" id="similar"></div>
+      <div style="margin-top:.6rem"><button id="q-bulk" style="font-weight:600">Save</button>
+        <button id="similar-close">Discard</button></div>
+    </div>
+  </div>
+
+  <div id="check-pane" class="panel check" style="display:none">
+    <div class="row" style="align-items:center">
+      <h2 style="margin:0">Check a view</h2>
+      <label>Session <select id="session"></select></label>
+      <select id="check-view"></select> <button id="check-next">Next unchecked</button>
+      <span id="check-count" class="muted"></span>
+    </div>
+    <div id="aspects" class="row" style="align-items:center;margin:.5rem 0">
+      <b>What you check:</b>
+      <label><input type="checkbox" data-aspect="pos"> Positions</label>
+      <label><input type="checkbox" data-aspect="champion"> Champions</label>
+      <label><input type="checkbox" data-aspect="star"> Stars</label>
+      <label><input type="checkbox" data-aspect="items"> Items</label>
+      <span class="muted" style="font-size:.85rem">Only these are shown, required and saved; a view counts as checked once
+        all ticked ones are. Checks of other aspects of the same view are kept.</span>
+    </div>
+    <p class="muted a-pos"><b>Positions</b> (on the picture): green = a detected unit, blue = a unit you placed, dashed = empty.
+      Click an <b>empty</b> hex or bench slot to place a missed unit there, a <b>blue</b> one to take it away, a <b>green</b>
+      one to move that unit (then click where it really stands; <kbd>Del</kbd> instead removes it as not a unit). Units
+      showing "–" have no position yet: <b>pick</b> it, or <b>remove</b> them. <kbd>Enter</kbd> saves the check and moves on.</p>
+    <p class="muted a-champion"><b>Champions</b> are required: the model's guess is filled in ("guess"); leave it if it's
+      right (saved as a label with <b>Save check</b>), otherwise type the right one (or "not visible"); <kbd>Enter</kbd> saves
+      it right away; <b>✕</b> removes a wrong label. <span class="a-star"><b>Stars</b>: the star next to the name.</span></p>
+    <p class="muted a-items"><b>Items</b>: correct the 3 slots (empty = an item that wasn't identified, "no item" = an empty
+      slot), or press <b>+ item</b> and click the item's centre on the picture.</p>
+    <p class="muted" style="font-size:.85rem">Not a unit at all? <b>remove</b> deletes the detection for good. <kbd>Esc</kbd>
+      cancels any click mode. Missing fields are marked red on Save check.</p>
+    <datalist id="champ-names"></datalist><datalist id="item-names"></datalist>
+    <div class="row" style="align-items:center;margin-bottom:.4rem">
+      <button id="check-save-top" class="primary" title="Same as Save check below (Enter)">Save check</button>
+      <button id="add-unit" class="a-pos">+ Add missed unit</button>
+      <span id="pick-hint" class="muted" style="min-height:1.4em"></span>
+    </div>
+    <div class="pick-wrap"><img id="overlay" class="ov" alt="view with detections">
+      <svg id="pick-layer" preserveAspectRatio="none"></svg></div>
+    <table><thead><tr><th>#</th><th></th><th class="a-champion">Champion</th><th class="a-star">Star</th><th class="a-pos">Where</th>
+      <th class="a-items">Items</th><th class="a-pos">Cell ok</th><th class="a-items">Items ok</th><th class="a-star">Star ok</th>
+      <th>False detection</th></tr></thead><tbody id="check-rows"></tbody></table>
+    <div id="added-wrap" style="display:none">
+      <h3 style="margin:1rem 0 .3rem">Units you placed</h3>
+      <table><thead><tr><th>#</th><th></th><th class="a-champion">Champion</th><th class="a-star">Star</th><th>Where</th>
+        <th class="a-items">Items</th><th></th></tr></thead>
+        <tbody id="added-rows"></tbody></table>
+      <p class="muted" style="margin:.3rem 0 0;font-size:.85rem">Saved with <b>Save check</b>: each becomes a labelled crop (cut
+        like a detection standing on that hex) and counts as a missed unit; named items become item examples (snapped to
+        the item's icon).</p>
+    </div>
+    <div style="margin-top:.7rem"><span class="a-pos">Missed units: <input id="missed" type="number" min="0" value="0" style="width:4rem;font:inherit">
+      <span class="muted" style="font-size:.85rem">(at least the units you placed; also count ones you don't place)</span></span>
+      <button id="check-save">Save check</button></div>
+    <h2 style="margin-top:1.4rem">Your items</h2>
+    <p class="muted" style="margin-top:0">Items you named that Data Dragon doesn't have yet (e.g. new PBE items). Each corrected
+      slot is kept as an example, also for known items, and used for recognition on the next Analyse / Re-classify.
+      When Data Dragon gets the item, it's linked automatically by name on <code>ddragon</code> refresh, or link it here.</p>
+    <div id="custom-items" class="muted">–</div>
+  </div>
+  <div id="aug-pane" class="panel" style="display:none">
+    <div class="row" style="align-items:center">
+      <h2 style="margin:0">Augments</h2>
+      <label>Game <select id="aug-session"></select></label>
+      <label class="muted"><input type="checkbox" id="aug-open"> only the ones to check</label>
+      <span id="aug-state" class="muted"></span>
+    </div>
+    <p class="muted" style="margin:.4rem 0 .6rem">Each card is one player's augment slot for the whole game: every crop of it
+      is labelled at once. Click crops to leave one out (a different board). The pictures are MetaTFT's, rebuilt in the
+      augment's tier with metatft.com's tier colours; crops are matched against them. Yellow cards are unknown or unsure.</p>
+    <datalist id="aug-names"></datalist>
+    <div id="aug-list"></div>
+  </div>
+</main>
+<script>
+renderChrome("label.html");
+const $ = (id) => document.getElementById(id);
+const msg = (t, cls = "err") => $("msg").replaceChildren(t ? el("div", { class: cls }, t) : "");
+let sid = null, champs = [], notUnit = "__not_a_unit__", notVisible = "__not_visible__";
+let curLabel = null, bulk = [], selected = new Set(), excluded = new Set(), focusIx = 0, lastClick = null, busy = false;
+let catInfo = {}, reviewMode = false;
+const shownName = (n) => n === notUnit ? "not a unit" : n === notVisible ? "not visible" : n;
+const post = (path, body) => api(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+// removes false detections for good (instead of a "not a unit" label); Undo brings them back on the next Re-classify
+async function removeDetections(ids, where = "msg") {
+  const r = await post("/api/detections/remove", { crop_ids: ids });
+  const undo = el("button", { onclick: async () => {
+    try { await post("/api/detections/restore", { crop_ids: r.removed });
+          msg(`${r.removed.length} detection(s) restored: they come back on the next Re-classify.`, "warn"); }
+    catch (e) { msg(e.message); } } }, "Undo");
+  const text = `Removed ${r.removed.length} detection(s). `;
+  if (where === "msg") $("msg").replaceChildren(el("div", { class: "warn" }, text, undo));
+  else $(where).replaceChildren(text, undo);
+  loadStats();
+  return r.removed;
+}
+const saved = (k, d) => { try { return localStorage.getItem(k) || d; } catch (e) { return d; } };
+const store = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* storage blocked */ } };
+
+async function loadStats() {
+  const s = await api("/api/labels/stats");
+  $("progress").textContent = `${s.total} labels (${s.champions} champions, ${s.not_unit} not a unit, ${s.not_visible || 0} not visible` +
+    `${s.auto ? `, ${s.auto} auto-accepted` : ""})` +
+    (catInfo.unlabelled != null ? ` · ${catInfo.unlabelled} crops unlabelled in ${catInfo.sessions} sessions` : "");
+}
+
+async function loadCatalog() {
+  const c = await api("/api/labels/catalog");
+  champs = c.champions; notUnit = c.not_unit; notVisible = c.not_visible || notVisible;
+  catInfo = { unlabelled: c.unlabelled, sessions: c.sessions, notUnitN: c.not_unit_labelled, notVisibleN: c.not_visible_labelled };
+  if (!c.metatft) msg("No MetaTFT unit list yet: run `python -m hexedge_recorder metatft` so labels use MetaTFT's names.", "warn");
+  else $("mt-info").textContent = `Labels: MetaTFT ${c.metatft.set} ${c.metatft.variant} (${c.metatft.release || "?"})`;
+  $("item-names").replaceChildren(...(c.items || []).map(x => el("option", { value: x })), el("option", { value: "no item" }));
+  $("champ-names").replaceChildren(...champs.map(x => el("option", { value: x.name })), el("option", { value: "not a unit" }), el("option", { value: "not visible" }));
+  if (!c.sessions) msg("No session has units yet: run Analyse on the Sessions page.", "warn");
+  renderChamps();
+  loadStats();
+}
+
+function sorted(list) {
+  const by = $("sort").value;
+  const cmp = { todo: (a, b) => b.todo - a.todo || a.name.localeCompare(b.name),
+                cost: (a, b) => (a.cost || 9) - (b.cost || 9) || a.name.localeCompare(b.name),
+                name: (a, b) => a.name.localeCompare(b.name),
+                labelled: (a, b) => a.labelled - b.labelled || b.todo - a.todo }[by];
+  return [...list].sort(cmp);
+}
+
+function renderChamps() {
+  const f = $("filter").value.trim().toLowerCase();
+  const shown = sorted(champs.filter(c => !f || c.name.toLowerCase().includes(f)));
+  const tiles = shown.map((c, i) => {
+    const tip = [c.traits.join(", "), c.unit_id ? `MetaTFT: ${c.unit_id}` : "not in MetaTFT's unit list",
+                 c.locked ? `locked: ${c.locked.condition}${c.locked.level ? ` (level ${c.locked.level}+)` : ""}` : ""].filter(Boolean).join("\n");
+    const b = el("button", { class: "champ" + (i === 0 && f ? " hit" : ""), title: tip, onclick: () => pick(c.name) });
+    if (c.icon) b.append(el("img", { src: c.icon, alt: "" }));
+    const kind = c.source === "metatft" ? (c.shop ? "" : "summon · ") : c.source === "label" ? "not in MetaTFT · " : "";
+    b.append(el("div", {}, c.name + (c.locked ? " 🔒" : "")),
+             el("div", { class: "n" }, `${kind}${c.cost ? c.cost + "g · " : ""}${c.labelled} labelled`),
+             el("div", { class: "todo" }, c.todo ? `~${c.todo} to do` : ""));
+    return b;
+  });
+  const special = (name, n, text) => el("button", { class: "champ special", onclick: () => pick(name) }, text, el("div", { class: "n" }, `${n || 0} labelled`));
+  if (!f || "not a unit".includes(f) || "remove".includes(f)) tiles.push(special(notUnit, catInfo.notUnitN, "Not a unit: remove detections"));
+  if (!f || "not visible".includes(f)) tiles.push(special(notVisible, catInfo.notVisibleN, "Not visible"));
+  if (f && !champs.some(c => c.name.toLowerCase() === f))
+    tiles.push(el("button", { class: "champ special", onclick: () => pick($("filter").value.trim()) }, `+ new label: "${$("filter").value.trim()}"`));
+  $("champs").replaceChildren(...tiles);
+}
+
+// ---------------------------------------------------------------- bulk
+function pick(name) {
+  if (!name) return;
+  curLabel = name; excluded = new Set(); setReview(false);
+  $("pick-panel").style.display = "none"; $("bulk-panel").style.display = "";
+  const c = champs.find(x => x.name === name);
+  $("bulk-title").textContent = shownName(name);
+  $("bulk-name2").textContent = shownName(name);
+  if (c && c.icon) { $("ref").src = c.icon; $("ref").style.display = ""; } else $("ref").style.display = "none";
+  $("undo-wrap").replaceChildren();
+  nextBulk();
+}
+
+async function nextBulk() {
+  busy = true;
+  $("grid").replaceChildren(el("div", { class: "muted" }, "Loading…"));
+  try {
+    const r = await post("/api/labels/candidates", { label: curLabel, exclude: [...excluded], limit: +$("bulk-size").value });
+    bulk = r.items; selected = new Set(); focusIx = 0; lastClick = null;
+    $("examples").replaceChildren(...(r.example_urls || []).slice(-6).map(u => el("img", { src: u, alt: "" })));
+    const how = r.examples ? `ranked by similarity to your ${r.examples} ${shownName(curLabel)} label(s)` : "ranked by the model's guesses (no labels yet)";
+    $("bulk-info").textContent = `${r.unlabelled} unlabelled crops left in all sessions (${excluded.size} skipped for this label) · ${how}`;
+    if (r.stale_sessions && r.stale_sessions.length)
+      msg(`Sessions ${r.stale_sessions.join(", ")} have guesses from an older model, so their crops are ranked by guess only. Re-classify all sessions to fix.`, "warn");
+    renderBulk();
+  } catch (e) { msg(e.message); }
+  busy = false;
+}
+
+// review mode: the crops already labelled curLabel, to tick and remove the wrong ones
+function setReview(on) {
+  reviewMode = on;
+  $("review").classList.toggle("on", on);
+  $("review-help").style.display = on ? "" : "none";
+  $("bulk-help").style.display = on ? "none" : "";
+  $("all").style.display = $("none").style.display = on ? "none" : "";
+}
+async function loadReview() {
+  busy = true;
+  $("grid").replaceChildren(el("div", { class: "muted" }, "Loading…"));
+  try {
+    const r = await api(`/api/labels/labelled?label=${encodeURIComponent(curLabel)}&limit=1000`);
+    bulk = r.items; selected = new Set(); focusIx = 0; lastClick = null;
+    $("review-name").textContent = shownName(curLabel);
+    $("bulk-info").textContent = `${r.total} crops labelled ${shownName(curLabel)}` + (r.total > r.items.length ? ` (showing the newest ${r.items.length})` : "");
+    renderBulk();
+  } catch (e) { msg(e.message); }
+  busy = false;
+}
+
+function renderBulk() {
+  $("grid").style.setProperty("--tile", $("tile-size").value + "px");
+  if (!bulk.length) { $("grid").replaceChildren(el("div", { class: "muted" }, reviewMode ? `No crops labelled ${shownName(curLabel)}.` : `No more unlabelled crops for ${shownName(curLabel)}.`)); updateSave(); return; }
+  if (reviewMode) {
+    $("grid").replaceChildren(...bulk.map((u, i) => {
+      const t = el("div", { class: "tile" + (selected.has(u.crop_id) ? " sel" : "") + (i === focusIx ? " focus" : ""),
+                            title: `${u.crop_id}
+${u.source} ${u.t || ""}` },
+        el("img", { src: u.url, alt: "", loading: "lazy" }), el("span", { class: "ix" }, String(i + 1)),
+        el("span", { class: "meta" }, `${u.star ? u.star + "★ · " : ""}${u.source}`));
+      t.addEventListener("click", (e) => clickTile(i, e.shiftKey));
+      return t;
+    }));
+    updateSave(); return;
+  }
+  $("grid").replaceChildren(...bulk.map((u, i) => {
+    const sim = u.similarity != null ? `${Math.round(u.similarity * 100)}%` : (u.guess_score ? `guess ${Math.round(u.guess_score * 100)}%` : "");
+    const t = el("div", { class: "tile" + (selected.has(u.crop_id) ? " sel" : "") + (i === focusIx ? " focus" : ""),
+                          title: `${u.crop_id}\nguess: ${u.guess ? shownName(u.guess) : "none"}\n${u.stage || "?"} · ${u.owner === "self" ? "your board" : u.owner || "?"}` },
+      el("img", { src: u.url, alt: "", loading: "lazy" }), el("span", { class: "ix" }, String(i + 1)),
+      el("span", { class: "meta" }, `${sim}${u.star ? " · " + u.star + "★" : ""}${u.guess && u.guess !== curLabel ? " · " + shownName(u.guess) : ""}`));
+    t.addEventListener("click", (e) => clickTile(i, e.shiftKey));
+    return t;
+  }));
+  updateSave();
+}
+
+function clickTile(i, range) {
+  if (range && lastClick !== null) {
+    const [a, b] = [Math.min(lastClick, i), Math.max(lastClick, i)];
+    const on = !selected.has(bulk[i].crop_id);
+    for (let k = a; k <= b; k++) on ? selected.add(bulk[k].crop_id) : selected.delete(bulk[k].crop_id);
+  } else {
+    const id = bulk[i].crop_id;
+    selected.has(id) ? selected.delete(id) : selected.add(id);
+  }
+  lastClick = i; focusIx = i;
+  refreshTiles();
+}
+function refreshTiles() {
+  [...$("grid").children].forEach((t, i) => {
+    if (!bulk[i]) return;
+    t.classList.toggle("sel", selected.has(bulk[i].crop_id));
+    t.classList.toggle("focus", i === focusIx);
+  });
+  updateSave();
+}
+function updateSave() {
+  const n = selected.size;
+  if (reviewMode) {
+    $("save").textContent = n ? (curLabel === notUnit ? `Remove ${n} detection(s) for good (Enter)` : `Remove ${n} wrong label(s) (Enter)`)
+                              : (curLabel === notUnit ? "Tick the ones to remove (A: all)" : "Tick the wrong ones");
+    $("save").disabled = !n;
+    return;
+  }
+  $("save").textContent = n ? (curLabel === notUnit ? `Remove ${n} detection(s) · next bulk (Enter)` : `Save ${n} as ${shownName(curLabel)} · next bulk (Enter)`)
+                            : (bulk.length ? "None fit · next bulk (Enter)" : "Done");
+  $("save").disabled = !bulk.length;
+}
+
+async function removeWrong() {
+  const ids = bulk.filter(u => selected.has(u.crop_id)).map(u => u.crop_id);
+  if (!ids.length) return;
+  busy = true;
+  if (curLabel === notUnit) {                // old "not a unit" labels -> the detections removed instead
+    try { await removeDetections(ids, "undo-wrap"); } catch (e) { msg(e.message); }
+    busy = false; loadReview(); return;
+  }
+  try {
+    const r = await post("/api/labels/remove", { crop_ids: ids });
+    const label = curLabel, done = r.removed;
+    const undo = el("button", { onclick: async () => {
+      try { await post("/api/labels/bulk", { crop_ids: done, label }); $("undo-wrap").textContent = `Undone: ${done.length} label(s) back.`;
+            if (reviewMode && curLabel === label) loadReview(); loadStats(); }
+      catch (e) { msg(e.message); } } }, "Undo");
+    $("undo-wrap").replaceChildren(`Removed ${done.length} label(s) of ${shownName(label)}. `, undo);
+    const c = champs.find(x => x.name === label);
+    if (c) c.labelled = Math.max(0, c.labelled - done.length);
+    loadStats();
+  } catch (e) { msg(e.message); busy = false; return; }
+  busy = false;
+  loadReview();
+}
+
+async function save() {
+  if (busy || !bulk.length) return;
+  if (reviewMode) return removeWrong();
+  busy = true;
+  const ids = bulk.filter(u => selected.has(u.crop_id)).map(u => u.crop_id);
+  bulk.forEach(u => { if (!selected.has(u.crop_id)) excluded.add(u.crop_id); });
+  try {
+    if (ids.length && curLabel === notUnit) {          // false detections: removed, not labelled
+      await removeDetections(ids, "undo-wrap");
+      catInfo.unlabelled = Math.max(0, (catInfo.unlabelled || 0) - ids.length);
+    } else if (ids.length) {
+      await post("/api/labels/bulk", { crop_ids: ids, label: curLabel });
+      const label = curLabel;
+      const undo = el("button", { onclick: async () => {
+        try { for (const id of ids) await api(`/api/labels/${id}`, { method: "DELETE" });
+              $("undo-wrap").textContent = `Undone: ${ids.length} label(s) removed.`; loadCatalog(); }
+        catch (e) { msg(e.message); } } }, "Undo");
+      $("undo-wrap").replaceChildren(`Saved ${ids.length} as ${shownName(label)}. `, undo);
+      const c = champs.find(x => x.name === label);
+      if (c) { c.labelled += ids.length; c.todo = Math.max(0, c.todo - ids.length); }
+      loadStats();
+    } else {
+      $("undo-wrap").textContent = "Nothing saved; those crops are skipped for this label.";
+    }
+  } catch (e) { msg(e.message); busy = false; return; }
+  busy = false;
+  nextBulk();
+}
+
+function backToPick() {
+  if (selected.size && !confirm(`${selected.size} crop(s) are ticked but not saved. Leave anyway?`)) return;
+  curLabel = null; bulk = [];
+  $("bulk-panel").style.display = "none"; $("pick-panel").style.display = "";
+  $("filter").value = ""; loadCatalog(); $("filter").focus();
+}
+
+function cols() {
+  const g = $("grid"); const first = g.children[0];
+  if (!first || !first.offsetWidth) return 1;
+  return Math.max(1, Math.round(g.clientWidth / (first.offsetWidth + 6)));
+}
+document.addEventListener("keydown", (e) => {
+  if ($("bulk-panel").style.display === "none" || $("label-pane").style.display === "none") return;
+  if (e.target && ["INPUT", "SELECT", "TEXTAREA"].includes(e.target.tagName)) return;
+  const n = bulk.length;
+  const mv = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols(), ArrowUp: -cols() }[e.key];
+  if (mv && n) { focusIx = Math.max(0, Math.min(n - 1, focusIx + mv)); refreshTiles(); e.preventDefault(); }
+  else if (e.key === " " && n) { clickTile(focusIx, e.shiftKey); e.preventDefault(); }
+  else if (e.key === "a" || e.key === "A") { bulk.forEach(u => selected.add(u.crop_id)); refreshTiles(); }
+  else if (e.key === "n" || e.key === "N") { selected.clear(); refreshTiles(); }
+  else if (e.key === "Enter") { save(); e.preventDefault(); }
+  else if (e.key === "Escape") backToPick();
+});
+
+$("filter").addEventListener("input", renderChamps);
+$("filter").addEventListener("keydown", (e) => {
+  if (e.key !== "Enter") return;
+  const f = $("filter").value.trim().toLowerCase();
+  if (!f) return;
+  const c = sorted(champs).find(c => c.name.toLowerCase().includes(f));
+  if (c) pick(c.name); else if ("not a unit".includes(f)) pick(notUnit); else if ("not visible".includes(f)) pick(notVisible);
+});
+$("sort").addEventListener("change", () => { store("label-sort", $("sort").value); renderChamps(); });
+$("bulk-size").addEventListener("change", () => store("label-bulk", $("bulk-size").value));
+$("tile-size").addEventListener("change", () => { store("label-tile", $("tile-size").value); $("grid").style.setProperty("--tile", $("tile-size").value + "px"); });
+$("sort").value = saved("label-sort", "todo"); $("bulk-size").value = saved("label-bulk", "40"); $("tile-size").value = saved("label-tile", "112");
+$("save").addEventListener("click", save);
+$("all").addEventListener("click", () => { bulk.forEach(u => selected.add(u.crop_id)); refreshTiles(); });
+$("none").addEventListener("click", () => { selected.clear(); refreshTiles(); });
+$("back").addEventListener("click", backToPick);
+$("review").addEventListener("click", () => { if (busy) return; setReview(!reviewMode); $("undo-wrap").replaceChildren(); reviewMode ? loadReview() : nextBulk(); });
+
+// ---------------------------------------------------------------- re-classify all
+async function pollReclass() {
+  const r = await api("/api/labels/reclassify");
+  const t = { idle: "", running: `re-classifying: ${(r.done || []).length} of ${(r.sessions || []).length} sessions done…`,
+              done: `re-classified ${(r.done || []).length} sessions`, error: `re-classify stopped: ${r.error}` }[r.state] || "";
+  $("reclass-state").textContent = t;
+  $("reclass").disabled = r.state === "running";
+  if (r.state === "running") setTimeout(pollReclass, 3000);
+  else if (r.state === "done") loadCatalog();
+}
+$("dataset").addEventListener("click", async () => {
+  $("dataset").disabled = true; $("dataset-state").textContent = "exporting…";
+  try {
+    const r = await post("/api/labels/dataset", { checked_only: $("dataset-checked").checked });
+    $("dataset-state").textContent = `${r.images} views (${r.checked_images} checked), ${r.units} units (${r.units_labelled} named, ` +
+      `${r.units_placed} placed by you), ${r.items} items → ${r.dir}`;
+  } catch (e) { $("dataset-state").textContent = ""; msg(e.message); }
+  $("dataset").disabled = false;
+});
+$("reclass").addEventListener("click", async () => {
+  try { await post("/api/labels/reclassify", {}); pollReclass(); } catch (e) { msg(e.message); }
+});
+
+// sessions: only the view check is per session
+async function loadSessions() {
+  const list = await api("/api/labels/sessions");
+  $("session").replaceChildren(...list.map(s => el("option", { value: s.id }, `${s.id} (${s.units} units, ${s.labelled} labelled)`)));
+  sid = $("session").value || null;
+  $("q-session").replaceChildren(el("option", { value: "" }, "All sessions"),
+    ...list.map(s => el("option", { value: s.id }, `${s.id} (${s.units} units)`)));
+}
+$("session").addEventListener("change", () => { sid = $("session").value; loadCheck(); });
+
+// -- view check ----------------------------------------------------------------------
+let checkViews = [];
+// what you check (positions / champions / stars / items), remembered in this browser
+const ASPECTS = ["pos", "champion", "star", "items"];
+let aspects = (() => {
+  const q = new URLSearchParams(location.search).get("aspects");      // e.g. label.html?tab=check&aspects=pos
+  if (q) { const a = q.split(",").filter(x => ASPECTS.includes(x)); if (a.length) return a; }
+  try { const a = JSON.parse(localStorage.getItem("hexedge.checkAspects")); if (Array.isArray(a) && a.length) return a.filter(x => ASPECTS.includes(x)); }
+  catch (e) {}
+  return [...ASPECTS];
+})();
+const has = (a) => aspects.includes(a);
+const aspectsOf = (chk) => !chk ? [] : Array.isArray(chk.aspects) ? chk.aspects : ASPECTS;
+const isDone = (v) => !!v.checked && aspects.every(a => aspectsOf(v.checked).includes(a));
+function applyAspects() {
+  for (const a of ASPECTS) $("check-pane").classList.toggle("no-" + a, !has(a));
+  document.querySelectorAll("#aspects input").forEach(c => { c.checked = has(c.dataset.aspect); });
+}
+document.querySelectorAll("#aspects input").forEach(c => c.addEventListener("change", () => {
+  const next = ASPECTS.filter(a => a === c.dataset.aspect ? c.checked : has(a));
+  if (!next.length) { c.checked = true; return; }          // at least one
+  aspects = next;
+  try { localStorage.setItem("hexedge.checkAspects", JSON.stringify(aspects)); } catch (e) {}
+  applyAspects();
+  if (sid) loadCheck(+$("check-view").value);
+}));
+applyAspects();
+// keep: the view to show; advance: show the next unchecked view after it instead (after Save check)
+async function loadCheck(keep, advance) {
+  const c = await api(`/api/sessions/${sid}/units/check`);
+  checkViews = c.views;
+  const names = { pos: "positions", champion: "champions", star: "stars", items: "items" };
+  $("check-count").textContent = `${checkViews.filter(isDone).length} of ${c.views.length} views checked (${aspects.map(a => names[a]).join(", ")})`;
+  $("check-view").replaceChildren(...checkViews.map(v => el("option", { value: v.view_idx },
+    `${isDone(v) ? "✓ " : v.checked ? "◐ " : ""}view ${v.view_idx} · ${v.stage || "?"} · ${v.owner === "self" ? "you" : v.owner} · ${v.units.length} units`)));
+  let next = keep != null ? checkViews.find(v => v.view_idx === keep) : null;
+  if (next && advance) {
+    const i = checkViews.indexOf(next);
+    const after = [...checkViews.slice(i + 1), ...checkViews.slice(0, i)].find(v => !isDone(v));
+    if (after) { next = after; $("check-pane").scrollIntoView({ behavior: "smooth", block: "start" }); }
+    else msg("Saved. Every view of this session is checked.", "warn");
+  }
+  next = next || checkViews.find(v => !isDone(v)) || checkViews[0];
+  if (next) { $("check-view").value = next.view_idx; showCheck(next); }
+}
+// the next unchecked view after the one shown, wrapping round (never the one already shown)
+function nextUnchecked() {
+  const shown = +$("check-view").value;
+  const cur = checkViews.findIndex(v => v.view_idx === shown);
+  for (let k = 1; k <= checkViews.length; k++) {
+    const v = checkViews[(cur + k) % checkViews.length];
+    if (!isDone(v) && v.view_idx !== shown) return v;
+  }
+  return null;
+}
+// champion + star of one unit, saved as a label straight from the view check; ✕ removes the label
+function champCell(u) {
+  // the guess is filled in (saved as a label on Save check unless you change it); the field may not stay empty
+  const inp = el("input", { list: "champ-names", value: u.label ? shownName(u.label) : (u.champion || ""), autocomplete: "off",
+                            placeholder: "champion (required)", style: "width:11rem;font:inherit", "data-champ": u.idx });
+  const state = el("span", { class: u.label ? "ok" : "muted", style: "margin-left:.35rem;font-size:.8rem" },
+                   u.label ? "✓ labelled" : u.champion ? "guess" : "");
+  inp.addEventListener("input", () => inp.classList.remove("missing"));
+  const del = el("button", { title: "Remove this label (the crop goes back to unlabelled)",
+                             style: "padding:.05rem .4rem;font-size:.8rem;margin-left:.25rem" + (u.label ? "" : ";display:none") }, "✕");
+  const star = el("select", {}, ...[1, 2, 3].map(n => el("option", { value: String(n) }, `${n}★`)));
+  star.value = String(u.label_star || u.star || 1);
+  const save = async () => {
+    const txt = inp.value.trim();
+    if (!txt || !u.crop_id) return;
+    if (txt.toLowerCase() === "not a unit") { removeCheckUnit(u); return; }
+    const name = txt.toLowerCase() === "not a unit" ? notUnit : txt.toLowerCase() === "not visible" ? notVisible
+      : (champs.find(c => c.name.toLowerCase() === txt.toLowerCase()) || {}).name;
+    if (!name) { state.className = "err"; state.textContent = "unknown champion"; return; }
+    if (name === u.label && +star.value === u.label_star) return;
+    try {
+      await post("/api/labels", { crop_id: u.crop_id, label: name, star: +star.value });
+      u.label = name; u.label_star = +star.value; inp.value = shownName(name);
+      state.className = "ok"; state.textContent = "✓ saved"; del.style.display = ""; loadStats();
+    } catch (e) { state.className = "err"; state.textContent = e.message; }
+  };
+  del.addEventListener("click", async () => {
+    try {
+      await api(`/api/labels/${u.crop_id}`, { method: "DELETE" });
+      u.label = null; u.label_star = null; inp.value = ""; del.style.display = "none";
+      state.className = "muted"; state.textContent = "label removed: name it before saving"; loadStats();
+    } catch (e) { state.className = "err"; state.textContent = e.message; }
+  });
+  inp.addEventListener("change", save);
+  inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); inp.blur(); } });
+  star.addEventListener("change", () => { if (inp.value.trim()) save(); });
+  return [el("td", { class: "a-champion", style: "white-space:nowrap" }, inp, del, state), el("td", { class: "a-star" }, star)];
+}
+
+// state of the shown view: true positions / items of detected units, where you clicked items of units without a
+// bar (itemPts), the units you placed by hand (added), and the click mode on the picture
+let geom = null, mode = null, truePos = {}, trueItems = {}, itemPts = {}, added = [], curUnits = [], itemInputs = {};
+// the 3 item slots of a unit as detected: a name, "" (an item that wasn't identified) or "no item"
+const detItems = (u) => [0, 1, 2].map(k => u.items[k] === undefined ? "no item" : (u.items[k] === "?" ? "" : u.items[k]));
+const knownItems = () => new Set([...$("item-names").options].map(o => o.value.toLowerCase()));
+// asks before an unknown name becomes a custom item; false = keep the previous value
+function confirmItem(inp) {
+  const v = inp.value.trim();
+  if (!v || knownItems().has(v.toLowerCase())) return true;
+  if (!confirm(`"${v}" isn't a known item. Create it as your own custom item?\n\nIt can be linked to the official Data Dragon item later.`)) return false;
+  $("item-names").append(el("option", { value: v }));
+  return true;
+}
+function itemsCell(u) {
+  const det = detItems(u), start = trueItems[u.idx] || det;
+  const inputs = [0, 1, 2].map(k => el("input", { list: "item-names", value: start[k] === "?" ? "" : start[k], placeholder: "?",
+                                                   autocomplete: "off", style: "width:8.5rem;font:inherit;font-size:.8rem" }));
+  itemInputs[u.idx] = inputs;
+  inputs.forEach(i => { i.dataset.prev = i.value; });
+  const changed = (ev) => {
+    const inp = ev && ev.target;
+    if (inp && !confirmItem(inp)) { inp.value = inp.dataset.prev; return; }
+    if (inp) inp.dataset.prev = inp.value;
+    const vals = inputs.map(i => i.value.trim() || "?");
+    trueItems[u.idx] = vals;
+    const ok = document.querySelector(`#check-rows input[data-i="${u.idx}"][data-f="items_ok"]`);
+    if (ok) ok.checked = vals.every((v, k) => v === (det[k] || "?"));
+  };
+  inputs.forEach(i => { i.addEventListener("change", changed); i.addEventListener("keydown", e => { if (e.key === "Enter") i.blur(); }); });
+  const add = el("button", { style: "padding:.1rem .45rem;font-size:.8rem;margin-left:.2rem", title: "Click the item's centre on the picture",
+                             onclick: () => setMode(mode && mode.kind === "item" && mode.unit === u ? null : { kind: "item", unit: u }) }, "+ item");
+  return el("td", { class: "a-items", style: "white-space:nowrap" }, ...inputs, add);
+}
+const posOf = (u) => u.zone === "bench" && u.bench_slot ? `bench_${u.bench_slot}` : (u.cell || null);
+const posText = (n) => n ? n.replace("_", " ") : "–";
+function whereText(u) {
+  const cur = posOf(u), t = truePos[u.idx];
+  const tag = u.anchor === "slot" ? " (no bar)" : "";
+  if (!t) return posText(cur) + tag;
+  return t === cur ? `${posText(cur)} ✓` : `${posText(cur)} → ${posText(t)}`;
+}
+const addedNo = (a) => `A${added.indexOf(a) + 1}`;
+const HINTS = { pos: (m) => `Unit ${m.unit.idx}: click the hex or bench slot where it stands (Del: not a unit, Esc: cancel).`,
+                add: () => "Click the hex or bench slot the missed unit stands on.",
+                move: (m) => `Placed unit ${addedNo(m.added)}: click its hex or bench slot.`,
+                item: (m) => `Click the centre of the item of ${m.added ? "placed unit " + addedNo(m.added) : "unit " + m.unit.idx}.` };
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll("#check-rows tr, #added-rows tr").forEach(tr => tr.classList.remove("picking"));
+  if (m && m.unit) { const tr = document.querySelector(`#check-rows tr[data-i="${m.unit.idx}"]`); if (tr) tr.classList.add("picking"); }
+  if (m && m.added) { const tr = $("added-rows").children[added.indexOf(m.added)]; if (tr) tr.classList.add("picking"); }
+  $("pick-layer").classList.toggle("on", m !== null || has("pos"));
+  $("add-unit").classList.toggle("primary", !!m && m.kind === "add");
+  $("pick-hint").textContent = m ? HINTS[m.kind](m)
+    : has("pos") ? "Click an empty slot to add a unit, a blue one to take it away, a green one to move it." : "";
+  drawGeom();
+}
+const takenPos = (except) => new Set([...curUnits.map(u => truePos[u.idx] || posOf(u)),
+                                       ...added.filter(a => a !== except).map(a => a.pos)].filter(Boolean));
+function posCenter(name) {
+  if (!geom) return null;
+  const c = geom.cells.find(c => c.name === name);
+  if (c) return [c.points.reduce((a, p) => a + p[0], 0) / c.points.length, c.points.reduce((a, p) => a + p[1], 0) / c.points.length];
+  const b = geom.bench.find(b => b.name === name);
+  return b ? [b.x, b.y] : null;
+}
+// which unit stands where: detected units (at their true or detected position) and the ones you placed
+function occupants() {
+  const m = new Map();
+  for (const u of curUnits) { const p = truePos[u.idx] || posOf(u); if (p) m.set(p, { u }); }
+  added.forEach(a => m.set(a.pos, { a }));
+  return m;
+}
+// positions mode, no unit picked: empty slot -> place a unit, placed unit -> take it away, detected unit -> move it
+function occClick(name) {
+  const o = occupants().get(name);
+  if (!o) {
+    added.push({ n: null, pos: name, champion: "", star: 1, items: [], crop: null });
+    $("missed").value = Math.max(+$("missed").value || 0, added.length);
+    renderAdded();
+  } else if (o.a) {
+    const before = added.length;
+    added.splice(added.indexOf(o.a), 1);
+    if (+$("missed").value === before) $("missed").value = added.length;
+    renderAdded();
+  } else setMode({ kind: "pos", unit: o.u });
+}
+function clickPos(name) {
+  if (!mode) { if (has("pos")) occClick(name); return; }
+  if (mode.kind === "pos") {
+    const u = mode.unit;
+    truePos[u.idx] = name;
+    $(`where-${u.idx}`).textContent = whereText(u);
+    $(`where-${u.idx}`).classList.remove("missing");
+    const ok = document.querySelector(`#check-rows input[data-i="${u.idx}"][data-f="cell_ok"]`);
+    if (ok) ok.checked = name === posOf(u);
+    setMode(null);
+  } else if (mode.kind === "add" || mode.kind === "move") {
+    if (takenPos(mode.added).has(name) && !confirm(`${posText(name)} already has a unit. Place it there anyway?`)) return;
+    const adding = mode.kind === "add";
+    if (adding) {
+      added.push({ n: null, pos: name, champion: "", star: 1, items: [], crop: null });
+      $("missed").value = Math.max(+$("missed").value || 0, added.length);
+    } else mode.added.pos = name;
+    setMode(null); renderAdded();
+    if (adding) { const ins = $("added-rows").lastElementChild.querySelector("input"); if (ins) ins.focus(); }
+  }
+}
+function clickItem(x, y) {
+  const m = mode;
+  if (!m || m.kind !== "item") return;
+  if (m.added) {
+    if (m.added.items.length >= 3) { setMode(null); return; }
+    m.added.items.push({ name: "", x, y });
+    setMode(null); renderAdded();
+    const ins = $("added-rows").children[added.indexOf(m.added)].querySelectorAll("input[list=item-names]");
+    if (ins.length) ins[ins.length - 1].focus();
+    return;
+  }
+  const u = m.unit, inputs = itemInputs[u.idx];
+  let slot;
+  if (u.bar && geom && geom.item) {          // items sit in a row under the bar: the slot follows from x
+    slot = Math.max(0, Math.min(2, Math.floor((x - (u.bar[0] + geom.item.x0)) / geom.item.pitch)));
+  } else {                                   // no bar to measure from: the next slot without a click
+    const pts = itemPts[u.idx] || (itemPts[u.idx] = [null, null, null]);
+    slot = pts.findIndex(p => p === null);
+    if (slot < 0) slot = 2;
+    pts[slot] = [Math.round(x), Math.round(y)];
+  }
+  setMode(null);
+  if (inputs && inputs[slot]) { inputs[slot].focus(); inputs[slot].select(); }
+}
+function drawGeom() {
+  const svg = $("pick-layer"); svg.replaceChildren();
+  if (!geom) return;
+  const ns = "http://www.w3.org/2000/svg", mk = (t, a) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const label = (x, y, txt) => { const t = mk("text", { x, y: y + 8, "text-anchor": "middle" }); t.textContent = txt; svg.append(t); };
+  svg.setAttribute("viewBox", `0 0 ${geom.resolution[0]} ${geom.resolution[1]}`);
+  if ((mode && ["pos", "add", "move"].includes(mode.kind)) || (!mode && has("pos"))) {
+    const occ = occupants(), sel = mode && mode.kind === "pos" ? (truePos[mode.unit.idx] || posOf(mode.unit)) : null;
+    const cls = (name) => { const o = occ.get(name); return "occ " + (name === sel ? "sel" : !o ? "empty" : o.a ? "add" : "det"); };
+    const tag = (name, dflt) => { const o = occ.get(name); return !o ? dflt : o.a ? `A${added.indexOf(o.a) + 1}` : `#${o.u.idx}`; };
+    for (const c of geom.cells) {
+      const pg = mk("polygon", { points: c.points.map(p => p.join(",")).join(" "), class: cls(c.name) });
+      pg.addEventListener("click", () => clickPos(c.name)); pg.append(mk("title", {})); pg.lastChild.textContent = c.name;
+      svg.append(pg);
+      const [cx, cy] = posCenter(c.name); label(cx, cy, tag(c.name, c.name.slice(5)));
+    }
+    for (const b of geom.bench) {
+      const ci = mk("circle", { cx: b.x, cy: b.y, r: 42, class: cls(b.name) });
+      ci.addEventListener("click", () => clickPos(b.name)); ci.append(mk("title", {})); ci.lastChild.textContent = b.name;
+      svg.append(ci);
+      label(b.x, b.y, tag(b.name, "B" + b.name.slice(6)));
+    }
+  }
+  if (mode && mode.kind === "item") {        // anywhere on the picture
+    const r = mk("rect", { x: 0, y: 0, width: geom.resolution[0], height: geom.resolution[1], fill: "transparent" });
+    r.addEventListener("click", (e) => {
+      const b = svg.getBoundingClientRect();
+      clickItem((e.clientX - b.left) / b.width * geom.resolution[0], (e.clientY - b.top) / b.height * geom.resolution[1]);
+    });
+    svg.append(r);
+  }
+  // markers (not clickable): the units you placed and the items you clicked
+  added.forEach((a, i) => {
+    const c = posCenter(a.pos); if (!c) return;
+    if (!has("pos")) { svg.append(mk("circle", { cx: c[0], cy: c[1], r: 30, class: "placed" })); label(c[0], c[1] - 46, `A${i + 1}`); }
+    a.items.forEach((it, k) => { svg.append(mk("rect", { x: it.x - 16, y: it.y - 16, width: 32, height: 32, class: "placed-item" }));
+                                 label(it.x, it.y - 30, String(k + 1)); });
+  });
+  for (const [idx, pts] of Object.entries(itemPts))
+    pts.forEach((p, k) => { if (p) { svg.append(mk("rect", { x: p[0] - 16, y: p[1] - 16, width: 32, height: 32, class: "placed-item" }));
+                                     label(p[0], p[1] - 30, `${idx}.${k + 1}`); } });
+}
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && mode !== null) { setMode(null); return; }
+  if ($("check-pane").style.display === "none") return;
+  const typing = /^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test((document.activeElement || {}).tagName || "");
+  if ((e.key === "Delete" || e.key === "Backspace") && !typing && mode && mode.kind === "pos") {
+    e.preventDefault(); const u = mode.unit; setMode(null); removeCheckUnit(u);
+  } else if (e.key === "Enter" && !typing && !mode) { e.preventDefault(); $("check-save").click(); }
+});
+
+function renderAdded() {
+  $("added-wrap").style.display = added.length ? "" : "none";
+  const small = "padding:.1rem .45rem;font-size:.8rem";
+  $("added-rows").replaceChildren(...added.map((a, i) => {
+    const champ = el("input", { list: "champ-names", value: a.champion || "", placeholder: "champion (required)", autocomplete: "off",
+                                style: "width:11rem;font:inherit", "data-added": i });
+    champ.addEventListener("input", () => champ.classList.remove("missing"));
+    const state = el("span", { class: "muted", style: "margin-left:.35rem;font-size:.8rem" },
+                     a.crop_id && a.label ? "✓ labelled" : a.crop_id ? "label removed" : "");
+    champ.addEventListener("change", () => {
+      const txt = champ.value.trim();
+      const c = champs.find(c => c.name.toLowerCase() === txt.toLowerCase());
+      if (txt && !c) { state.className = "err"; state.textContent = "unknown champion"; return; }
+      a.champion = c ? c.name : ""; champ.value = a.champion; state.className = "muted"; state.textContent = "";
+    });
+    champ.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); champ.blur(); } });
+    const star = el("select", {}, ...[1, 2, 3].map(n => el("option", { value: String(n) }, `${n}★`)));
+    star.value = String(a.star || 1);
+    star.addEventListener("change", () => { a.star = +star.value; });
+    const items = a.items.map((it, k) => {
+      const inp = el("input", { list: "item-names", value: it.name, placeholder: "item name", autocomplete: "off", style: "width:8.5rem;font:inherit;font-size:.8rem" });
+      inp.dataset.prev = it.name;
+      inp.addEventListener("change", () => { if (!confirmItem(inp)) { inp.value = inp.dataset.prev; return; } it.name = inp.value.trim(); inp.dataset.prev = inp.value; });
+      inp.addEventListener("keydown", e => { if (e.key === "Enter") inp.blur(); });
+      const x = el("button", { title: "Remove this item", style: "padding:0 .3rem;font-size:.75rem", onclick: () => { a.items.splice(k, 1); renderAdded(); } }, "✕");
+      return el("span", { style: "white-space:nowrap;margin-right:.3rem" }, inp, x);
+    });
+    return el("tr", {},
+      el("td", {}, `A${i + 1}`), el("td", {}, a.crop ? el("img", { src: a.crop }) : ""),
+      el("td", { class: "a-champion", style: "white-space:nowrap" }, champ, state), el("td", { class: "a-star" }, star),
+      el("td", { style: "white-space:nowrap" }, posText(a.pos), " ", el("button", { style: small, onclick: () => setMode({ kind: "move", added: a }) }, "move")),
+      el("td", { class: "a-items" }, ...items, a.items.length < 3 ? el("button", { style: small, onclick: () => setMode({ kind: "item", added: a }) }, "+ item") : ""),
+      el("td", {}, el("button", { class: "danger", style: small, title: "Remove this unit (and its label, on Save check)",
+                                  onclick: () => { added.splice(i, 1); renderAdded(); } }, "remove")));
+  }));
+  drawGeom();
+}
+
+function showCheck(v) {
+  $("overlay").src = v.overlay;
+  const saved = (v.checked && v.checked.units) || {};
+  $("missed").value = v.checked ? v.checked.missed : 0;
+  curUnits = v.units; truePos = {}; trueItems = {}; itemPts = {}; itemInputs = {};
+  for (const [k, x] of Object.entries(saved)) {
+    if (x.true_pos) truePos[+k] = x.true_pos;
+    if (x.true_items) trueItems[+k] = x.true_items;
+    if (x.item_points) itemPts[+k] = [0, 1, 2].map(i => x.item_points[i] || null);
+  }
+  added = ((v.checked && v.checked.added) || []).map(a => ({ n: a.n, pos: a.pos, champion: a.champion || "", star: a.star || 1,
+    crop: a.crop, crop_id: a.crop_id, label: a.label,
+    items: (a.items || []).map(it => ({ name: it.name, x: it.box[0] + it.box[2] / 2, y: it.box[1] + it.box[3] / 2 })) }));
+  geom = null; setMode(null);
+  api(`/api/sessions/${sid}/units/geometry/${v.view_idx}`).then(g => { geom = g; drawGeom(); }).catch(() => {});
+  const box = (idx, f, def, a) => { const c = el("input", { type: "checkbox", "data-i": idx, "data-f": f, "data-a": a }); c.checked = (saved[idx] || {})[f] ?? def; return el("td", { class: "a-" + a }, c); };
+  $("check-rows").replaceChildren(...v.units.map(u => el("tr", { "data-i": u.idx },
+    el("td", {}, String(u.idx)), el("td", {}, u.crop ? el("img", { src: u.crop }) : ""), ...champCell(u),
+    el("td", { class: "a-pos", style: "white-space:nowrap" }, el("span", { id: `where-${u.idx}` }, whereText(u)), " ",
+       el("button", { style: "padding:.1rem .45rem;font-size:.8rem",
+                      onclick: () => setMode(mode && mode.kind === "pos" && mode.unit === u ? null : { kind: "pos", unit: u }) }, "pick")),
+    itemsCell(u),
+    box(u.idx, "cell_ok", true, "pos"), box(u.idx, "items_ok", true, "items"), box(u.idx, "star_ok", true, "star"),
+    el("td", {}, el("button", { class: "danger", style: "padding:.1rem .45rem;font-size:.8rem", title: "Not a unit: remove this detection for good",
+                                onclick: () => removeCheckUnit(u) }, "remove")))));
+  renderAdded();
+}
+// a false detection: gone from the view (and every later analysis), its row and markers too
+async function removeCheckUnit(u) {
+  if (!u.crop_id) return;
+  try { await removeDetections([u.crop_id]); } catch (e) { msg(e.message); return; }
+  curUnits = curUnits.filter(x => x !== u);
+  const v = checkViews.find(x => x.view_idx === +$("check-view").value);
+  if (v) v.units = v.units.filter(x => x !== u);
+  delete truePos[u.idx]; delete trueItems[u.idx]; delete itemPts[u.idx]; delete itemInputs[u.idx];
+  const tr = document.querySelector(`#check-rows tr[data-i="${u.idx}"]`); if (tr) tr.remove();
+  if (mode && mode.unit === u) setMode(null);
+  $("overlay").src = `${v ? v.overlay : $("overlay").src.split("?")[0]}?t=${Date.now()}`;
+  drawGeom();
+}
+async function loadCustomItems() {
+  let r;
+  try { r = await api("/api/items"); } catch (e) { $("custom-items").textContent = e.message; return; }
+  if (!r.custom.length) { $("custom-items").textContent = `No custom items yet. ${r.examples} item examples from your corrections.`; return; }
+  const vocab = (r.metatft && r.metatft.length) ? r.metatft : r.ddragon;    // MetaTFT: the set you play (Set 19 PBE)
+  const options = [el("option", { value: "" }, "— not linked"), ...vocab.map(d => el("option", { value: d.id }, d.name))];
+  $("custom-items").replaceChildren(el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, "Your item"), el("th", {}, "Id"),
+      el("th", {}, "Examples"), el("th", {}, (r.metatft && r.metatft.length) ? `Linked to MetaTFT (${r.metatft_set || "?"})` : `Linked to Data Dragon (${r.ddragon_version || "?"})`))),
+    el("tbody", {}, ...r.custom.map(c => {
+      const sel = el("select", {}, ...options.map(o => o.cloneNode(true)));
+      sel.value = c.mapped_to || "";
+      sel.addEventListener("change", async () => {
+        try { await api(`/api/items/custom/${encodeURIComponent(c.id)}/map`, { method: "POST", headers: { "Content-Type": "application/json" },
+                                                                             body: JSON.stringify({ ddragon_id: sel.value || null }) });
+              msg(`${c.name} ${sel.value ? "linked" : "unlinked"}. Re-classify to apply it.`, "warn"); }
+        catch (e) { msg(e.message); }
+      });
+      return el("tr", {}, el("td", {}, c.name), el("td", {}, el("code", {}, c.id)), el("td", {}, String(c.examples)), el("td", {}, sel));
+    }))), el("div", { style: "margin-top:.3rem" }, `${r.examples} item examples in total.`));
+}
+
+$("check-view").addEventListener("change", () => showCheck(checkViews.find(v => v.view_idx === +$("check-view").value)));
+$("check-next").addEventListener("click", () => {
+  const n = nextUnchecked();
+  if (!n) { msg("Every view of this session is checked.", "warn"); return; }
+  $("check-view").value = n.view_idx; showCheck(n);
+});
+$("check-save-top").addEventListener("click", () => $("check-save").click());
+$("add-unit").addEventListener("click", () => setMode(mode && mode.kind === "add" ? null : { kind: "add" }));
+// Champion and Cell are required: every detected unit needs a known champion (or "not visible") and a position,
+// every unit you placed a champion. Marks what's missing and returns the list (empty = ok to save).
+function missingFields() {
+  document.querySelectorAll("#check-pane .missing").forEach(e => e.classList.remove("missing"));
+  const bad = [];
+  const valid = (txt) => !!txt && (txt.toLowerCase() === "not visible" || champs.some(c => c.name.toLowerCase() === txt.toLowerCase()));
+  for (const u of curUnits) {
+    const inp = document.querySelector(`#check-rows input[data-champ="${u.idx}"]`);
+    if (has("champion") && inp && !valid(inp.value.trim())) { inp.classList.add("missing"); bad.push([inp, `unit ${u.idx}: champion`]); }
+    if (has("pos") && !(truePos[u.idx] || posOf(u))) { const w = $(`where-${u.idx}`); w.classList.add("missing"); bad.push([w, `unit ${u.idx}: cell (press pick)`]); }
+  }
+  if (has("champion")) added.forEach((a, i) => {
+    const inp = document.querySelector(`#added-rows input[data-added="${i}"]`);
+    if (inp && !valid(a.champion || "")) { inp.classList.add("missing"); bad.push([inp, `A${i + 1}: champion`]); }
+  });
+  return bad;
+}
+$("check-save").addEventListener("click", async () => {
+  const bad = missingFields();
+  if (bad.length) {
+    msg(`Fill in before saving: ${bad.map(b => b[1]).join(", ")}. (Not a unit? Remove the detection.)`);
+    bad[0][0].scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  const vi = +$("check-view").value, units = {};
+  for (const u of curUnits) units[u.idx] = {};          // every unit you saw (fields only for what you check)
+  $("check-rows").querySelectorAll("input[type=checkbox]").forEach(c => { if (has(c.dataset.a)) (units[c.dataset.i] ??= {})[c.dataset.f] = c.checked; });
+  if (has("pos")) for (const [k, pos] of Object.entries(truePos)) (units[k] ??= {}).true_pos = pos;
+  if (has("items")) {
+    for (const [k, its] of Object.entries(trueItems)) (units[k] ??= {}).true_items = its;
+    for (const [k, pts] of Object.entries(itemPts)) if (pts.some(Boolean)) (units[k] ??= {}).item_points = pts;
+  }
+  const stars = {};                       // the star of every row, for guesses you leave as they are
+  $("check-rows").querySelectorAll("tr").forEach(tr => { const sel = tr.querySelector("select"); if (sel) stars[tr.dataset.i] = +sel.value; });
+  const unnamed = added.reduce((n, a) => n + a.items.filter(it => !it.name).length, 0);
+  if (unnamed && !confirm(`${unnamed} item(s) you clicked have no name and won't be saved. Save anyway?`)) return;
+  const addedBody = added.map(a => ({ n: a.n, pos: a.pos, champion: a.champion || null, star: a.star || null,
+                                      items: a.items.filter(it => it.name).map(it => ({ name: it.name, x: it.x, y: it.y })) }));
+  const missed = Math.max(0, +$("missed").value || 0, added.length);
+  try {
+    const r = await api(`/api/sessions/${sid}/units/check/${vi}`, { method: "PUT", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ missed, units, stars, accept_guesses: has("champion"), added: addedBody, aspects }) });
+    const parts = [];
+    if (r.accepted_guesses) parts.push(`${r.accepted_guesses} guessed champion(s) taken as labels`);
+    if (r.added) parts.push(`${r.added} placed unit(s) saved`);
+    msg(`View ${vi} saved${parts.length ? `: ${parts.join(", ")}` : ""}.`, "warn");
+    await Promise.all([loadCheck(vi, true), loadCustomItems(), loadStats()]);
+  } catch (e) { msg(e.message); }
+});
+
+
+// ---------------------------------------------------------------- queue (one crop at a time)
+let queue = [], qcur = null, qstar = null, qLast = null, qLoaded = false;
+function renderQChamps() {
+  const f = $("q-filter").value.trim().toLowerCase();
+  const shown = champs.filter(c => !f || c.name.toLowerCase().includes(f));
+  $("q-champs").replaceChildren(...shown.map((c, i) => {
+    const b = el("button", { class: "champ" + (i === 0 && f ? " hit" : ""), title: c.traits.join(", "), onclick: () => qLabel(c.name) });
+    if (c.icon) b.append(el("img", { src: c.icon, alt: "" }));
+    b.append(el("div", {}, c.name + (c.locked ? " 🔒" : "")), el("div", { class: "n" }, `${c.cost ? c.cost + "g · " : ""}${c.labelled} labelled`));
+    return b;
+  }));
+  if (f && !champs.some(c => c.name.toLowerCase() === f))
+    $("q-champs").append(el("button", { class: "champ", onclick: () => qLabel($("q-filter").value.trim()) }, `+ new: "${$("q-filter").value.trim()}"`));
+}
+async function loadQueue() {
+  const s = $("q-session").value;
+  const q = await api(`/api/labels/queue?limit=30${s ? "&session=" + encodeURIComponent(s) : ""}`);
+  queue = q.items; qLoaded = true;
+  $("q-count").textContent = `${q.labelled} of ${q.total} crops labelled${s ? "" : ` in ${q.sessions} sessions`}`;
+  if (q.stale) msg(s ? `The guesses for this session come from an older model (${q.guesses_from || "none"}). Re-classify all sessions to update them.`
+                     : `Sessions ${(q.stale_sessions || []).join(", ")} have guesses from an older model. Re-classify all sessions to update them.`, "warn");
+  $("queue").replaceChildren(...queue.map((u, i) => el("img", { src: u.url, onclick: () => qShow(i),
+    title: `${u.crop_id}\nguess: ${u.guess ? shownName(u.guess) : "none"} (~${u.label_count} labels)` })));
+  if (queue.length) qShow(0); else { qcur = null; $("q-crop").removeAttribute("src"); $("q-info").textContent = "Queue empty: everything is labelled."; }
+}
+function qShow(i) {
+  qcur = queue[i];
+  [...$("queue").children].forEach((im, j) => im.classList.toggle("cur", j === i));
+  $("q-crop").src = qcur.url;
+  const p = qcur.prediction || {};
+  const top = (p.top3 || []).map(([n, sc]) => `${shownName(n)} ${(sc * 100).toFixed(0)}%`).join(", ");
+  $("q-info").replaceChildren(
+    `${qcur.session || ""} · view ${qcur.view_idx} · ${qcur.stage || "?"} · ${qcur.owner === "self" ? "your board" : qcur.owner || "?"} · ` +
+    `${qcur.zone === "bench" ? "bench " + (qcur.bench_slot || "?") : qcur.cell || (qcur.combat ? "combat" : "board")}` +
+    (qcur.items.length ? ` · items: ${qcur.items.map(x => x || "?").join(", ")}` : ""),
+    (qcur.covered >= 0.05 ? ` · ${Math.round(qcur.covered * 100)}% covered by a unit in front` : ""),
+    el("br"), top ? `Guess: ${top}` : "No guess yet.",
+    ...(qcur.guess ? [el("br"), `Labels so far for this guess: ~${qcur.label_count ?? "?"}`] : []));
+  qSetStar(qcur.star);
+  $("q-filter").value = ""; renderQChamps(); $("q-filter").focus();
+}
+function qSetStar(v) { qstar = v; document.querySelectorAll("#queue-pane .stars button").forEach(b => b.classList.toggle("on", +b.dataset.s === v)); }
+document.querySelectorAll("#queue-pane .stars button").forEach(b => b.addEventListener("click", () => qSetStar(+b.dataset.s)));
+const qTicked = () => [...$("similar").querySelectorAll("input:checked")].map(c => c.value);
+function qUpdateBulk() {
+  const n = qTicked().length;
+  $("q-bulk").textContent = n ? `Save ${n} ticked as ${shownName(qLast)}` : "Nothing ticked";
+  $("q-bulk").disabled = !n;
+}
+async function qLabel(name) {
+  if (!qcur || !name) return;
+  if ($("similar-panel").style.display !== "none" && qTicked().length) {
+    msg(`First save or discard the ${qTicked().length} ticked similar crop(s) below.`, "warn");
+    $("similar-panel").scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  msg("");
+  try {
+    const scope = $("q-session").value ? "session" : "all";
+    const r = await post("/api/labels", { crop_id: qcur.crop_id, label: name, star: qstar, similar_scope: scope });
+    qLast = r.label.label;
+    const c = champs.find(x => x.name === qLast); if (c) c.labelled += 1;
+    const i = queue.indexOf(qcur);
+    queue.splice(i, 1); $("queue").children[i].remove();
+    qShowSimilar(qLast, r.similar || [], r.tick_at || 0.93);
+    loadStats();
+    if (queue.length) qShow(Math.min(i, queue.length - 1)); else loadQueue();
+  } catch (e) { msg(e.message); }
+}
+function qShowSimilar(name, list, tickAt) {
+  if (!list.length) { $("similar-panel").style.display = "none"; return; }
+  $("similar-title").textContent = `Similar crops — label as ${shownName(name)}?`;
+  $("similar").replaceChildren(...list.map(u => {
+    const cb = el("input", { type: "checkbox", value: u.crop_id, onchange: qUpdateBulk });
+    cb.checked = u.similarity >= tickAt;
+    return el("label", {}, el("img", { src: u.url, title: `${u.crop_id} · similarity ${u.similarity}` }), cb, `${u.similarity}`);
+  }));
+  $("similar-panel").style.display = "";
+  qUpdateBulk();
+}
+$("q-bulk").addEventListener("click", async () => {
+  const ids = qTicked();
+  if (!ids.length || !qLast) return;
+  try {
+    const r = await post("/api/labels/bulk", { crop_ids: ids, label: qLast });
+    $("similar-panel").style.display = "none";
+    msg(`Saved ${r.labelled.length} more as ${shownName(qLast)}.`, "warn");
+    const c = champs.find(x => x.name === qLast); if (c) c.labelled += r.labelled.length;
+    await Promise.all([loadQueue(), loadStats()]);
+  } catch (e) { msg(e.message); }
+});
+$("similar-close").addEventListener("click", () => {
+  const n = qTicked().length;
+  if (n && !confirm(`Discard ${n} ticked crop(s)? They won't be labelled.`)) return;
+  $("similar-panel").style.display = "none";
+});
+$("q-notunit").addEventListener("click", async () => {
+  if (!qcur) return;
+  try { await removeDetections([qcur.crop_id]); } catch (e) { msg(e.message); return; }
+  const i = queue.indexOf(qcur);
+  queue.splice(i, 1); $("queue").children[i].remove();
+  if (queue.length) qShow(Math.min(i, queue.length - 1)); else loadQueue();
+});
+$("q-notvisible").addEventListener("click", () => qLabel(notVisible));
+$("q-skip").addEventListener("click", () => { const i = queue.indexOf(qcur); if (i + 1 < queue.length) qShow(i + 1); });
+$("q-filter").addEventListener("input", renderQChamps);
+$("q-filter").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { const f = $("q-filter").value.trim().toLowerCase(); const c = champs.find(c => c.name.toLowerCase().includes(f)); if (f && c) qLabel(c.name); }
+  else if (e.key === "Escape") $("q-skip").click();
+  else if (["1", "2", "3"].includes(e.key) && !$("q-filter").value) { qSetStar(+e.key); e.preventDefault(); }
+});
+$("q-session").addEventListener("change", () => { $("similar-panel").style.display = "none"; loadQueue(); });
+function applySimSize() { $("similar").style.setProperty("--sim", $("sim-size").value + "px"); }
+$("sim-size").value = saved("label-sim-size", "72");
+applySimSize();
+$("sim-size").addEventListener("change", () => { store("label-sim-size", $("sim-size").value); applySimSize(); });
+
+// ---------------------------------------------------------------- augments
+let augVocab = null, augDoc = null;
+const augSel = new Map();                 // "player|slot" -> Set of crop ids to label
+const AUG_NOT = "__not_an_augment__";
+async function augLoadVocab() {
+  if (augVocab) return;
+  const v = await api("/api/augments/vocab");
+  augVocab = v;
+  augVocab.byKey = new Map();
+  $("aug-names").replaceChildren(...v.augments.map((a) => {
+    const key = `${a.name} (${a.rarity || "?"})`;
+    augVocab.byKey.set(key, a.augment_id);
+    return el("option", { value: key });
+  }));
+}
+async function augLoadSessions() {
+  const list = await api("/api/augments/sessions");
+  const cur = $("aug-session").value || saved("aug-session", "");
+  $("aug-session").replaceChildren(...list.map((x) => el("option", { value: x.session_id },
+    `${x.session_id} · ${x.players} players · ${x.unknown} unknown · ${x.unsure} unsure · ${x.labelled} labelled`)));
+  if (list.some((x) => x.session_id === cur)) $("aug-session").value = cur;
+  if (!list.length) $("aug-state").textContent = "no game has augments yet: run Analyse (or Re-classify all sessions)";
+}
+async function augLoad() {
+  await augLoadVocab();
+  if (!$("aug-session").value) await augLoadSessions();
+  const sidA = $("aug-session").value;
+  if (!sidA) return;
+  store("aug-session", sidA);
+  augDoc = await api(`/api/sessions/${sidA}/augments`);
+  augSel.clear();
+  augRender();
+}
+const augOpen = (x) => !x.labelled && (!x.augment_id || (x.confidence || 0) < 0.6);
+function augRender() {
+  const onlyOpen = $("aug-open").checked;
+  const out = [];
+  let open = 0, all = 0;
+  for (const p of augDoc.players) {
+    const cards = [];
+    for (const x of p.augments) {
+      all++; if (augOpen(x)) open++;
+      if (onlyOpen && !augOpen(x)) continue;
+      cards.push(augCard(p.player, x));
+    }
+    if (cards.length) out.push(el("div", { class: "aug-player" }, el("h3", {}, p.player === "self" ? "You" : p.player),
+      el("div", { class: "aug-slots" }, ...cards)));
+  }
+  $("aug-list").replaceChildren(...out);
+  const lt = Object.entries(augDoc.lobby_tiers || {});
+  $("aug-state").textContent = `${all} slots, ${open} to check` +
+    (lt.length ? ` · lobby tiers: ${lt.map(([r, t]) => `${r} ${t}`).join(", ")}` : "");
+}
+function augCard(player, x) {
+  const key = `${player}|${x.slot}`;
+  if (!augSel.has(key)) augSel.set(key, new Set(x.crop_ids));
+  const sel = augSel.get(key);
+  const crop = (c, other) => {
+    const img = el("img", { src: `/api/augments/crop/${c}`, title: c + (other ? " (looks different)" : ""),
+      class: (sel.has(c) ? "sel " : "") + (other ? "other" : "") });
+    img.addEventListener("click", () => { sel.has(c) ? sel.delete(c) : sel.add(c); img.classList.toggle("sel", sel.has(c)); });
+    return img;
+  };
+  const crops = el("div", { class: "aug-crops" }, ...x.crop_ids.slice(0, 12).map((c) => crop(c, false)),
+    ...x.other_crops.slice(0, 6).map((c) => crop(c, true)));
+  if (x.crop_ids.length > 12) crops.append(el("span", { class: "muted" }, `+${x.crop_ids.length - 12}`));
+  const tier = x.tier_seen ? el("span", { class: "aug-tier " + x.tier_seen }, x.tier_seen) : "";
+  const guess = el("div", { class: "aug-guess" },
+    x.picture ? el("img", { src: x.picture, alt: "" }) : el("span", { class: "muted" }, "?"),
+    el("div", {}, el("div", {}, el("b", {}, `${x.slot}. ${x.name || "not recognised"}`), " ", tier),
+      el("div", { class: "muted", style: "font-size:.75rem" },
+        x.labelled ? `labelled by you` : `${x.source || "–"} · confidence ${Math.round((x.confidence || 0) * 100)} %` +
+        (x.sim != null ? ` · match ${x.sim}` : "") + (x.first_stage ? ` · since ${x.first_stage}` : "") +
+        (x.same_look.length ? ` · looks the same: ${x.same_look.map((a) => a.name).join(", ")}` : ""))));
+  const label = async (body) => {
+    const ids = [...sel];
+    if (!ids.length) { msg("pick at least one crop"); return; }
+    try {
+      await api("/api/augments/label", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ crop_ids: ids, player, slot: x.slot, ...body }) });
+      await augLoad(); await augLoadSessions();
+    } catch (e) { msg(e.message); }
+  };
+  const alts = el("div", { class: "aug-alts" }, ...x.top3.filter((t) => t.augment_id !== x.augment_id || x.labelled).map((t) => {
+    const b = el("button", { class: "aug-alt", title: `label as ${t.name} (score ${t.score})` },
+      t.picture ? el("img", { src: t.picture, alt: "" }) : "", `${t.name} · ${(t.rarity || "?")[0]}`);
+    b.addEventListener("click", () => label({ augment_id: t.augment_id }));
+    return b;
+  }));
+  const search = el("input", { type: "text", list: "aug-names", placeholder: "other augment… (name)" });
+  search.addEventListener("change", () => {
+    const id = augVocab.byKey.get(search.value);
+    if (id) label({ augment_id: id });
+  });
+  const actions = el("div", { class: "aug-actions" });
+  if (x.augment_id && !x.labelled) {
+    const ok = el("button", { title: "label every selected crop as this augment" }, "✓ correct");
+    ok.addEventListener("click", () => label({ augment_id: x.augment_id }));
+    actions.append(ok);
+  }
+  actions.append(search);
+  const custom = el("button", { title: "an augment MetaTFT doesn't list: name it yourself" }, "not in the list…");
+  custom.addEventListener("click", () => {
+    const name = prompt("Augment name (as the game shows it):");
+    if (!name) return;
+    const t = prompt("Tier: Silver, Gold or Prismatic", x.tier_seen || "Gold");
+    label({ augment_id: null, name, rarity: ["Silver", "Gold", "Prismatic"].find((v) => v.toLowerCase() === (t || "").trim().toLowerCase()) || null });
+  });
+  const not = el("button", { title: "these crops aren't an augment icon" }, "not an augment");
+  not.addEventListener("click", () => label({ augment_id: AUG_NOT }));
+  actions.append(custom, not);
+  if (x.labelled) {
+    const rm = el("button", { title: "remove your label from the selected crops" }, "✕ remove label");
+    rm.addEventListener("click", () => label({ augment_id: null }));
+    actions.append(rm);
+  }
+  return el("div", { class: "aug-card " + (x.labelled ? "done" : augOpen(x) ? "open" : "") }, guess, crops,
+    x.top3.length ? alts : "", actions);
+}
+$("aug-session").addEventListener("change", () => augLoad().catch((e) => msg(e.message)));
+$("aug-open").addEventListener("change", () => { store("aug-open", $("aug-open").checked ? "1" : ""); if (augDoc) augRender(); });
+$("aug-open").checked = saved("aug-open", "") === "1";
+
+// ---------------------------------------------------------------- tabs
+function showTab(t) {
+  for (const [k, pane] of [["label", "label-pane"], ["queue", "queue-pane"], ["check", "check-pane"], ["aug", "aug-pane"]]) {
+    $(pane).style.display = k === t ? "" : "none";
+    $("tab-" + k).classList.toggle("on", k === t);
+  }
+  store("label-tab", t);
+  if (t === "queue") { renderQChamps(); if (!qLoaded) loadQueue().catch(e => msg(e.message)); }
+  if (t === "aug") augLoadSessions().then(augLoad).catch(e => msg(e.message));
+  if (t === "check" && sid) {
+    const q = new URLSearchParams(location.search), v = q.get("view");   // label.html?tab=check&session=..&view=12
+    if (q.get("session") && !showTab.done) { $("session").value = q.get("session"); sid = $("session").value || sid; }
+    loadCheck(v != null && !showTab.done ? +v : undefined); loadCustomItems(); showTab.done = true;
+  }
+}
+$("tab-label").addEventListener("click", () => showTab("label"));
+$("tab-queue").addEventListener("click", () => showTab("queue"));
+$("tab-check").addEventListener("click", () => showTab("check"));
+$("tab-aug").addEventListener("click", () => showTab("aug"));
+watchSessions("units", async () => {          // a game analysed after Stop: its crops join every tab
+  await Promise.all([loadCatalog(), loadSessions()]);
+  qLoaded = false;
+  if ($("queue-pane").style.display !== "none") await loadQueue();
+});
+Promise.all([loadCatalog(), loadSessions(), pollReclass()])
+  .then(() => showTab(new URLSearchParams(location.search).get("tab") || saved("label-tab", "label")))
+  .catch(e => msg(e.message));
+</script>
+</body>
+</html>

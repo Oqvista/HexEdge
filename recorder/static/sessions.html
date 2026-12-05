@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sessions · HexEdge</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js"></script>
+</head>
+<body>
+<main>
+  <div class="panel">
+    <h1>Sessions</h1>
+    <p class="muted">Recordings in <code>recorder/data/sessions/</code>. "Analyse" runs the available stages
+      (M2: segmentation → one frame per board view + contact sheet). Finished stages are skipped unless you re-run.</p>
+    <div id="job" class="muted"></div>
+    <div id="msg"></div>
+    <table>
+      <thead><tr><th>Session</th><th>Status</th><th>Started</th><th>Duration</th><th>Drops</th><th>Keys</th>
+        <th>Analysis</th><th>Size</th><th></th></tr></thead>
+      <tbody id="rows"><tr><td colspan="9" class="muted">loading…</td></tr></tbody>
+    </table>
+  </div>
+</main>
+<script>
+renderChrome("sessions.html");
+const msg = (text, cls = "err") => document.getElementById("msg").replaceChildren(text ? el("div", { class: cls }, text) : "");
+
+async function analyse(id, force) {
+  msg("");
+  try { await api(`/api/sessions/${id}/analyze?force=${force ? "true" : "false"}`, { method: "POST" }); }
+  catch (e) { msg(e.message); }
+}
+
+async function load() {
+  const rows = document.getElementById("rows");
+  let list;
+  try { list = await api("/api/sessions"); }
+  catch (e) { rows.replaceChildren(el("tr", {}, el("td", { colspan: "9", class: "err" }, e.message))); return; }
+  rows.replaceChildren();
+  if (!list.length) rows.append(el("tr", {}, el("td", { colspan: "9", class: "muted" }, "No sessions yet.")));
+  for (const s of list) {
+    const done = s.analysis && s.analysis.segment === "done";
+    const actions = el("td", {});
+    if (s.status !== "recording") {
+      actions.append(el("button", { onclick: () => analyse(s.id, done) }, done ? "Re-run" : "Analyse"), " ");
+      if (done) {
+        actions.append(el("a", { href: `/static/review.html?session=${s.id}` }, "Review"), " · ",
+                       el("a", { href: `/static/views.html?session=${s.id}` }, "Views"), " · ",
+                       el("a", { href: `/static/calibrate.html?session=${s.id}` }, "Calibrate"), " ");
+      }
+    }
+    if (s.live_feed) actions.append(el("a", { href: `/api/sessions/${s.id}/live?limit=5000`, target: "_blank" }, "Live feed"), " ");
+    if (s.export) actions.append(el("a", { href: `/api/sessions/${s.id}/export`, target: "_blank" }, "Export"), " ");
+    const del = el("button", { class: "danger" }, "Delete");
+    del.disabled = s.active;
+    del.addEventListener("click", async () => {
+      if (!confirm(`Delete session ${s.id}?\n\nThis permanently removes its video and all derived data.`)) return;
+      try { await api(`/api/sessions/${s.id}?confirm=${encodeURIComponent(s.id)}`, { method: "DELETE" }); load(); }
+      catch (e) { msg(e.message); }
+    });
+    actions.append(del);
+    const stages = Object.entries(s.analysis || {}).map(([k, v]) => `${k}: ${v}`).join(", ") || "–";
+    const started = s.t0_wall ? new Date(s.t0_wall).toLocaleString() : "–";
+    rows.append(el("tr", {},
+      el("td", {}, s.id), el("td", {}, el("span", { class: "badge " + s.status }, s.status)), el("td", {}, started),
+      el("td", {}, fmtDuration(s.duration_s)),
+      el("td", {}, s.dropped_percent != null ? s.dropped_percent.toFixed(2) + " %" : "–"),
+      el("td", {}, s.key_count ?? "–"), el("td", {}, stages), el("td", {}, s.size_mb + " MB"), actions));
+  }
+}
+
+let wasRunning = false;
+connectStatus((m) => {
+  const j = m.job, box = document.getElementById("job");
+  const o = m.ocr || {};
+  if ((o.state === "starting" || o.state === "warming") && !(m.running && j && j.stage !== "hud")) {
+    box.textContent = "OCR: preparing the GPU (compiling kernels, once per app start; can take a few minutes)…";
+  } else if (m.running && j) {
+    const pct = j.total ? ` ${Math.round(100 * j.done / j.total)} %` : "";
+    box.textContent = `Analysing ${j.session}: ${j.stage || ""} ${j.message || ""}${pct}`;
+  } else if (j && j.state === "failed") {
+    box.replaceChildren(el("span", { class: "err" }, `Analysis of ${j.session} failed: ${j.message}`));
+  } else {
+    box.textContent = "";
+  }
+  if (wasRunning && !m.running) load();
+  wasRunning = m.running;
+}, null, "/ws/analysis");
+load();
+</script>
+</body>
+</html>

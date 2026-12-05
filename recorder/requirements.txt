@@ -1,0 +1,33 @@
+# HexEdge Board Recorder: pinned direct dependencies (Python 3.12, Windows x64).
+# Install:  .venv\Scripts\python.exe -m pip install -r requirements.txt
+# Full transitive pin set: requirements-lock.txt
+--extra-index-url https://download.pytorch.org/whl/cu130
+
+# web app
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+pydantic==2.14.4
+httpx==0.29.0
+
+# capture (passive: DXGI desktop duplication / GDI, listen-only keyboard hook)
+dxcam==0.3.0
+mss==10.2.0
+pynput==1.8.2
+psutil==7.2.2
+
+# video + vision
+imageio-ffmpeg==0.8.2        # bundles ffmpeg 9.0.2 (gyan.dev build: h264_nvenc + libx264)
+av==19.0.2
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+rapidfuzz==3.14.6
+
+# recognition (M4): CUDA 13.0 build for the RTX 3060 Ti (driver 610.88)
+torch==2.14.1+cu130
+torchvision==0.29.1+cu130
+
+# export validation (M5)
+jsonschema==4.26.0
+
+# tests
+pytest==9.2.0

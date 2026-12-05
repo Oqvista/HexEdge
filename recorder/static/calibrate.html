@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calibrate · HexEdge</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js"></script>
+  <style>
+    main { max-width: none; margin: 1rem; }
+    .bar { display: flex; flex-wrap: wrap; gap: .5rem .9rem; align-items: center; }
+    .bar label { display: inline-flex; gap: .35rem; align-items: center; }
+    input, select { font: inherit; padding: .3rem .4rem; border-radius: 6px; border: 1px solid var(--border); background: var(--panel); color: var(--text); }
+    #slider { flex: 1; min-width: 240px; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 1rem; margin-top: 1rem; align-items: start; }
+    @media (max-width: 1100px) { .layout { grid-template-columns: 1fr; } }
+    #wrap { position: relative; }
+    #cv { width: 100%; display: block; border-radius: 8px; background: #111; cursor: crosshair; }
+    #loading { position: absolute; top: .5rem; left: .5rem; background: rgba(0,0,0,.6); color: #fff; padding: .2rem .5rem; border-radius: 6px; display: none; }
+    .steps { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .8rem; }
+    .steps button { font-size: .82rem; padding: .25rem .55rem; }
+    .steps button.cur { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    .steps button.done::after { content: " ✓"; color: var(--ok); }
+    .card h2 { margin-bottom: .4rem; }
+    .card p { margin: .4rem 0; }
+    .rlist { max-height: 46vh; overflow: auto; }
+    .rlist > div { display: flex; gap: .5rem; align-items: baseline; padding: .3rem .4rem; border-radius: 6px; cursor: pointer; }
+    .rlist > div.cur { background: color-mix(in srgb, var(--accent) 15%, transparent); }
+    .rlist .nm { font-weight: 600; }
+    .rlist .ok { color: var(--ok); }
+    .rlist .desc { font-size: .82rem; color: var(--muted); }
+    #loupe { width: 168px; height: 168px; image-rendering: pixelated; border: 1px solid var(--border); border-radius: 6px; background: #111; }
+    .list { font-size: .82rem; max-height: 180px; overflow: auto; }
+    .list div { display: flex; gap: .4rem; align-items: center; padding: .1rem 0; }
+    .sw { width: 1rem; height: 1rem; border-radius: 3px; border: 1px solid var(--border); flex: none; }
+    .x { padding: 0 .4rem; font-size: .8rem; }
+    .nav { display: flex; justify-content: space-between; margin-top: .9rem; }
+    .tip { font-size: .85rem; background: color-mix(in srgb, var(--accent) 8%, transparent); border-radius: 6px; padding: .4rem .6rem; }
+    .tpl img { max-height: 32px; max-width: 80px; image-rendering: pixelated; }
+    .dirty { color: #d97706; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="panel">
+    <div class="bar">
+      <label>Session <select id="session"></select></label>
+      <label>Jump to view <select id="view"></select></label>
+      <span class="muted">Tip: the last view of each round (#8, #16, …) is usually your own board.</span>
+    </div>
+    <div class="bar" style="margin-top:.5rem">
+      <button data-step="-150">−10 s</button><button data-step="-15">−1 s</button><button data-step="-1">−1 frame</button>
+      <input type="range" id="slider" min="0" max="0" value="0">
+      <button data-step="1">+1 frame</button><button data-step="15">+1 s</button><button data-step="150">+10 s</button>
+      <span id="time" class="muted" style="min-width:11rem"></span>
+      <button id="saveTop">Save</button> <span id="dirty"></span>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div id="wrap"><canvas id="cv"></canvas><div id="loading">loading…</div></div>
+    <div>
+      <div class="panel card">
+        <div class="steps" id="steps"></div>
+        <div id="card"></div>
+        <div class="nav"><button id="back">← Back</button><button id="nextStep">Next →</button></div>
+      </div>
+      <div class="panel" id="loupeBox" style="display:none">
+        <div style="display:flex;gap:.6rem;align-items:center"><canvas id="loupe" width="168" height="168"></canvas>
+          <div id="pix" class="muted" style="font-size:.8rem"></div></div>
+      </div>
+      <div class="panel muted" id="msg" style="display:none"></div>
+    </div>
+  </div>
+</main>
+<script>
+"use strict";
+renderChrome("calibrate.html");
+const $ = (id) => document.getElementById(id);
+const qs = new URLSearchParams(location.search);
+const cv = $("cv"), ctx = cv.getContext("2d");
+const off = document.createElement("canvas"), octx = off.getContext("2d", { willReadFrequently: true });
+const DPR = () => window.devicePixelRatio || 1;
+const CORNERS = ["r0c0", "r0c6", "r3c0", "r3c6"];
+const PALETTE = ["#ff5252", "#ffb300", "#00e5ff", "#76ff03", "#e040fb", "#ff6e40", "#18ffff", "#eeff41", "#b388ff"];
+
+const REGIONS = {
+  stage: "The round indicator at the top centre: the stage number (e.g. “5-1”) and the round icons next to it.",
+  player_list: "The column of players on the right: portraits, names and HP of all 8 players.",
+  traits_panel: "The traits column on the left: the trait icons with names and counts (e.g. “Slayer 6/6”).",
+  own_hud: "The strip above the shop with your level, XP, gold and streak (only visible on your own board).",
+  shop: "The 5 shop cards at the bottom (only on your own board, with the shop open).",
+  augments: "Your augment icons: the dark strip with gold icons above the top-left corner of your board. Leave room for 4 icons; the strip is found inside the box.",
+  augments_scouted: "The other player's augment icons on a scouted board: the dark strip with gold icons near the top-right corner of the board. Jump to a scouted view (#1–#7). Leave room for 4 icons.",
+  scout_indicator: "The blue button at the bottom centre that only appears while you look at someone else's board. Jump to a scouted view (#1–#7) for this one.",
+  owner_label: "The spot above the board where the board owner's name and level are shown (on a scouted view, the other player's name).",
+  bench_area: "The whole row of 9 bench slots below the board.",
+};
+const COLOR_LABELS = {
+  own_unit_bar: "the green health bar of one of YOUR units (your own board, planning phase)",
+  scouted_unit_bar: "the health bar of a unit on a board you are scouting",
+  enemy_unit_bar: "the health bar of an enemy or PvE unit during combat",
+};
+const STAR_LABELS = { star_1: "1-star marker", star_2: "2-star marker", star_3: "3-star marker" };
+
+const STEPS = [
+  { id: "frame", title: "Frame" }, { id: "regions", title: "Areas" }, { id: "board", title: "Hex grid" },
+  { id: "bench", title: "Bench" }, { id: "colors", title: "Colours" }, { id: "stars", title: "Stars" }, { id: "save", title: "Save" },
+];
+
+const S = { sid: null, manifest: null, views: [], frame: 0, img: null, scale: 1, profile: null, step: 0,
+            region: "stage", colorLabel: "own_unit_bar", starLabel: "star_1", drag: null, handle: null,
+            grid: null, mouse: null, dirty: false, active: null, loadingFrame: null,
+            boardDefault: false, benchDefault: false };   // true = untouched starting position, never saved
+
+const newProfile = (w, h) => ({ id: `${w}x${h}`, resolution: [w, h], regions: {}, board: null, bench: null, bench_far: null,
+                                colors: [], templates: [], segmentation: {}, notes: "" });
+const source = () => `${S.sid}/${S.frame}`;
+function msg(t, err) { const m = $("msg"); m.style.display = t ? "" : "none"; m.textContent = t || ""; m.className = "panel " + (err ? "err" : "muted"); }
+function setDirty(d = true) { S.dirty = d; $("dirty").textContent = d ? "unsaved changes" : ""; $("dirty").className = d ? "dirty" : ""; }
+window.addEventListener("beforeunload", (e) => { if (S.dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+// ---------------- loading ----------------
+async function init() {
+  const ov = await api("/api/calibration");
+  S.active = ov.active;
+  const sessions = (await api("/api/sessions")).filter(s => s.status !== "recording" && s.frame_count !== 0);
+  if (!sessions.length) { msg("No recorded session yet.", true); return; }
+  $("session").replaceChildren(...sessions.map(s => el("option", { value: s.id }, `${s.id}${s.analysis && s.analysis.segment === "done" ? "" : " (not analysed)"}`)));
+  const want = qs.get("session");
+  $("session").value = want && sessions.some(s => s.id === want) ? want : (sessions.find(s => s.analysis && s.analysis.segment === "done") || sessions[0]).id;
+  await loadSession($("session").value, qs.get("view"));
+}
+
+async function loadSession(sid, wantView) {
+  S.sid = sid;
+  S.manifest = await api(`/api/sessions/${sid}`);
+  $("slider").max = Math.max(0, (S.manifest.frame_count || 1) - 1);
+  S.views = [];
+  try { const doc = await api(`/api/sessions/${sid}/views`); S.views = doc.views.filter(v => v.frame_idx != null); S.t0 = doc.t0_ns; }
+  catch (_) { /* not analysed: the slider still works */ }
+  $("view").replaceChildren(el("option", { value: "" }, S.views.length ? "–" : "(run Analyse first)"),
+    ...S.views.map(v => el("option", { value: v.frame_idx }, `#${v.view_idx} · ${fmtT(v.frame_idx)}`)));
+  const v = wantView != null ? S.views.find(x => x.view_idx == wantView) : (S.views[8] || S.views[0]);
+  await gotoFrame(v ? v.frame_idx : 0);
+}
+
+const fps = () => (S.manifest && S.manifest.fps) || 15;
+function fmtT(f) { const s = f / fps(); return `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`; }
+
+let frameTimer = null;
+function gotoFrame(f, debounce = 0) {
+  f = Math.max(0, Math.min(+$("slider").max, Math.round(f)));
+  S.frame = f; $("slider").value = f;
+  $("time").textContent = `${fmtT(f)} · frame ${f}`;
+  const v = S.views.find(x => x.frame_idx === f); $("view").value = v ? f : "";
+  clearTimeout(frameTimer);
+  return new Promise((resolve) => { frameTimer = setTimeout(() => loadImage(f).then(resolve), debounce); });
+}
+
+function loadImage(f) {
+  return new Promise((resolve) => {
+    $("loading").style.display = "";
+    const img = new Image();
+    S.loadingFrame = f;
+    img.onload = async () => {
+      if (S.loadingFrame !== f) return resolve();
+      $("loading").style.display = "none";
+      S.img = img;
+      off.width = img.naturalWidth; off.height = img.naturalHeight; octx.drawImage(img, 0, 0);
+      if (!S.profile) await pickInitialProfile(img.naturalWidth, img.naturalHeight);
+      resize(); resolve();
+    };
+    img.onerror = () => { $("loading").textContent = "could not load frame"; resolve(); };
+    img.src = `/api/sessions/${S.sid}/frame/${f}`;
+  });
+}
+
+async function pickInitialProfile(w, h) {
+  if (S.active) {
+    try {
+      const p = await api(`/api/calibration/profiles/${S.active}`);
+      if (p.resolution[0] === w && p.resolution[1] === h) { S.profile = p; afterProfile(); return; }
+    } catch (_) { /* fall through */ }
+  }
+  S.profile = newProfile(w, h); afterProfile();
+}
+function afterProfile() {
+  refreshGrid(); renderSteps(); renderCard();
+  const want = STEPS.findIndex(st => st.id === qs.get("step"));
+  if (want > 0) goStep(want);
+}
+
+// ---------------- geometry ----------------
+function resize() {
+  if (!S.img) return;
+  const w = $("wrap").clientWidth;
+  cv.width = Math.round(w * DPR()); cv.height = Math.round(cv.width * S.img.naturalHeight / S.img.naturalWidth);
+  S.scale = cv.width / S.img.naturalWidth; draw();
+}
+function toImg(e) {
+  const r = cv.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * S.img.naturalWidth / r.width, y: (e.clientY - r.top) * S.img.naturalHeight / r.height };
+}
+const rectFrom = (a, b) => ({ x: Math.round(Math.min(a.x, b.x)), y: Math.round(Math.min(a.y, b.y)),
+                              w: Math.max(1, Math.round(Math.abs(b.x - a.x))), h: Math.max(1, Math.round(Math.abs(b.y - a.y))) });
+const rnd = (p) => ({ x: Math.round(p.x * 10) / 10, y: Math.round(p.y * 10) / 10 });
+function bgr2hsv(b, g, r) {   // OpenCV convention: H 0-179, S/V 0-255
+  const v = Math.max(r, g, b), mn = Math.min(r, g, b), d = v - mn;
+  let h = 0;
+  if (d) { h = v === r ? 60 * (g - b) / d : v === g ? 120 + 60 * (b - r) / d : 240 + 60 * (r - g) / d; if (h < 0) h += 360; }
+  return [Math.round(h / 2), v ? Math.round(255 * d / v) : 0, v];
+}
+function sample(x, y) {
+  const d = octx.getImageData(Math.max(0, Math.round(x) - 1), Math.max(0, Math.round(y) - 1), 3, 3).data;
+  let r = 0, g = 0, b = 0;
+  for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+  const n = d.length / 4; return [Math.round(b / n), Math.round(g / n), Math.round(r / n)];
+}
+
+function defaultBoard() {   // a generic starting grid in the middle of the image; you drag it into place
+  const w = S.img.naturalWidth, h = S.img.naturalHeight;
+  return { r0c0: { x: .30 * w, y: .62 * h }, r0c6: { x: .70 * w, y: .62 * h },
+           r3c0: { x: .34 * w, y: .40 * h }, r3c6: { x: .66 * w, y: .40 * h }, shifted_rows: "odd" };
+}
+function defaultBench() {
+  const b = S.profile.board, w = S.img.naturalWidth;
+  const y = b ? b.r0c0.y + (b.r0c0.y - b.r3c0.y) * 0.45 : .75 * S.img.naturalHeight;
+  return { first: { x: b ? b.r0c0.x - .02 * w : .25 * w, y }, last: { x: b ? b.r0c6.x + .02 * w : .75 * w, y }, slots: 9 };
+}
+const boardCentre = (b) => ({ x: CORNERS.reduce((s, k) => s + b[k].x, 0) / 4, y: CORNERS.reduce((s, k) => s + b[k].y, 0) / 4 });
+
+let gridTimer = null;
+function refreshGrid() {
+  clearTimeout(gridTimer);
+  gridTimer = setTimeout(async () => {
+    const p = S.profile;
+    if (!p || (!p.board && !p.bench && !p.bench_far)) { S.grid = null; draw(); return; }
+    try {
+      S.grid = await api("/api/calibration/grid", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ board: p.board, bench: p.bench, bench_far: p.bench_far, full: !$("half") || !$("half").checked }) });
+    } catch (e) { S.grid = null; msg(e.message, true); }
+    draw();
+  }, 40);
+}
+
+// ---------------- drawing ----------------
+function draw() {
+  if (!S.img || !S.profile) return;
+  const s = S.scale, d = DPR(), p = S.profile, step = STEPS[S.step].id;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.drawImage(S.img, 0, 0, cv.width, cv.height);
+  ctx.lineWidth = 1.5 * d; ctx.font = `${Math.round(12 * d)}px system-ui`;
+  // regions (always, highlighted on the regions step)
+  Object.entries(p.regions).forEach(([name, r], i) => {
+    const cur = step === "regions" && name === S.region;
+    ctx.strokeStyle = PALETTE[i % PALETTE.length]; ctx.lineWidth = (cur ? 3 : 1.5) * d;
+    ctx.strokeRect(r.x * s, r.y * s, r.w * s, r.h * s);
+    ctx.fillStyle = "rgba(0,0,0,.6)"; const tw = ctx.measureText(name).width;
+    ctx.fillRect(r.x * s, r.y * s - 15 * d, tw + 8 * d, 15 * d);
+    ctx.fillStyle = PALETTE[i % PALETTE.length]; ctx.fillText(name, r.x * s + 4 * d, r.y * s - 3 * d);
+  });
+  ctx.lineWidth = 1.5 * d;
+  if (S.grid && S.grid.cells && (step === "board" || step === "bench" || step === "save" || step === "frame")) {
+    for (const c of S.grid.cells) {
+      ctx.beginPath(); c.points.forEach(([x, y], k) => k ? ctx.lineTo(x * s, y * s) : ctx.moveTo(x * s, y * s)); ctx.closePath();
+      ctx.strokeStyle = c.row < 4 ? "rgba(0,255,200,.95)" : "rgba(255,210,0,.65)"; ctx.stroke();
+    }
+    ctx.fillStyle = "rgba(0,255,200,.9)";
+    for (const c of S.grid.centers) if (c.row < 4) { ctx.beginPath(); ctx.arc(c.x * s, c.y * s, 2.5 * d, 0, 7); ctx.fill(); }
+  }
+  if (step === "board" && p.board) {
+    for (const k of CORNERS) dot(p.board[k], "#ff1744", k);
+    dot(boardCentre(p.board), "#ffea00", "move");
+  }
+  if (S.grid && S.grid.bench && (step === "bench" || step === "save")) {
+    ctx.strokeStyle = "#ffea00";
+    for (const b of S.grid.bench) { ctx.beginPath(); ctx.arc(b.x * s, b.y * s, 10 * d, 0, 7); ctx.stroke(); }
+  }
+  if (S.grid && S.grid.bench_far && (step === "bench" || step === "save")) {
+    ctx.strokeStyle = "#40c4ff";
+    for (const b of S.grid.bench_far) { ctx.beginPath(); ctx.arc(b.x * s, b.y * s, 10 * d, 0, 7); ctx.stroke(); }
+  }
+  if (step === "bench" && p.bench) { dot(p.bench.first, "#ffea00", "near 1"); dot(p.bench.last, "#ffea00", "near " + p.bench.slots); }
+  if (step === "bench" && p.bench_far) { dot(p.bench_far.first, "#40c4ff", "far 1"); dot(p.bench_far.last, "#40c4ff", "far " + p.bench_far.slots); }
+  if (step === "colors") for (const c of p.colors) if (c.source === source()) {
+    ctx.strokeStyle = "#fff"; ctx.beginPath(); ctx.moveTo(c.x * s - 7 * d, c.y * s); ctx.lineTo(c.x * s + 7 * d, c.y * s);
+    ctx.moveTo(c.x * s, c.y * s - 7 * d); ctx.lineTo(c.x * s, c.y * s + 7 * d); ctx.stroke();
+  }
+  if (step === "stars") { ctx.setLineDash([4, 3]); ctx.strokeStyle = "#e040fb";
+    for (const t of p.templates) if (t.source === source()) ctx.strokeRect(t.rect.x * s, t.rect.y * s, t.rect.w * s, t.rect.h * s);
+    ctx.setLineDash([]); }
+  if (S.drag) { const r = rectFrom(S.drag.a, S.drag.b); ctx.strokeStyle = "#fff"; ctx.lineWidth = 2 * d; ctx.strokeRect(r.x * s, r.y * s, r.w * s, r.h * s); }
+  drawLoupe();
+}
+function dot(pt, color, label) {
+  const s = S.scale, d = DPR();
+  ctx.fillStyle = color; ctx.strokeStyle = "#000"; ctx.lineWidth = 2 * d;
+  ctx.beginPath(); ctx.arc(pt.x * s, pt.y * s, 7 * d, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "rgba(0,0,0,.65)"; const tw = ctx.measureText(label).width;
+  ctx.fillRect(pt.x * s + 9 * d, pt.y * s - 20 * d, tw + 8 * d, 15 * d);
+  ctx.fillStyle = color; ctx.fillText(label, pt.x * s + 13 * d, pt.y * s - 8 * d);
+}
+function drawLoupe() {
+  const L = $("loupe"), lc = L.getContext("2d");
+  lc.imageSmoothingEnabled = false; lc.fillStyle = "#111"; lc.fillRect(0, 0, L.width, L.height);
+  if (!S.mouse || !S.img) return;
+  const src = 21, z = L.width / src;
+  lc.drawImage(off, Math.round(S.mouse.x) - 10, Math.round(S.mouse.y) - 10, src, src, 0, 0, L.width, L.height);
+  lc.strokeStyle = "rgba(255,255,255,.85)"; lc.strokeRect(10 * z, 10 * z, z, z);
+  const [b, g, r] = sample(S.mouse.x, S.mouse.y), hsv = bgr2hsv(b, g, r);
+  $("pix").innerHTML = "";
+  $("pix").append(el("div", {}, `x ${Math.round(S.mouse.x)}, y ${Math.round(S.mouse.y)}`),
+                  el("div", {}, `RGB ${r}, ${g}, ${b}`), el("div", {}, `HSV ${hsv.join(", ")}`));
+}
+
+// ---------------- step UI ----------------
+function stepDone(id) {
+  const p = S.profile; if (!p) return false;
+  return { frame: !!S.img, regions: ["stage", "player_list", "traits_panel"].every(r => p.regions[r]), board: !!p.board && !S.boardDefault,
+           bench: (!!p.bench && !S.benchDefault) || !!p.bench_far, colors: p.colors.length > 0, stars: p.templates.length > 0, save: !S.dirty && !!p.updated }[id];
+}
+function renderSteps() {
+  $("steps").replaceChildren(...STEPS.map((st, i) => el("button", {
+    class: (i === S.step ? "cur " : "") + (stepDone(st.id) ? "done" : ""), onclick: () => goStep(i) }, `${i + 1} ${st.title}`)));
+  $("back").disabled = S.step === 0; $("nextStep").style.visibility = S.step === STEPS.length - 1 ? "hidden" : "";
+}
+function goStep(i) {
+  S.step = Math.max(0, Math.min(STEPS.length - 1, i));
+  const id = STEPS[S.step].id;
+  if (id === "board" && !S.profile.board && S.img) { S.profile.board = defaultBoard(); S.boardDefault = true; refreshGrid(); }
+  if (id === "bench" && !S.profile.bench && S.img) { S.profile.bench = defaultBench(); S.benchDefault = true; refreshGrid(); }
+  $("loupeBox").style.display = ["board", "bench", "colors", "stars", "regions"].includes(id) ? "" : "none";
+  renderSteps(); renderCard(); draw();
+}
+
+function renderCard() {
+  const c = $("card"), p = S.profile, id = STEPS[S.step].id;
+  if (!p) { c.textContent = "loading…"; return; }
+  const P = (...x) => el("p", {}, ...x), tip = (t) => el("p", { class: "tip" }, t);
+  const parts = [el("h2", {}, `${S.step + 1}. ` + {
+    frame: "Pick a frame", regions: "Mark the screen areas", board: "Fit the hex grid", bench: "Bench slots",
+    colors: "Health-bar colours (optional)", stars: "Star markers (optional)", save: "Save the profile" }[id])];
+
+  if (id === "frame") {
+    parts.push(P("Find a frame that shows ", el("b", {}, "your own board in the planning phase"), " with several champions on it and the shop open."),
+      P("Use “Jump to view” above (the last view of each round, e.g. #8 or #16, is your own board) or drag the time slider."),
+      tip("You can switch to another frame at any time; everything you mark stays."));
+  }
+  if (id === "regions") {
+    parts.push(P("Click an area in the list, then ", el("b", {}, "drag a box"), " around it on the picture. Boxes may be generous."));
+    const list = el("div", { class: "rlist" });
+    for (const [name, desc] of Object.entries(REGIONS)) {
+      list.append(el("div", { class: name === S.region ? "cur" : "", onclick: () => { S.region = name; renderCard(); draw(); } },
+        el("span", { class: "ok" }, p.regions[name] ? "✓" : "○"),
+        el("div", {}, el("div", { class: "nm" }, name), el("div", { class: "desc" }, desc))));
+    }
+    parts.push(list, el("div", { class: "bar", style: "margin-top:.5rem" },
+      el("button", { onclick: () => nextRegion() }, "Skip this area"),
+      el("button", { onclick: () => { delete p.regions[S.region]; setDirty(); renderCard(); draw(); } }, "Clear this box")),
+      tip("Needed now: stage, player_list, traits_panel. The others help later steps; skip what you can't find."));
+  }
+  if (id === "board") {
+    parts.push(P("The game doesn't draw hexes on the floor, so line the grid up with your champions: ",
+                 el("b", {}, "every champion stands in the middle of a hex"), "."),
+      P(el("b", {}, "Drag the yellow “move” dot"), " to shift the whole grid, then the ", el("b", {}, "4 red dots"),
+        " to fit its corners. The grid covers all 8 rows of the board (cyan = bottom half, yellow = top half)."),
+      P("Fit it on whichever half has champions: on ", el("b", {}, "your own board"), " they stand on the bottom half; on a ",
+        el("b", {}, "scouted board"), " the other player's champions stand on the top half (you see their board from the opposite side). ",
+        "Upside down is fine: the tool sorts out the orientation when you save."),
+      el("div", { class: "bar" },
+        el("label", {}, "Every 2nd row is shifted right: ", (() => { const s = el("select", { id: "shifted" },
+          el("option", { value: "odd" }, "rows 2 and 4 from the bottom"), el("option", { value: "even" }, "rows 1 and 3 from the bottom"));
+          s.value = p.board ? p.board.shifted_rows : "odd";
+          s.addEventListener("change", () => { p.board.shifted_rows = s.value; setDirty(); refreshGrid(); }); return s; })()),
+        el("label", {}, (() => { const h = el("input", { type: "checkbox", id: "half" }); h.addEventListener("change", refreshGrid); return h; })(), " hide top half"),
+        el("button", { onclick: () => { p.board = defaultBoard(); S.boardDefault = true; refreshGrid(); renderSteps(); } }, "Reset grid")),
+      tip("Easiest: TFT shows the hexes while you hold a champion with the mouse. If you find such a moment with the slider (+1 s / +1 frame), fit the grid there. Then check it on a scouted board with another arena skin."));
+  }
+  if (id === "bench") {
+    const est = (b) => b && b.estimated ? el("span", { class: "dirty" }, " (estimated, check it)") : "";
+    parts.push(P("There are two benches: the ", el("b", {}, "near bench"), " (yellow) along the bottom edge, where your champions wait on your own board, and the ",
+                 el("b", {}, "far bench"), " (blue) along the top edge, where the other player's bench is when you scout."),
+      P(el("b", {}, "Drag the dots"), " onto the middle of the end slots of a bench. The circles should then sit on all its slots."),
+      el("ul", {}, el("li", {}, "near bench: ", p.bench ? (S.benchDefault ? "starting position, drag it" : "set") : "not set", est(p.bench)),
+                   el("li", {}, "far bench: ", p.bench_far ? "set" : "not set", est(p.bench_far))),
+      el("div", { class: "bar" },
+        el("button", { onclick: () => mirrorBench() }, p.bench_far && (!p.bench || S.benchDefault) ? "Estimate the near bench from the far one" : "Estimate the far bench from the near one"),
+        el("label", {}, "Slots ", (() => { const n = el("input", { type: "number", min: "1", max: "12", value: String((p.bench || p.bench_far || {}).slots || 9), style: "width:4rem" });
+          n.addEventListener("change", () => { for (const b of [p.bench, p.bench_far]) if (b) b.slots = +n.value || 9; setDirty(); refreshGrid(); }); return n; })())),
+      tip("Estimates use the board's symmetry. Check an estimated bench on a frame where champions stand on it, and drag it if needed."));
+  }
+  if (id === "colors") {
+    const sel = el("select", {}, ...Object.entries(COLOR_LABELS).map(([k, d]) => el("option", { value: k }, k)));
+    sel.value = S.colorLabel; sel.addEventListener("change", () => { S.colorLabel = sel.value; renderCard(); });
+    parts.push(P("Pick what you are sampling, then ", el("b", {}, "click directly on the coloured part"), " of that health bar. The loupe below helps you hit it."),
+      el("label", {}, "Sampling: ", sel), P(el("span", { class: "muted" }, COLOR_LABELS[S.colorLabel])),
+      tip("2–3 clicks per kind, on different frames (your board, a scouted board, a combat frame), is plenty. Only needed from milestone M4, so you can skip this for now."),
+      el("div", { class: "list" }, ...p.colors.map((c, i) => el("div", {},
+        el("span", { class: "sw", style: `background:rgb(${c.bgr[2]},${c.bgr[1]},${c.bgr[0]})` }),
+        el("span", { style: "flex:1" }, `${c.label} · HSV ${c.hsv.join(",")}`),
+        el("button", { class: "x", onclick: () => { p.colors.splice(i, 1); setDirty(); renderCard(); draw(); } }, "×")))));
+  }
+  if (id === "stars") {
+    const sel = el("select", {}, ...Object.entries(STAR_LABELS).map(([k, d]) => el("option", { value: k }, d)));
+    sel.value = S.starLabel; sel.addEventListener("change", () => { S.starLabel = sel.value; });
+    parts.push(P("Each champion's health bar has a small star marker at its left end. Choose the star level, then ",
+                 el("b", {}, "drag a tight box"), " around one marker."),
+      el("label", {}, "Marker: ", sel),
+      tip("A few of each kind helps. Only needed from milestone M4, so you can skip this for now. The profile is saved automatically when you add one."),
+      el("div", { class: "list tpl" }, ...p.templates.map(t => el("div", {},
+        el("img", { src: `/api/calibration/profiles/${p.id}/templates/${t.file}` }), el("span", {}, `${t.label} ${t.rect.w}×${t.rect.h}`)))));
+  }
+  if (id === "save") {
+    const idIn = el("input", { value: p.id, size: "16" });
+    idIn.addEventListener("input", () => { p.id = idIn.value.trim(); });
+    const act = el("input", { type: "checkbox", id: "activate" }); act.checked = true;
+    const need = [["stage", !!p.regions.stage], ["player_list", !!p.regions.player_list], ["traits_panel", !!p.regions.traits_panel],
+                  ["hex grid", stepDone("board")], ["near bench", !!p.bench && !S.benchDefault], ["far bench", !!p.bench_far]];
+    parts.push(P("Profile name (the screen resolution is a good name): ", idIn),
+      el("label", {}, act, " use this profile from now on"),
+      el("ul", {}, ...need.map(([n, ok]) => el("li", { class: ok ? "" : "dirty" }, `${ok ? "✓" : "✗"} ${n}`)),
+        el("li", { class: "muted" }, `${Object.keys(p.regions).length} areas, ${p.colors.length} colour samples, ${p.templates.length} star markers`)),
+      el("button", { class: "bigbtn", style: "font-size:1.1rem;padding:.6rem 1.6rem", onclick: () => save(act.checked) }, "Save profile"));
+  }
+  c.replaceChildren(...parts);
+  renderSteps();
+}
+function nextRegion() {
+  const names = Object.keys(REGIONS), i = names.indexOf(S.region);
+  const next = names.slice(i + 1).concat(names.slice(0, i)).find(n => !S.profile.regions[n]);
+  S.region = next || names[(i + 1) % names.length]; renderCard(); draw();
+}
+
+function moveBenchDot(h, pt) {
+  const p = S.profile, far = h === "ffirst" || h === "flast";
+  const b = far ? p.bench_far : p.bench;
+  b[h === "first" || h === "ffirst" ? "first" : "last"] = rnd(pt);
+  b.estimated = false;
+  if (!far) S.benchDefault = false;
+}
+async function mirrorBench() {
+  const p = S.profile;
+  if (!p.board || S.boardDefault) { msg("Fit the hex grid first (step 3).", true); return; }
+  const fromFar = p.bench_far && (!p.bench || S.benchDefault);
+  const src = fromFar ? p.bench_far : p.bench;
+  if (!src) { msg("Place one bench first.", true); return; }
+  try {
+    const r = await api("/api/calibration/mirror-bench", { method: "POST", headers: { "Content-Type": "application/json" },
+                                                           body: JSON.stringify({ board: p.board, bench: src }) });
+    if (r.side === "near") { p.bench = r.bench; S.benchDefault = false; } else p.bench_far = r.bench;
+    setDirty(); refreshGrid(); renderCard();
+  } catch (e) { msg(e.message, true); }
+}
+async function save(activate = true) {
+  const p = S.profile;
+  if (!/^[A-Za-z0-9_.-]{1,64}$/.test(p.id)) { msg("Profile name: letters, digits, . _ - only", true); return false; }
+  p.source = source();
+  try {
+    const saved = await api(`/api/calibration/profiles/${p.id}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({}, p, { board: S.boardDefault ? null : p.board, bench: S.benchDefault ? null : p.bench })) });
+    Object.assign(p, { templates: saved.templates, updated: saved.updated, created: saved.created });
+    // the server stores the grid in screen convention and sorts benches into near/far: show what was stored
+    if (!S.boardDefault) p.board = saved.board;
+    if (!S.benchDefault) p.bench = saved.bench;
+    p.bench_far = saved.bench_far;
+    refreshGrid();
+    if (activate) await api("/api/calibration/active", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ profile: p.id }) });
+    setDirty(false); msg(`Saved profile “${p.id}”${activate ? " and made it active" : ""}.`);
+    renderSteps(); renderCard(); return true;
+  } catch (e) { msg(e.message, true); return false; }
+}
+
+// ---------------- mouse ----------------
+function hitHandle(pt) {
+  const p = S.profile, id = STEPS[S.step].id, r = 16 / S.scale * DPR();
+  const cands = [];
+  if (id === "board" && p.board) { CORNERS.forEach(k => cands.push([k, p.board[k]])); cands.push(["move", boardCentre(p.board)]); }
+  if (id === "bench") { if (p.bench) cands.push(["first", p.bench.first], ["last", p.bench.last]);
+                        if (p.bench_far) cands.push(["ffirst", p.bench_far.first], ["flast", p.bench_far.last]); }
+  let best = null, bd = r;
+  for (const [k, q] of cands) { const dd = Math.hypot(q.x - pt.x, q.y - pt.y); if (dd < bd) { best = k; bd = dd; } }
+  return best;
+}
+cv.addEventListener("mousedown", async (e) => {
+  if (!S.img || !S.profile) return;
+  e.preventDefault();
+  const pt = toImg(e), id = STEPS[S.step].id, p = S.profile;
+  if (id === "regions" || id === "stars") { S.drag = { a: pt, b: pt }; return; }
+  if (id === "board" || id === "bench") {
+    const h = hitHandle(pt);
+    if (h) { S.handle = { name: h, last: pt }; return; }
+    if (id === "bench") {   // click elsewhere: move the nearer bench dot here
+      const all = [["first", p.bench && p.bench.first], ["last", p.bench && p.bench.last],
+                   ["ffirst", p.bench_far && p.bench_far.first], ["flast", p.bench_far && p.bench_far.last]].filter(([, q]) => q);
+      if (!all.length) return;
+      const [k] = all.reduce((a, b) => Math.hypot(a[1].x - pt.x, a[1].y - pt.y) <= Math.hypot(b[1].x - pt.x, b[1].y - pt.y) ? a : b);
+      moveBenchDot(k, pt); setDirty(); refreshGrid(); renderCard();
+    }
+    return;
+  }
+  if (id === "colors") {
+    const bgr = sample(pt.x, pt.y);
+    p.colors.push({ label: S.colorLabel, x: Math.round(pt.x), y: Math.round(pt.y), bgr, hsv: bgr2hsv(...bgr), source: source() });
+    setDirty(); renderCard(); draw();
+  }
+});
+cv.addEventListener("mousemove", (e) => {
+  if (!S.img) return;
+  S.mouse = toImg(e);
+  if (S.drag) S.drag.b = S.mouse;
+  if (S.handle) {
+    const p = S.profile, h = S.handle.name;
+    if (h === "move" || CORNERS.includes(h)) S.boardDefault = false;
+    if (h === "move") {
+      const dx = S.mouse.x - S.handle.last.x, dy = S.mouse.y - S.handle.last.y;
+      CORNERS.forEach(k => { p.board[k] = rnd({ x: p.board[k].x + dx, y: p.board[k].y + dy }); });
+    } else if (CORNERS.includes(h)) p.board[h] = rnd(S.mouse);
+    else moveBenchDot(h, S.mouse);
+    S.handle.last = S.mouse; setDirty(); refreshGrid();
+  }
+  draw();
+});
+window.addEventListener("mouseup", async () => {
+  if (S.handle) { S.handle = null; renderSteps(); return; }
+  if (!S.drag) return;
+  const r = rectFrom(S.drag.a, S.drag.b), id = STEPS[S.step].id;
+  S.drag = null;
+  if (r.w < 4 || r.h < 4) { draw(); return; }
+  if (id === "regions") { S.profile.regions[S.region] = r; setDirty(); nextRegion(); return; }
+  if (id === "stars") {
+    if (!(await save(true))) return;
+    try {
+      const t = await api(`/api/calibration/profiles/${S.profile.id}/templates`, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ session: S.sid, frame: S.frame, rect: r, label: S.starLabel }) });
+      S.profile.templates.push(t); msg(`Saved ${STAR_LABELS[t.label]} (${t.rect.w}×${t.rect.h}).`); renderCard();
+    } catch (e) { msg(e.message, true); }
+    draw();
+  }
+});
+
+// ---------------- controls ----------------
+$("session").addEventListener("change", () => loadSession($("session").value));
+$("view").addEventListener("change", () => { if ($("view").value !== "") gotoFrame(+$("view").value); });
+$("slider").addEventListener("input", () => gotoFrame(+$("slider").value, 150));
+document.querySelectorAll("button[data-step]").forEach(b => b.addEventListener("click", () => gotoFrame(S.frame + +b.dataset.step)));
+$("back").addEventListener("click", () => goStep(S.step - 1));
+$("nextStep").addEventListener("click", () => goStep(S.step + 1));
+$("saveTop").addEventListener("click", () => save(true));
+document.addEventListener("keydown", (e) => {
+  if (["INPUT", "SELECT"].includes(e.target.tagName)) return;
+  if (e.key === "ArrowLeft") gotoFrame(S.frame - (e.shiftKey ? 15 : 1));
+  else if (e.key === "ArrowRight") gotoFrame(S.frame + (e.shiftKey ? 15 : 1));
+  else if (e.key === "Escape") { S.drag = null; S.handle = null; draw(); }
+});
+window.addEventListener("resize", resize);
+init().catch(e => msg(e.message, true));
+</script>
+</body>
+</html>

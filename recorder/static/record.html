@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Record · HexEdge</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js"></script>
+</head>
+<body>
+<main>
+  <div class="panel">
+    <h1><span id="dot" class="state-dot"></span><span id="state">connecting…</span></h1>
+    <button id="toggle" class="bigbtn" disabled>Start recording</button>
+    <span id="conn" class="muted" style="margin-left:1rem"></span>
+    <div class="statgrid">
+      <div class="stat"><div class="k">Elapsed</div><div class="v" id="elapsed">–</div></div>
+      <div class="stat"><div class="k">Frame rate</div><div class="v" id="fps">–</div></div>
+      <div class="stat"><div class="k">Dropped frames</div><div class="v" id="drops">–</div></div>
+      <div class="stat"><div class="k">Key events</div><div class="v" id="keys">–</div></div>
+      <div class="stat"><div class="k">Last key</div><div class="v" id="lastkey">–</div></div>
+      <div class="stat"><div class="k">Live analysis</div><div class="v" id="live" style="font-size:1rem">–</div></div>
+    </div>
+    <div id="messages" style="margin-top:1rem"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Hotkeys</h2>
+    <table class="legend" id="legend"></table>
+    <p class="muted">Only these keys are ever recorded. Every other keystroke is ignored and never stored.</p>
+  </div>
+
+  <div class="panel" id="setup">
+    <h2>Capture setup</h2>
+    <div id="setupinfo" class="muted">loading…</div>
+  </div>
+</main>
+<script>
+renderChrome("record.html");
+const LABELS = { next_board: "Next board", prev_board: "Previous board", own_board: "Own board",
+                 round_marker: "Round marker", start_stop: "Start / stop recording", abort: "Abort recording", scout: "Scout macro (cycle the lobby)" };
+let recording = false;
+const $ = (id) => document.getElementById(id);
+
+async function loadInfo() {
+  try {
+    const info = await api("/api/info");
+    const legend = $("legend");
+    legend.replaceChildren();
+    for (const [key, action] of Object.entries(info.keymap)) {
+      legend.append(el("tr", {}, el("td", {}, el("kbd", {}, key.toUpperCase())), el("td", {}, LABELS[action] || action)));
+    }
+    const mons = info.monitors.map(m => `#${m.index}: ${m.width}×${m.height}${m.primary ? " (primary)" : ""}` +
+                                       (m.index === info.capture.monitor ? "  ← capturing" : "")).join("\n");
+    $("setupinfo").replaceChildren(
+      el("div", {}, `Monitors:`), el("pre", {}, mons || "none found"),
+      el("div", {}, `Target ${info.capture.fps} fps · backend ${info.capture.backend} · ${info.free_gb} GB free · ` +
+                    `keyboard hook ${info.hook_running ? "running" : "NOT running"}`),
+      el("div", {}, "Change monitor/fps/keys in recorder/config.toml and restart the app."));
+  } catch (e) { $("setupinfo").textContent = "Could not load setup info: " + e.message; }
+}
+
+function show(s) {
+  recording = s.state === "recording";
+  $("state").textContent = recording ? "Recording" : "Idle";
+  $("dot").className = "state-dot" + (recording ? " recording" : "");
+  const btn = $("toggle");
+  btn.disabled = false;
+  btn.textContent = recording ? "Stop recording" : "Start recording";
+  btn.className = "bigbtn" + (recording ? " recording" : "");
+  $("elapsed").textContent = recording ? fmtDuration(s.elapsed_s) : "–";
+  $("fps").textContent = recording ? s.fps.toFixed(1) : "–";
+  $("drops").textContent = recording ? s.dropped_frames : "–";
+  $("keys").textContent = recording ? s.key_count : "–";
+  $("lastkey").textContent = recording && s.last_key ? s.last_key.toUpperCase() : "–";
+  const lv = s.live;   // counts only; the results themselves are in the live feed (/api/live)
+  $("live").textContent = recording && lv ? `${lv.views} views · ${lv.ocr_done} read · ${lv.records} exported` +
+    ({ warming: " · preparing OCR", backoff: " · OCR paused (falling behind)", deferred: " · rest after game",
+       error: " · OCR error", off: " · OCR off" }[lv.ocr] || "") : "–";
+  $("setup").style.display = recording ? "none" : "";   // rule 3: only status while recording
+  const msgs = $("messages");
+  msgs.replaceChildren();
+  if (s.error) msgs.append(el("div", { class: "err" }, s.error));
+  for (const w of s.warnings || []) msgs.append(el("div", { class: "warn" }, w));
+}
+
+$("toggle").addEventListener("click", async () => {
+  const btn = $("toggle");
+  btn.disabled = true;
+  try {
+    show(recording ? (await api("/api/record/stop", { method: "POST" })).status
+                   : await api("/api/record/start", { method: "POST" }));
+  } catch (e) {
+    $("messages").prepend(el("div", { class: "err" }, e.message));
+  } finally { btn.disabled = false; }
+});
+
+connectStatus(show, (up) => { $("conn").textContent = up ? "" : "reconnecting…"; });
+loadInfo();
+</script>
+</body>
+</html>

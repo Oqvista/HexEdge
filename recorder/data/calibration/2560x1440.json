@@ -1,0 +1,307 @@
+{
+  "id": "2560x1440",
+  "resolution": [
+    2560,
+    1440
+  ],
+  "created": "2026-11-27T21:03:10+00:00",
+  "updated": "2026-11-29T15:09:42+00:00",
+  "source": "20261127-204440/210",
+  "regions": {
+    "stage": {
+      "x": 946,
+      "y": 0,
+      "w": 672,
+      "h": 77
+    },
+    "player_list": {
+      "x": 2164,
+      "y": 196,
+      "w": 395,
+      "h": 929
+    },
+    "traits_panel": {
+      "x": 79,
+      "y": 323,
+      "w": 269,
+      "h": 790
+    },
+    "shop": {
+      "x": 728,
+      "y": 1232,
+      "w": 1350,
+      "h": 202
+    },
+    "augments": {
+      "x": 594,
+      "y": 298,
+      "w": 271,
+      "h": 59
+    },
+    "scout_indicator": {
+      "x": 1108,
+      "y": 1251,
+      "w": 346,
+      "h": 105
+    },
+    "own_hud": {
+      "x": 444,
+      "y": 1160,
+      "w": 1640,
+      "h": 71
+    },
+    "bench_area": {
+      "x": 484,
+      "y": 914,
+      "w": 1424,
+      "h": 202
+    },
+    "augments_scouted": {
+      "x": 1700,
+      "y": 345,
+      "w": 310,
+      "h": 75
+    }
+  },
+  "board": {
+    "r0c0": {
+      "x": 767.4,
+      "y": 902.2
+    },
+    "r0c6": {
+      "x": 1788.7,
+      "y": 903.8
+    },
+    "r3c0": {
+      "x": 747.8,
+      "y": 599.0
+    },
+    "r3c6": {
+      "x": 1664.3,
+      "y": 595.4
+    },
+    "shifted_rows": "even"
+  },
+  "bench": {
+    "first": {
+      "x": 552.3,
+      "y": 1047.6
+    },
+    "last": {
+      "x": 1818.3,
+      "y": 1052.5
+    },
+    "slots": 9,
+    "estimated": false
+  },
+  "bench_far": {
+    "first": {
+      "x": 1732.7,
+      "y": 183.4
+    },
+    "last": {
+      "x": 822.4,
+      "y": 184.6
+    },
+    "slots": 9,
+    "estimated": false
+  },
+  "colors": [
+    {
+      "label": "own_unit_bar",
+      "x": 855,
+      "y": 632,
+      "bgr": [
+        24,
+        252,
+        23
+      ],
+      "hsv": [
+        60,
+        232,
+        252
+      ],
+      "source": "20261127-204440/27662"
+    },
+    {
+      "label": "scouted_unit_bar",
+      "x": 1278,
+      "y": 374,
+      "bgr": [
+        24,
+        29,
+        223
+      ],
+      "hsv": [
+        1,
+        228,
+        223
+      ],
+      "source": "20261127-204440/27637"
+    },
+    {
+      "label": "enemy_unit_bar",
+      "x": 1281,
+      "y": 374,
+      "bgr": [
+        24,
+        29,
+        224
+      ],
+      "hsv": [
+        1,
+        228,
+        224
+      ],
+      "source": "20261127-204440/27637"
+    }
+  ],
+  "templates": [
+    {
+      "label": "star_1",
+      "file": "star_1_01.png",
+      "rect": {
+        "x": 765,
+        "y": 76,
+        "w": 11,
+        "h": 18
+      },
+      "source": "20261127-204440/27637"
+    },
+    {
+      "label": "star_1",
+      "file": "star_1_02.png",
+      "rect": {
+        "x": 763,
+        "y": 76,
+        "w": 21,
+        "h": 18
+      },
+      "source": "20261127-204440/27637"
+    },
+    {
+      "label": "star_1",
+      "file": "star_1_03.png",
+      "rect": {
+        "x": 1226,
+        "y": 397,
+        "w": 20,
+        "h": 18
+      },
+      "source": "20261127-204440/3300"
+    },
+    {
+      "label": "star_1",
+      "file": "star_1_04.png",
+      "rect": {
+        "x": 984,
+        "y": 476,
+        "w": 21,
+        "h": 18
+      },
+      "source": "20261127-204440/1333"
+    },
+    {
+      "label": "star_2",
+      "file": "star_2_01.png",
+      "rect": {
+        "x": 1135,
+        "y": 473,
+        "w": 28,
+        "h": 29
+      },
+      "source": "20261127-204440/20593"
+    },
+    {
+      "label": "star_2",
+      "file": "star_2_02.png",
+      "rect": {
+        "x": 1644,
+        "y": 654,
+        "w": 29,
+        "h": 35
+      },
+      "source": "20261127-204440/20593"
+    },
+    {
+      "label": "star_2",
+      "file": "star_2_03.png",
+      "rect": {
+        "x": 954,
+        "y": 660,
+        "w": 31,
+        "h": 39
+      },
+      "source": "20261127-204440/20593"
+    },
+    {
+      "label": "star_2",
+      "file": "star_2_04.png",
+      "rect": {
+        "x": 1377,
+        "y": 355,
+        "w": 27,
+        "h": 35
+      },
+      "source": "20261127-204440/26830"
+    },
+    {
+      "label": "star_3",
+      "file": "star_3_01.png",
+      "rect": {
+        "x": 778,
+        "y": 621,
+        "w": 48,
+        "h": 29
+      },
+      "source": "20261127-204440/27662"
+    },
+    {
+      "label": "star_3",
+      "file": "star_3_02.png",
+      "rect": {
+        "x": 912,
+        "y": 383,
+        "w": 50,
+        "h": 28
+      },
+      "source": "20261127-204440/29341"
+    },
+    {
+      "label": "star_3",
+      "file": "star_3_03.png",
+      "rect": {
+        "x": 725,
+        "y": 158,
+        "w": 45,
+        "h": 29
+      },
+      "source": "20261127-204440/29341"
+    },
+    {
+      "label": "star_3",
+      "file": "star_3_04.png",
+      "rect": {
+        "x": 719,
+        "y": 157,
+        "w": 38,
+        "h": 30
+      },
+      "source": "20261127-204440/view_0191 (3-star marker only, no bar)"
+    },
+    {
+      "label": "star_3",
+      "file": "star_3_05.png",
+      "rect": {
+        "x": 745,
+        "y": 331,
+        "w": 38,
+        "h": 30
+      },
+      "source": "20261128-133225/view_0132 (3-star marker only, no bar)"
+    }
+  ],
+  "segmentation": {},
+  "units": {},
+  "notes": "2026-11-27: grid fitted by the user on scouted frame 20261127-204440/29341 (top half); relabelled to screen convention; near bench mirrored from the user's far bench and checked by eye on view #172 (own board, 8 bench units on slots 1-8) and frame 29341 (empty slots).\n2026-11-27 22:2x: far bench restored from the user's original placement (an old server build had dropped it on save)."
+}

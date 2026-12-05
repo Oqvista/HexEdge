@@ -1,0 +1,2814 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MatchExport",
+  "$defs": {
+    "Augment": {
+      "additionalProperties": false,
+      "description": "One augment icon on the board's augment strip (analysis/augments.py).",
+      "properties": {
+        "slot": {
+          "default": 1,
+          "description": "position in the strip from the left: the order the player picked them",
+          "minimum": 1,
+          "title": "Slot",
+          "type": "integer"
+        },
+        "augment_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "MetaTFT id (DA_AdvancedLoan); custom:<slug> = named by you, not in MetaTFT's list; null = not recognised",
+          "title": "Augment Id"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Name"
+        },
+        "tier": {
+          "anyOf": [
+            {
+              "maximum": 3,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "1 silver, 2 gold, 3 prismatic (of the named augment, else as seen)",
+          "title": "Tier"
+        },
+        "tier_seen": {
+          "anyOf": [
+            {
+              "enum": [
+                "Silver",
+                "Gold",
+                "Prismatic"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "the tier of the MetaTFT image the icon matched",
+          "title": "Tier Seen"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "enum": [
+                "ocr",
+                "template",
+                "knn",
+                "inferred",
+                "riot",
+                "label"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "label: you labelled it; template: its MetaTFT picture in its tier; knn: your labelled crops; inferred: named from all crops of this player's slot in the game",
+          "title": "Source"
+        },
+        "same_look": {
+          "default": [],
+          "description": "other augments that look the same on the board (same picture and tier); the round decided between them",
+          "items": {
+            "type": "string"
+          },
+          "title": "Same Look",
+          "type": "array"
+        },
+        "top3": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/AugmentTop"
+          },
+          "title": "Top3",
+          "type": "array"
+        },
+        "crop_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Crop Id"
+        }
+      },
+      "required": [
+        "slot",
+        "augment_id",
+        "name",
+        "tier",
+        "tier_seen",
+        "confidence",
+        "source",
+        "same_look",
+        "top3",
+        "crop_id"
+      ],
+      "title": "Augment",
+      "type": "object"
+    },
+    "AugmentTop": {
+      "additionalProperties": false,
+      "properties": {
+        "augment_id": {
+          "title": "Augment Id",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Name"
+        },
+        "rarity": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rarity"
+        },
+        "score": {
+          "title": "Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "augment_id",
+        "name",
+        "rarity",
+        "score"
+      ],
+      "title": "AugmentTop",
+      "type": "object"
+    },
+    "BenchItem": {
+      "additionalProperties": false,
+      "description": "An unused item on the board owner's item bench (the slot column at the left edge, analysis/item_bench.py).",
+      "properties": {
+        "slot": {
+          "description": "from the top; filled slots are always contiguous from slot 1",
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Slot",
+          "type": "integer"
+        },
+        "item_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "MetaTFT id; null = an item is there but wasn't identified",
+          "title": "Item Id"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Name"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "slot",
+        "item_id",
+        "name",
+        "confidence"
+      ],
+      "title": "BenchItem",
+      "type": "object"
+    },
+    "BoardSnapshot": {
+      "additionalProperties": false,
+      "description": "The board on screen in one view: whose it is, its traits panel and (from M4) its units.",
+      "properties": {
+        "view_idx": {
+          "description": "index into the session's views (image: views/view_NNNN.png)",
+          "minimum": 0,
+          "title": "View Idx",
+          "type": "integer"
+        },
+        "frame_idx": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "video frame of the view (row of frames.csv)",
+          "title": "Frame Idx"
+        },
+        "t_ns": {
+          "description": "session clock of the view's frame",
+          "title": "T Ns",
+          "type": "integer"
+        },
+        "t_s": {
+          "description": "seconds since recording start",
+          "title": "T S",
+          "type": "number"
+        },
+        "stage": {
+          "anyOf": [
+            {
+              "pattern": "^[1-9]-[1-9]$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Stage"
+        },
+        "stage_source": {
+          "anyOf": [
+            {
+              "enum": [
+                "ocr",
+                "template",
+                "knn",
+                "inferred",
+                "riot",
+                "label"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Stage Source"
+        },
+        "stage_confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Stage Confidence",
+          "type": "number"
+        },
+        "phase": {
+          "description": "live: 'combat' once the round timer has restarted within the stage, else 'unknown'; post-game: from the whole stage",
+          "enum": [
+            "planning",
+            "combat",
+            "unknown"
+          ],
+          "title": "Phase",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "owner": {
+          "$ref": "#/$defs/Owner"
+        },
+        "traits": {
+          "items": {
+            "$ref": "#/$defs/Trait"
+          },
+          "title": "Traits",
+          "type": "array"
+        },
+        "units": {
+          "items": {
+            "$ref": "#/$defs/Unit"
+          },
+          "title": "Units",
+          "type": "array"
+        },
+        "combat": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "units are fighting (no cells given); null = units not analysed",
+          "title": "Combat"
+        },
+        "trait_consistency": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TraitConsistency"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "augments": {
+          "items": {
+            "$ref": "#/$defs/Augment"
+          },
+          "title": "Augments",
+          "type": "array"
+        },
+        "item_bench": {
+          "default": [],
+          "description": "the owner's unused items (null in old exports: empty)",
+          "items": {
+            "$ref": "#/$defs/BenchItem"
+          },
+          "title": "Item Bench",
+          "type": "array"
+        }
+      },
+      "required": [
+        "view_idx",
+        "frame_idx",
+        "t_ns",
+        "t_s",
+        "stage",
+        "stage_source",
+        "stage_confidence",
+        "phase",
+        "status",
+        "owner",
+        "traits",
+        "units",
+        "combat",
+        "trait_consistency",
+        "augments",
+        "item_bench"
+      ],
+      "title": "BoardSnapshot",
+      "type": "object"
+    },
+    "Candidate": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "score": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "score"
+      ],
+      "title": "Candidate",
+      "type": "object"
+    },
+    "Catalog": {
+      "additionalProperties": false,
+      "description": "Champions and traits read from the footage itself (the PBE set isn't in Data Dragon).",
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "champions": {
+          "items": {
+            "$ref": "#/$defs/CatalogChampion"
+          },
+          "title": "Champions",
+          "type": "array"
+        },
+        "traits": {
+          "items": {
+            "$ref": "#/$defs/CatalogTrait"
+          },
+          "title": "Traits",
+          "type": "array"
+        }
+      },
+      "required": [
+        "source",
+        "champions",
+        "traits"
+      ],
+      "title": "Catalog",
+      "type": "object"
+    },
+    "CatalogChampion": {
+      "additionalProperties": false,
+      "properties": {
+        "champion_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Champion Id"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "cost": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cost"
+        },
+        "traits": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Traits",
+          "type": "array"
+        },
+        "seen": {
+          "title": "Seen",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "champion_id",
+        "name",
+        "cost",
+        "traits",
+        "seen"
+      ],
+      "title": "CatalogChampion",
+      "type": "object"
+    },
+    "CatalogTrait": {
+      "additionalProperties": false,
+      "properties": {
+        "trait_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Trait Id"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "breakpoints": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Breakpoints"
+        },
+        "seen": {
+          "title": "Seen",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "trait_id",
+        "name",
+        "breakpoints",
+        "seen"
+      ],
+      "title": "CatalogTrait",
+      "type": "object"
+    },
+    "Coverage": {
+      "additionalProperties": false,
+      "description": "What this export contains. False = not recognised (yet); the matching lists stay empty or null.",
+      "properties": {
+        "stage": {
+          "title": "Stage",
+          "type": "boolean"
+        },
+        "phase": {
+          "title": "Phase",
+          "type": "boolean"
+        },
+        "owner": {
+          "title": "Owner",
+          "type": "boolean"
+        },
+        "player_list": {
+          "title": "Player List",
+          "type": "boolean"
+        },
+        "own_hud": {
+          "title": "Own Hud",
+          "type": "boolean"
+        },
+        "traits": {
+          "title": "Traits",
+          "type": "boolean"
+        },
+        "shop": {
+          "title": "Shop",
+          "type": "boolean"
+        },
+        "units": {
+          "title": "Units",
+          "type": "boolean"
+        },
+        "stars": {
+          "title": "Stars",
+          "type": "boolean"
+        },
+        "items": {
+          "title": "Items",
+          "type": "boolean"
+        },
+        "augments": {
+          "title": "Augments",
+          "type": "boolean"
+        },
+        "player_rounds": {
+          "default": false,
+          "title": "Player Rounds",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "stage",
+        "phase",
+        "owner",
+        "player_list",
+        "own_hud",
+        "traits",
+        "shop",
+        "units",
+        "stars",
+        "items",
+        "augments",
+        "player_rounds"
+      ],
+      "title": "Coverage",
+      "type": "object"
+    },
+    "Owner": {
+      "additionalProperties": false,
+      "properties": {
+        "player": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "\"self\", the opponent's in-game name, or null if unknown",
+          "title": "Player"
+        },
+        "is_self": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Is Self"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "enum": [
+                "ocr",
+                "template",
+                "knn",
+                "inferred",
+                "riot",
+                "label"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "enum": [
+                "scout_button",
+                "own_hud",
+                "highlight",
+                "cycle"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "the signal that decided it",
+          "title": "Method"
+        },
+        "duplicate_in_round": {
+          "default": false,
+          "description": "the same player was already seen in this scouting cycle",
+          "title": "Duplicate In Round",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "player",
+        "is_self",
+        "confidence",
+        "source",
+        "method",
+        "duplicate_in_round"
+      ],
+      "title": "Owner",
+      "type": "object"
+    },
+    "PlayerAugments": {
+      "additionalProperties": false,
+      "description": "A player's augments in the game: each slot named once from all its crops (they never change).",
+      "properties": {
+        "player": {
+          "description": "\"self\" or the opponent's canonical in-game name",
+          "title": "Player",
+          "type": "string"
+        },
+        "augments": {
+          "items": {
+            "$ref": "#/$defs/Augment"
+          },
+          "title": "Augments",
+          "type": "array"
+        },
+        "first_stages": {
+          "default": [],
+          "description": "per augment: the stage it was first seen",
+          "items": {
+            "anyOf": [
+              {
+                "pattern": "^[1-9]-[1-9]$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "First Stages",
+          "type": "array"
+        }
+      },
+      "required": [
+        "player",
+        "augments",
+        "first_stages"
+      ],
+      "title": "PlayerAugments",
+      "type": "object"
+    },
+    "PlayerRound": {
+      "additionalProperties": false,
+      "description": "One player's board in one round (stage), built from the views of it (M5 build).",
+      "properties": {
+        "stage": {
+          "anyOf": [
+            {
+              "pattern": "^[1-9]-[1-9]$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Stage"
+        },
+        "player": {
+          "description": "\"self\" or the opponent's canonical in-game name",
+          "title": "Player",
+          "type": "string"
+        },
+        "is_self": {
+          "title": "Is Self",
+          "type": "boolean"
+        },
+        "view_idx": {
+          "description": "the view the board comes from: the latest planning view of the round",
+          "title": "View Idx",
+          "type": "integer"
+        },
+        "views": {
+          "description": "all views of this player in this round",
+          "items": {
+            "type": "integer"
+          },
+          "title": "Views",
+          "type": "array"
+        },
+        "t_s": {
+          "title": "T S",
+          "type": "number"
+        },
+        "phase": {
+          "enum": [
+            "planning",
+            "combat",
+            "unknown"
+          ],
+          "title": "Phase",
+          "type": "string"
+        },
+        "combat": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Combat"
+        },
+        "owner_confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Owner Confidence",
+          "type": "number"
+        },
+        "health": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "from the player list, the latest reading in the round",
+          "title": "Health"
+        },
+        "level": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Level"
+        },
+        "gold": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "your own board only",
+          "title": "Gold"
+        },
+        "xp": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Xp"
+        },
+        "xp_max": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Xp Max"
+        },
+        "streak": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Streak"
+        },
+        "board_units": {
+          "title": "Board Units",
+          "type": "integer"
+        },
+        "bench_units": {
+          "title": "Bench Units",
+          "type": "integer"
+        },
+        "units": {
+          "items": {
+            "$ref": "#/$defs/RoundUnit"
+          },
+          "title": "Units",
+          "type": "array"
+        },
+        "traits": {
+          "items": {
+            "$ref": "#/$defs/Trait"
+          },
+          "title": "Traits",
+          "type": "array"
+        },
+        "flags": {
+          "description": "units_over_level: more board units than the player's level (soft check); combat_only: no planning view, so no hexes; several_views: the player was seen more than once",
+          "items": {
+            "enum": [
+              "units_over_level",
+              "combat_only",
+              "several_views"
+            ],
+            "type": "string"
+          },
+          "title": "Flags",
+          "type": "array"
+        }
+      },
+      "required": [
+        "stage",
+        "player",
+        "is_self",
+        "view_idx",
+        "views",
+        "t_s",
+        "phase",
+        "combat",
+        "owner_confidence",
+        "health",
+        "level",
+        "gold",
+        "xp",
+        "xp_max",
+        "streak",
+        "board_units",
+        "bench_units",
+        "units",
+        "traits",
+        "flags"
+      ],
+      "title": "PlayerRound",
+      "type": "object"
+    },
+    "PlayerRow": {
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "description": "row in the player list from the top (the game sorts it by HP)",
+          "minimum": 1,
+          "title": "Position",
+          "type": "integer"
+        },
+        "player": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Player"
+        },
+        "is_self": {
+          "title": "Is Self",
+          "type": "boolean"
+        },
+        "name_ocr": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Name Ocr"
+        },
+        "health": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Health"
+        },
+        "level": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Level"
+        },
+        "highlighted": {
+          "description": "the row the game highlights as the board on screen",
+          "title": "Highlighted",
+          "type": "boolean"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "team": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Double Up: the team's place in the list (1 = top) in this read; health is the team's shared HP",
+          "title": "Team"
+        },
+        "team_colour": {
+          "anyOf": [
+            {
+              "enum": [
+                "yellow",
+                "cyan",
+                "purple",
+                "pink"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Double Up: the team's bracket colour (stable for the game)",
+          "title": "Team Colour"
+        },
+        "teammate": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Double Up: your teammate's row",
+          "title": "Teammate"
+        }
+      },
+      "required": [
+        "position",
+        "player",
+        "is_self",
+        "name_ocr",
+        "health",
+        "level",
+        "highlighted",
+        "confidence",
+        "team",
+        "team_colour",
+        "teammate"
+      ],
+      "title": "PlayerRow",
+      "type": "object"
+    },
+    "PlayerStatus": {
+      "additionalProperties": false,
+      "description": "The player list (all players' HP and level) as read in one view.",
+      "properties": {
+        "view_idx": {
+          "description": "index into the session's views (image: views/view_NNNN.png)",
+          "minimum": 0,
+          "title": "View Idx",
+          "type": "integer"
+        },
+        "frame_idx": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "video frame of the view (row of frames.csv)",
+          "title": "Frame Idx"
+        },
+        "t_ns": {
+          "description": "session clock of the view's frame",
+          "title": "T Ns",
+          "type": "integer"
+        },
+        "t_s": {
+          "description": "seconds since recording start",
+          "title": "T S",
+          "type": "number"
+        },
+        "stage": {
+          "anyOf": [
+            {
+              "pattern": "^[1-9]-[1-9]$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Stage"
+        },
+        "stage_source": {
+          "anyOf": [
+            {
+              "enum": [
+                "ocr",
+                "template",
+                "knn",
+                "inferred",
+                "riot",
+                "label"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Stage Source"
+        },
+        "stage_confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Stage Confidence",
+          "type": "number"
+        },
+        "phase": {
+          "description": "live: 'combat' once the round timer has restarted within the stage, else 'unknown'; post-game: from the whole stage",
+          "enum": [
+            "planning",
+            "combat",
+            "unknown"
+          ],
+          "title": "Phase",
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/PlayerRow"
+          },
+          "title": "Rows",
+          "type": "array"
+        },
+        "source": {
+          "enum": [
+            "ocr",
+            "template",
+            "knn",
+            "inferred",
+            "riot",
+            "label"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "mode": {
+          "default": "standard",
+          "description": "Double Up: four teams of two",
+          "enum": [
+            "standard",
+            "double_up"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "self_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Double Up: your own name (it's listed there)",
+          "title": "Self Name"
+        }
+      },
+      "required": [
+        "view_idx",
+        "frame_idx",
+        "t_ns",
+        "t_s",
+        "stage",
+        "stage_source",
+        "stage_confidence",
+        "phase",
+        "rows",
+        "source",
+        "mode",
+        "self_name"
+      ],
+      "title": "PlayerStatus",
+      "type": "object"
+    },
+    "Round": {
+      "additionalProperties": false,
+      "properties": {
+        "stage": {
+          "anyOf": [
+            {
+              "pattern": "^[1-9]-[1-9]$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Stage"
+        },
+        "t_start_ns": {
+          "title": "T Start Ns",
+          "type": "integer"
+        },
+        "t_end_ns": {
+          "title": "T End Ns",
+          "type": "integer"
+        },
+        "t_start_s": {
+          "title": "T Start S",
+          "type": "number"
+        },
+        "t_end_s": {
+          "title": "T End S",
+          "type": "number"
+        },
+        "views": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Views",
+          "type": "array"
+        },
+        "owners": {
+          "description": "players whose board was seen in this round, in viewing order",
+          "items": {
+            "type": "string"
+          },
+          "title": "Owners",
+          "type": "array"
+        }
+      },
+      "required": [
+        "stage",
+        "t_start_ns",
+        "t_end_ns",
+        "t_start_s",
+        "t_end_s",
+        "views",
+        "owners"
+      ],
+      "title": "Round",
+      "type": "object"
+    },
+    "RoundUnit": {
+      "additionalProperties": false,
+      "description": "A unit of a player's board in one round, linked to the same unit in other rounds (M5 build).",
+      "properties": {
+        "unit_idx": {
+          "minimum": 0,
+          "title": "Unit Idx",
+          "type": "integer"
+        },
+        "champion_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Champion Id"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "champion (catalog spelling); null = not recognised",
+          "title": "Name"
+        },
+        "confidence": {
+          "description": "of the champion",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "enum": [
+                "ocr",
+                "template",
+                "knn",
+                "inferred",
+                "riot",
+                "label"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "of the champion: knn (this image) or inferred (its track's vote)",
+          "title": "Source"
+        },
+        "track_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "the same unit across this player's views (board units, not in combat)",
+          "title": "Track Id"
+        },
+        "track_len": {
+          "description": "views in the track",
+          "minimum": 1,
+          "title": "Track Len",
+          "type": "integer"
+        },
+        "occluded": {
+          "description": "share of the unit's crop covered by a tactician name plate (masked out)",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Occluded",
+          "type": "number"
+        },
+        "animated": {
+          "default": 0.0,
+          "description": "share of the unit's crop covered by an animation (spell effect, flash) in the view's frame, from the view's other frames; 0 = not measured or clear",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Animated",
+          "type": "number"
+        },
+        "frames": {
+          "default": 1,
+          "description": "frames of the view the champion was recognised from",
+          "minimum": 1,
+          "title": "Frames",
+          "type": "integer"
+        },
+        "covered": {
+          "default": 0.0,
+          "description": "share of the unit's crop covered by units standing in front of it (champion recognition gets unreliable from about 0.25)",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Covered",
+          "type": "number"
+        },
+        "top3": {
+          "items": {
+            "$ref": "#/$defs/Candidate"
+          },
+          "title": "Top3",
+          "type": "array"
+        },
+        "star": {
+          "anyOf": [
+            {
+              "maximum": 3,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Star"
+        },
+        "star_confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Star Confidence",
+          "type": "number"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/UnitItem"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "zone": {
+          "enum": [
+            "board",
+            "bench"
+          ],
+          "title": "Zone",
+          "type": "string"
+        },
+        "cell": {
+          "anyOf": [
+            {
+              "pattern": "^cell_\\d+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "owner's view: N = 7 * row + col + 1, row 0 = their back row, col 0 = their left; null during combat or when the unit isn't on a hex",
+          "title": "Cell"
+        },
+        "row": {
+          "anyOf": [
+            {
+              "maximum": 3,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Row"
+        },
+        "col": {
+          "anyOf": [
+            {
+              "maximum": 6,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Col"
+        },
+        "bench_slot": {
+          "anyOf": [
+            {
+              "maximum": 9,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "1 = the owner's leftmost",
+          "title": "Bench Slot"
+        },
+        "hp": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "health-bar fill (1 = full); null when the bar isn't visible",
+          "title": "Hp"
+        },
+        "visible": {
+          "description": "false: you labelled it 'not visible' (a unit, but covered, so no champion)",
+          "title": "Visible",
+          "type": "boolean"
+        },
+        "anchor": {
+          "description": "bar: found by its health bar; slot: a far-bench unit whose bar hides under the stage strip, found on its bench slot; heatmap: no bar found, the slot model (whole picture) says a unit stands on this hex or bench slot (no star, items or HP)",
+          "enum": [
+            "bar",
+            "slot",
+            "heatmap"
+          ],
+          "title": "Anchor",
+          "type": "string"
+        },
+        "foot": {
+          "description": "image pixels where the unit stands (estimated from its bar)",
+          "items": {
+            "type": "number"
+          },
+          "title": "Foot",
+          "type": "array"
+        },
+        "crop_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Crop Id"
+        },
+        "uid": {
+          "description": "the same unit across rounds of this player: its track, or same hex/slot and champion as in the round before",
+          "title": "Uid",
+          "type": "string"
+        },
+        "first_stage": {
+          "anyOf": [
+            {
+              "pattern": "^[1-9]-[1-9]$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "first round this unit (uid) was seen in",
+          "title": "First Stage"
+        },
+        "flags": {
+          "description": "star_drop: lower star than this hex/unit had the round before (sold or replaced?); borrowed: champion taken from the same hex in a neighbouring round (source inferred)",
+          "items": {
+            "enum": [
+              "star_drop",
+              "borrowed"
+            ],
+            "type": "string"
+          },
+          "title": "Flags",
+          "type": "array"
+        },
+        "inferred_from": {
+          "anyOf": [
+            {
+              "pattern": "^[1-9]-[1-9]$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "the round a borrowed champion came from",
+          "title": "Inferred From"
+        }
+      },
+      "required": [
+        "unit_idx",
+        "champion_id",
+        "name",
+        "confidence",
+        "source",
+        "track_id",
+        "track_len",
+        "occluded",
+        "animated",
+        "frames",
+        "covered",
+        "top3",
+        "star",
+        "star_confidence",
+        "items",
+        "zone",
+        "cell",
+        "row",
+        "col",
+        "bench_slot",
+        "hp",
+        "visible",
+        "anchor",
+        "foot",
+        "crop_id",
+        "uid",
+        "first_stage",
+        "flags",
+        "inferred_from"
+      ],
+      "title": "RoundUnit",
+      "type": "object"
+    },
+    "SelfSnapshot": {
+      "additionalProperties": false,
+      "description": "Your own state in one view. Gold/level/XP/streak are only readable on your own board.",
+      "properties": {
+        "view_idx": {
+          "description": "index into the session's views (image: views/view_NNNN.png)",
+          "minimum": 0,
+          "title": "View Idx",
+          "type": "integer"
+        },
+        "frame_idx": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "video frame of the view (row of frames.csv)",
+          "title": "Frame Idx"
+        },
+        "t_ns": {
+          "description": "session clock of the view's frame",
+          "title": "T Ns",
+          "type": "integer"
+        },
+        "t_s": {
+          "description": "seconds since recording start",
+          "title": "T S",
+          "type": "number"
+        },
+        "stage": {
+          "anyOf": [
+            {
+              "pattern": "^[1-9]-[1-9]$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Stage"
+        },
+        "stage_source": {
+          "anyOf": [
+            {
+              "enum": [
+                "ocr",
+                "template",
+                "knn",
+                "inferred",
+                "riot",
+                "label"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Stage Source"
+        },
+        "stage_confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Stage Confidence",
+          "type": "number"
+        },
+        "phase": {
+          "description": "live: 'combat' once the round timer has restarted within the stage, else 'unknown'; post-game: from the whole stage",
+          "enum": [
+            "planning",
+            "combat",
+            "unknown"
+          ],
+          "title": "Phase",
+          "type": "string"
+        },
+        "own_board": {
+          "title": "Own Board",
+          "type": "boolean"
+        },
+        "health": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Health"
+        },
+        "gold": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gold"
+        },
+        "level": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Level"
+        },
+        "xp": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Xp"
+        },
+        "xp_max": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Xp Max"
+        },
+        "streak": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Streak"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "source": {
+          "enum": [
+            "ocr",
+            "template",
+            "knn",
+            "inferred",
+            "riot",
+            "label"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "level_source": {
+          "anyOf": [
+            {
+              "enum": [
+                "ocr",
+                "odds"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "odds: read from the shop odds (the level text wasn't read)",
+          "title": "Level Source"
+        },
+        "shop_odds": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "% for a 1- to 5-cost champion per shop slot",
+          "title": "Shop Odds"
+        },
+        "shop_odds_source": {
+          "anyOf": [
+            {
+              "enum": [
+                "ocr",
+                "level"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "level: from the level (OCR missed or misread a value), ocr: as read",
+          "title": "Shop Odds Source"
+        }
+      },
+      "required": [
+        "view_idx",
+        "frame_idx",
+        "t_ns",
+        "t_s",
+        "stage",
+        "stage_source",
+        "stage_confidence",
+        "phase",
+        "own_board",
+        "health",
+        "gold",
+        "level",
+        "xp",
+        "xp_max",
+        "streak",
+        "confidence",
+        "source",
+        "level_source",
+        "shop_odds",
+        "shop_odds_source"
+      ],
+      "title": "SelfSnapshot",
+      "type": "object"
+    },
+    "SessionInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "recorder_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Recorder Version"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Status"
+        },
+        "t0_ns": {
+          "title": "T0 Ns",
+          "type": "integer"
+        },
+        "t0_wall": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "T0 Wall"
+        },
+        "stopped_wall": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Stopped Wall"
+        },
+        "stop_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Stop Reason"
+        },
+        "duration_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Duration S"
+        },
+        "resolution": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Resolution"
+        },
+        "fps": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Fps"
+        },
+        "calibration_profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Calibration Profile"
+        },
+        "static_data": {
+          "$ref": "#/$defs/StaticData"
+        }
+      },
+      "required": [
+        "session_id",
+        "recorder_version",
+        "status",
+        "t0_ns",
+        "t0_wall",
+        "stopped_wall",
+        "stop_reason",
+        "duration_s",
+        "resolution",
+        "fps",
+        "calibration_profile",
+        "static_data"
+      ],
+      "title": "SessionInfo",
+      "type": "object"
+    },
+    "ShopSlot": {
+      "additionalProperties": false,
+      "properties": {
+        "slot": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Slot",
+          "type": "integer"
+        },
+        "champion_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Champion Id"
+        },
+        "name": {
+          "description": "catalog spelling if it snapped to one, else the OCR text",
+          "title": "Name",
+          "type": "string"
+        },
+        "name_ocr": {
+          "title": "Name Ocr",
+          "type": "string"
+        },
+        "cost": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cost"
+        },
+        "traits": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Traits",
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "source": {
+          "enum": [
+            "ocr",
+            "template",
+            "knn",
+            "inferred",
+            "riot",
+            "label"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "slot",
+        "champion_id",
+        "name",
+        "name_ocr",
+        "cost",
+        "traits",
+        "confidence",
+        "source"
+      ],
+      "title": "ShopSlot",
+      "type": "object"
+    },
+    "ShopSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "view_idx": {
+          "description": "index into the session's views (image: views/view_NNNN.png)",
+          "minimum": 0,
+          "title": "View Idx",
+          "type": "integer"
+        },
+        "frame_idx": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "video frame of the view (row of frames.csv)",
+          "title": "Frame Idx"
+        },
+        "t_ns": {
+          "description": "session clock of the view's frame",
+          "title": "T Ns",
+          "type": "integer"
+        },
+        "t_s": {
+          "description": "seconds since recording start",
+          "title": "T S",
+          "type": "number"
+        },
+        "stage": {
+          "anyOf": [
+            {
+              "pattern": "^[1-9]-[1-9]$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Stage"
+        },
+        "stage_source": {
+          "anyOf": [
+            {
+              "enum": [
+                "ocr",
+                "template",
+                "knn",
+                "inferred",
+                "riot",
+                "label"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Stage Source"
+        },
+        "stage_confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Stage Confidence",
+          "type": "number"
+        },
+        "phase": {
+          "description": "live: 'combat' once the round timer has restarted within the stage, else 'unknown'; post-game: from the whole stage",
+          "enum": [
+            "planning",
+            "combat",
+            "unknown"
+          ],
+          "title": "Phase",
+          "type": "string"
+        },
+        "slots": {
+          "description": "5 slots; null = empty or sold",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ShopSlot"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Slots",
+          "type": "array"
+        }
+      },
+      "required": [
+        "view_idx",
+        "frame_idx",
+        "t_ns",
+        "t_s",
+        "stage",
+        "stage_source",
+        "stage_confidence",
+        "phase",
+        "slots"
+      ],
+      "title": "ShopSnapshot",
+      "type": "object"
+    },
+    "StaticData": {
+      "additionalProperties": false,
+      "properties": {
+        "ddragon_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ddragon Version"
+        },
+        "set": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Set"
+        },
+        "ids_used": {
+          "description": "ids are filled only if the footage's traits match the cached set",
+          "title": "Ids Used",
+          "type": "boolean"
+        },
+        "id_source": {
+          "anyOf": [
+            {
+              "enum": [
+                "ddragon",
+                "metatft"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ddragon: Data Dragon ids; metatft: MetaTFT ids (DA_Annie19), used when Data Dragon doesn't have the footage's set yet (PBE)",
+          "title": "Id Source"
+        },
+        "metatft_set": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "MetaTFT set the ids come from, e.g. TFTSet19",
+          "title": "Metatft Set"
+        }
+      },
+      "required": [
+        "ddragon_version",
+        "set",
+        "ids_used",
+        "id_source",
+        "metatft_set"
+      ],
+      "title": "StaticData",
+      "type": "object"
+    },
+    "Trait": {
+      "additionalProperties": false,
+      "properties": {
+        "trait_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Trait Id"
+        },
+        "name": {
+          "description": "catalog spelling if it snapped to one, else the OCR text",
+          "title": "Name",
+          "type": "string"
+        },
+        "name_ocr": {
+          "title": "Name Ocr",
+          "type": "string"
+        },
+        "count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "units counting for the trait (active traits)",
+          "title": "Count"
+        },
+        "active": {
+          "title": "Active",
+          "type": "boolean"
+        },
+        "detail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "as shown: \"1/3\", or the breakpoints \"2>4>6\"",
+          "title": "Detail"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "source": {
+          "enum": [
+            "ocr",
+            "template",
+            "knn",
+            "inferred",
+            "riot",
+            "label"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "trait_id",
+        "name",
+        "name_ocr",
+        "count",
+        "active",
+        "detail",
+        "confidence",
+        "source"
+      ],
+      "title": "Trait",
+      "type": "object"
+    },
+    "TraitConsistency": {
+      "additionalProperties": false,
+      "properties": {
+        "score": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "share of the panel's traits whose count matches the recognised units",
+          "title": "Score"
+        },
+        "compared": {
+          "title": "Compared",
+          "type": "integer"
+        },
+        "unknown_units": {
+          "title": "Unknown Units",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "score",
+        "compared",
+        "unknown_units"
+      ],
+      "title": "TraitConsistency",
+      "type": "object"
+    },
+    "Unit": {
+      "additionalProperties": false,
+      "description": "One of the board owner's units, anchored on its health bar.",
+      "properties": {
+        "unit_idx": {
+          "minimum": 0,
+          "title": "Unit Idx",
+          "type": "integer"
+        },
+        "champion_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Champion Id"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "champion (catalog spelling); null = not recognised",
+          "title": "Name"
+        },
+        "confidence": {
+          "description": "of the champion",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "enum": [
+                "ocr",
+                "template",
+                "knn",
+                "inferred",
+                "riot",
+                "label"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "of the champion: knn (this image) or inferred (its track's vote)",
+          "title": "Source"
+        },
+        "track_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "the same unit across this player's views (board units, not in combat)",
+          "title": "Track Id"
+        },
+        "track_len": {
+          "description": "views in the track",
+          "minimum": 1,
+          "title": "Track Len",
+          "type": "integer"
+        },
+        "occluded": {
+          "description": "share of the unit's crop covered by a tactician name plate (masked out)",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Occluded",
+          "type": "number"
+        },
+        "animated": {
+          "default": 0.0,
+          "description": "share of the unit's crop covered by an animation (spell effect, flash) in the view's frame, from the view's other frames; 0 = not measured or clear",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Animated",
+          "type": "number"
+        },
+        "frames": {
+          "default": 1,
+          "description": "frames of the view the champion was recognised from",
+          "minimum": 1,
+          "title": "Frames",
+          "type": "integer"
+        },
+        "covered": {
+          "default": 0.0,
+          "description": "share of the unit's crop covered by units standing in front of it (champion recognition gets unreliable from about 0.25)",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Covered",
+          "type": "number"
+        },
+        "top3": {
+          "items": {
+            "$ref": "#/$defs/Candidate"
+          },
+          "title": "Top3",
+          "type": "array"
+        },
+        "star": {
+          "anyOf": [
+            {
+              "maximum": 3,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Star"
+        },
+        "star_confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Star Confidence",
+          "type": "number"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/UnitItem"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "zone": {
+          "enum": [
+            "board",
+            "bench"
+          ],
+          "title": "Zone",
+          "type": "string"
+        },
+        "cell": {
+          "anyOf": [
+            {
+              "pattern": "^cell_\\d+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "owner's view: N = 7 * row + col + 1, row 0 = their back row, col 0 = their left; null during combat or when the unit isn't on a hex",
+          "title": "Cell"
+        },
+        "row": {
+          "anyOf": [
+            {
+              "maximum": 3,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Row"
+        },
+        "col": {
+          "anyOf": [
+            {
+              "maximum": 6,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Col"
+        },
+        "bench_slot": {
+          "anyOf": [
+            {
+              "maximum": 9,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "1 = the owner's leftmost",
+          "title": "Bench Slot"
+        },
+        "hp": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "health-bar fill (1 = full); null when the bar isn't visible",
+          "title": "Hp"
+        },
+        "visible": {
+          "description": "false: you labelled it 'not visible' (a unit, but covered, so no champion)",
+          "title": "Visible",
+          "type": "boolean"
+        },
+        "anchor": {
+          "description": "bar: found by its health bar; slot: a far-bench unit whose bar hides under the stage strip, found on its bench slot; heatmap: no bar found, the slot model (whole picture) says a unit stands on this hex or bench slot (no star, items or HP)",
+          "enum": [
+            "bar",
+            "slot",
+            "heatmap"
+          ],
+          "title": "Anchor",
+          "type": "string"
+        },
+        "foot": {
+          "description": "image pixels where the unit stands (estimated from its bar)",
+          "items": {
+            "type": "number"
+          },
+          "title": "Foot",
+          "type": "array"
+        },
+        "crop_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Crop Id"
+        }
+      },
+      "required": [
+        "unit_idx",
+        "champion_id",
+        "name",
+        "confidence",
+        "source",
+        "track_id",
+        "track_len",
+        "occluded",
+        "animated",
+        "frames",
+        "covered",
+        "top3",
+        "star",
+        "star_confidence",
+        "items",
+        "zone",
+        "cell",
+        "row",
+        "col",
+        "bench_slot",
+        "hp",
+        "visible",
+        "anchor",
+        "foot",
+        "crop_id"
+      ],
+      "title": "Unit",
+      "type": "object"
+    },
+    "UnitItem": {
+      "additionalProperties": false,
+      "properties": {
+        "slot": {
+          "maximum": 3,
+          "minimum": 1,
+          "title": "Slot",
+          "type": "integer"
+        },
+        "item_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Data Dragon id; null = an item is there but wasn't identified",
+          "title": "Item Id"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Name"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "source": {
+          "enum": [
+            "ocr",
+            "template",
+            "knn",
+            "inferred",
+            "riot",
+            "label"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "slot",
+        "item_id",
+        "name",
+        "confidence",
+        "source"
+      ],
+      "title": "UnitItem",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "hexedge-recorder-export/1",
+      "default": "hexedge-recorder-export/1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "generated_wall": {
+      "title": "Generated Wall",
+      "type": "string"
+    },
+    "provisional": {
+      "description": "false once built from the post-game stages",
+      "title": "Provisional",
+      "type": "boolean"
+    },
+    "session": {
+      "$ref": "#/$defs/SessionInfo"
+    },
+    "coverage": {
+      "$ref": "#/$defs/Coverage"
+    },
+    "players": {
+      "description": "opponents' canonical in-game names",
+      "items": {
+        "type": "string"
+      },
+      "title": "Players",
+      "type": "array"
+    },
+    "rounds": {
+      "items": {
+        "$ref": "#/$defs/Round"
+      },
+      "title": "Rounds",
+      "type": "array"
+    },
+    "board_snapshots": {
+      "items": {
+        "$ref": "#/$defs/BoardSnapshot"
+      },
+      "title": "Board Snapshots",
+      "type": "array"
+    },
+    "player_status": {
+      "items": {
+        "$ref": "#/$defs/PlayerStatus"
+      },
+      "title": "Player Status",
+      "type": "array"
+    },
+    "self_snapshots": {
+      "items": {
+        "$ref": "#/$defs/SelfSnapshot"
+      },
+      "title": "Self Snapshots",
+      "type": "array"
+    },
+    "shop_snapshots": {
+      "items": {
+        "$ref": "#/$defs/ShopSnapshot"
+      },
+      "title": "Shop Snapshots",
+      "type": "array"
+    },
+    "catalog": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Catalog"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "player_rounds": {
+      "default": [],
+      "description": "per round and player: the board, HP and level, smoothed across rounds (M5 build)",
+      "items": {
+        "$ref": "#/$defs/PlayerRound"
+      },
+      "title": "Player Rounds",
+      "type": "array"
+    },
+    "player_augments": {
+      "default": [],
+      "description": "every player's augments in the game",
+      "items": {
+        "$ref": "#/$defs/PlayerAugments"
+      },
+      "title": "Player Augments",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "generated_wall",
+    "provisional",
+    "session",
+    "coverage",
+    "players",
+    "rounds",
+    "board_snapshots",
+    "player_status",
+    "self_snapshots",
+    "shop_snapshots",
+    "catalog",
+    "player_rounds",
+    "player_augments"
+  ],
+  "type": "object"
+}

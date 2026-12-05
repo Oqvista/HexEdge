@@ -1,0 +1,102 @@
+# HexEdge Board Recorder configuration.
+# Copied to config.toml on first run; edit config.toml, not this file.
+# Secrets never go in this file: the Riot API key is read from the RIOT_API_KEY
+# environment variable only.
+
+[server]
+host = "127.0.0.1"   # loopback only; anything else is rejected
+port = 8765
+
+[capture]
+monitor = 0          # 0 = primary monitor
+fps = 15
+backend = "auto"     # auto (dxcam, falls back to mss) | dxcam | mss
+region = []          # optional [left, top, right, bottom]; empty = whole monitor
+queue_size = 30      # encoder queue in frames; when full, frames are dropped (never stalls the game)
+fit_profile = true   # a larger screen of the same shape as the calibration (4K vs 2560x1440) is scaled down to it
+
+[video]
+encoder = "auto"     # auto (NVENC if it works, else libx264 veryfast) | h264_nvenc | libx264
+pix_fmt = "yuv420p"  # yuv444p keeps full colour detail (thin health bars), but fewer players can play it
+quality = 21         # NVENC -cq / x264 -crf; lower = better and bigger
+gop_seconds = 2.0    # keyframe interval; the mp4 is fragmented per keyframe, so a crash loses at most this much
+
+[keys]
+# Only these keys are ever recorded. Every other keystroke is ignored and never stored.
+next_board = "3"     # in-game "next board" key
+prev_board = ""      # optional
+own_board = "2"       # optional: the key that jumps back to your own board
+round_marker = ""    # optional: tag a moment
+start_stop = "f9"    # global hotkey: start / stop recording
+abort = "f10"        # global hotkey: stop and mark the session as aborted
+scout = ""           # scout macro hotkey, e.g. "f8": cycles once through the lobby (sends key presses!)
+
+[analysis]
+allow_analysis_while_game_running = true
+game_process = "TFTClient-Win64-Shipping.exe, League of Legends.exe"   # comma-separated; TFT runs as TFTClient-Win64-Shipping.exe
+
+[calibration]
+profile = ""         # active calibration profile id (created on the Calibrate page)
+
+[riot]
+riot_id = ""         # e.g. "Name#TAG", for the optional Match-V1 join
+platform = ""        # e.g. "EUW1"
+region = ""          # e.g. "EUROPE"
+
+[ocr]
+python = ".venv-paddle/Scripts/python.exe"   # PaddleOCR runs in its own venv (README: OCR setup)
+device = "gpu"       # gpu | cpu
+det_model = ""       # empty = PaddleOCR default
+rec_model = ""
+prewarm = true       # compile the GPU kernels when the app starts (skipped while a game or recording runs)
+
+[live]
+# Live analysis + export while you play: every board view is read and its results go to
+# <session>/export/live.jsonl and /api/live right away (README: Data export).
+enabled = true
+ocr = true
+max_view_s = 15.0    # OCR slower than this 3x in a row -> back off
+max_queue = 40       # more views than this waiting -> back off
+backoff_s = 60.0     # first back-off pause (doubles each time); those views are read after the game
+max_backoffs = 3     # then live OCR stays off for the rest of the game
+pause_s = 0.0        # pause between OCR requests (gives the GPU back to the game)
+drain_s = 120.0      # after Stop, wait this long for queued OCR
+auto_analyze = true  # run the post-game stages + final export (export/match.json) after Stop
+auto_stop_on_game_exit = true   # stop recording when the game process exits (if it ran during the recording)
+game_exit_grace_s = 30.0        # the game must be gone this long (a crash + reconnect stays one session)
+
+[classify]
+# Champion classifier: embeddings + k-nearest-neighbour vote over your labels (Label page).
+embedder = "dinov2_ft"   # the fine-tuned DINOv2 that comes with the app (data/models/dinov2_ft.pt)
+allow_download = true    # only if data/torch is missing: dinov2 loads through torch.hub: it downloads facebookresearch/dinov2's code from
+                         # GitHub and runs it, plus 88 MB of weights. Until this is true (or it's cached),
+                         # the handcrafted embedder stands in.
+k = 3                    # neighbours that vote (median 3 labels per champion so far)
+min_share = 0.5          # vote share the top champion needs
+min_sim = 0.5            # similarity the nearest labelled crop needs
+live = true              # classify units while you play (once labels exist)
+
+[perf]
+enabled = false     # the performance monitor page is for development       # Monitor page: game FPS, GPU/CPU per process, live-analysis load, once per second
+interval_s = 1.0
+
+[storage]
+data_dir = "data"    # relative to recorder/
+min_free_gb = 10
+keep_video = false   # a game's video and view pictures (~3.6 GB) are deleted once its analysis is complete
+
+[scout]
+max_total_s = 10     # one cycle never takes longer (max 10)
+return_home = true   # end on your own board
+require_foreground = true   # only press keys while TFT is the foreground window
+
+[scout_reminder]
+# Audio + visual reminder to scout (2026-11-30): the HUD round timer is read about 4x a second while recording;
+# at lead_s seconds left in planning the chime plays and the coach shows a banner.
+enabled = true
+lead_s = 10          # seconds left in planning
+sound = true         # chime on this PC
+sound_file = ""      # your own .wav; empty = built-in chime
+volume = 0.5         # built-in chime only
+skip_carousel = true # no reminder on carousel rounds (1-1, x-4)
+skip_pve = false     # true: none on PvE rounds either (stage 1, x-7)

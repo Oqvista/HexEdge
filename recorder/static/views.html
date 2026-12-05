@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Views · HexEdge</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js"></script>
+  <style>
+    main { max-width: 1600px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: .6rem; }
+    .tile { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--panel); }
+    .tile img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; background: #222; }
+    .tile .cap { font-size: .78rem; padding: .3rem .5rem; display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+    .st-ok { color: var(--ok); } .st-unstable, .st-too_short { color: #d97706; } .st-failed { color: var(--rec); }
+  </style>
+</head>
+<body>
+<main>
+  <div class="panel">
+    <h1 id="title">Views</h1>
+    <div id="summary" class="muted">loading…</div>
+    <div id="sheets" style="margin-top:.5rem"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+<script>
+renderChrome("sessions.html");
+const sid = new URLSearchParams(location.search).get("session");
+const mmss = (s) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`;
+(async () => {
+  document.getElementById("title").textContent = `Views · ${sid}`;
+  let doc;
+  try { doc = await api(`/api/sessions/${sid}/views`); }
+  catch (e) { document.getElementById("summary").replaceChildren(el("div", { class: "err" }, e.message)); return; }
+  const s = doc.summary;
+  const counts = Object.entries(s.status_counts).map(([k, v]) => `${v} ${k}`).join(", ");
+  const cut = s.cut_ms ? ` · board switch after key: median ${s.cut_ms.median.toFixed(0)} ms, p95 ${s.cut_ms.p95.toFixed(0)} ms` : "";
+  document.getElementById("summary").textContent =
+    `${s.views} views (${counts})${cut} · settle ${s.params.settle_ms} ms · took ${s.timing_s.total} s`;
+  const sheets = document.getElementById("sheets");
+  sheets.append("Contact sheets: ");
+  s.contact_sheets.forEach((n, i) => sheets.append(el("a", { href: `/api/sessions/${sid}/files/views/${n}`, target: "_blank" }, `page ${i + 1}`), " "));
+  const grid = document.getElementById("grid");
+  const opt = async (n) => { try { return await api(`/api/sessions/${sid}/data/${n}`); } catch (_) { return null; } };
+  const [hud, owner] = await Promise.all([opt("hud"), opt("owner")]);
+  const hudBy = Object.fromEntries((hud ? hud.views : []).map(e => [e.view_idx, e]));
+  const ownBy = Object.fromEntries((owner ? owner.views : []).map(e => [e.view_idx, e]));
+  for (const v of doc.views) {
+    const h = hudBy[v.view_idx], o = ownBy[v.view_idx];
+    const rec = h || o ? el("div", { class: "cap" },
+      el("span", {}, h ? `stage ${h.stage || "?"}${h.stage_source !== "ocr" ? " (" + h.stage_source + ")" : ""}` +
+                         (h.phase && h.phase !== "unknown" ? ` · ${h.phase}` : "") : ""),
+      el("span", { class: o && o.conf >= 0.6 ? "st-ok" : "st-unstable", title: o ? `source: ${o.source}` : "" },
+         o ? `owner: ${o.owner === "self" ? "you" : (o.owner || "?")} (${o.conf.toFixed(2)})` : "")) : "";
+    const n = String(v.view_idx).padStart(4, "0");
+    const rel = ((v.t_ns ?? v.t_key_ns) - doc.t0_ns) / 1e9;
+    const img = v.frame_idx != null
+      ? el("a", { href: `/api/sessions/${sid}/files/views/view_${n}.png`, target: "_blank" },
+           el("img", { src: `/api/sessions/${sid}/files/views/thumbs/view_${n}.jpg`, loading: "lazy", alt: `view ${v.view_idx}` }))
+      : el("div", { class: "muted", style: "aspect-ratio:16/9;display:grid;place-items:center" }, "no frame");
+    grid.append(el("div", { class: "tile" }, img,
+      el("div", { class: "cap" },
+        el("span", {}, `#${v.view_idx} · ${mmss(rel)} · ${v.key ? v.key.toUpperCase() : "start"} ${v.action}`),
+        el("span", { class: "st-" + v.status, title: v.reason || "" },
+           `${v.status}${v.stability != null ? " " + v.stability.toFixed(2) : ""}${v.cut_ms != null ? " · cut " + v.cut_ms.toFixed(0) + "ms" : ""}`),
+        el("a", { href: `/static/calibrate.html?session=${sid}&view=${v.view_idx}` }, "calibrate on this")), rec));
+  }
+})();
+</script>
+</body>
+</html>

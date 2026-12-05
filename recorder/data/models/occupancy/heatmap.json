@@ -1,0 +1,23 @@
+{
+ "trained": "2026-12-01T16:26:55",
+ "threshold": 0.1,
+ "split": "held out: crc32 % 100 < 10",
+ "held_out": {
+  "occupied": 833,
+  "found": 831,
+  "false": 4,
+  "recall": 0.9976,
+  "precision": 0.9952,
+  "f1": 0.9964,
+  "boards_all_right": "90/95",
+  "placed_found": "20/20"
+ },
+ "champions": {
+  "units_with_champion": 759,
+  "slot_found": 757,
+  "found_and_named_right": 755,
+  "end_to_end": 0.9947,
+  "named_right_of_found": 0.9974,
+  "placed_named_right": "3/3"
+ }
+}

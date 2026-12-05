@@ -1,0 +1,14 @@
+# made on each computer, never part of the app
+__pycache__/
+*.pyc
+coach/config.toml
+coach/data/
+recorder/config.toml
+recorder/.venv/
+recorder/.venv-paddle/
+recorder/data/sessions/
+recorder/data/logs/
+recorder/data/datasets/
+recorder/data/hexedge.sqlite*
+recorder/data/labels/crops/
+recorder/data/labels/*.bak-*

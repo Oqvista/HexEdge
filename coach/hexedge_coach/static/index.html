@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HexEdge Coach</title>
+<link rel="icon" type="image/svg+xml" href="/static/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Barlow+Condensed:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/static/coach.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img class="logo" src="/static/logo-on-core.svg" alt="HexEdge" width="149" height="48"><span class="sub">COACH</span></div>
+  <div class="seg tabs-main" role="tablist" aria-label="View">
+    <button id="tab-btn-coach" class="on" role="tab" data-act="tab-main" data-tab="coach">Coach</button>
+    <button id="tab-btn-enemies" role="tab" data-act="tab-main" data-tab="enemies">Enemies</button>
+  </div>
+  <div class="seg" role="tablist" aria-label="Mode">
+    <button id="mode-live" class="on" role="tab">Live</button>
+    <button id="mode-replay" role="tab">Replay</button>
+  </div>
+  <div class="status"><span id="dot" class="dot"></span><span id="status-text">connecting…</span></div>
+  <div class="spacer"></div>
+  <button id="theme" class="ghost" title="Theme: auto / dark / light" aria-label="Switch theme">◐ <span id="theme-label">auto</span></button>
+</header>
+
+<section id="replay-bar" class="replay hidden">
+  <select id="replay-session" aria-label="Recorded game"></select>
+  <button id="prev-stage" class="ghost" title="Previous round">◀</button>
+  <input id="replay-seq" type="range" min="0" max="0" value="0" aria-label="Position in the game">
+  <button id="next-stage" class="ghost" title="Next round">▶</button>
+  <span id="replay-stage" class="muted num"></span>
+</section>
+
+<div id="stale" class="stale hidden" role="alert"></div>
+
+<!-- scout reminder: shown lead_s seconds before planning ends (the recorder reads the HUD timer); click hides it -->
+<button id="scout-alert" class="scout-alert hidden" type="button" role="alert" aria-live="assertive"
+        title="Click to hide for this round">
+  <span class="sa-kick">Scout now</span>
+  <span class="sa-left num"><b id="scout-left">10</b><small>s</small></span>
+  <span class="sa-sub" id="scout-stage"></span>
+</button>
+
+<!-- Coach: a glance band (Double Up adds a "send to your teammate" callout to the lobby glance) (decision top-left, countdowns, tempo), the round track, then the comp work
+     beside a fixed tool sidebar. Each column stacks on its own, so no card waits for a taller neighbour. -->
+<main class="shell" id="tab-coach">
+  <section class="band" aria-label="Next round">
+    <article class="card decision" id="card-decision" data-card="decision">
+      <div class="body" id="decision"><div class="muted">Waiting for data…</div></div>
+    </article>
+    <article class="card glance" id="card-timers" data-card="timers">
+      <div class="body" id="timers"></div>
+    </article>
+    <article class="card glance" id="card-tempo" data-card="tempo">
+      <header><h2>Lobby tempo</h2></header>
+      <div class="body" id="tempo"></div>
+    </article>
+  </section>
+
+  <section class="card strip" id="card-track" aria-label="Next rounds">
+    <div class="body" id="track"></div>
+  </section>
+
+  <section class="eglance" id="coach-glance" aria-label="Lobby at a glance"></section>
+
+  <div class="cols">
+    <div class="col-main">
+      <!-- the round's two quick calls sit above the comp work (user request 2026-12-05), side by side -->
+      <div class="tools-row">
+        <article class="card" id="card-augpick" data-card="augpick">
+          <header><h2>Next augment</h2><span class="sub" id="augpick-sub"></span><button class="collapse" data-act="collapse" aria-label="Collapse"></button></header>
+          <div class="body" id="augpick"></div>
+        </article>
+        <article class="card" id="card-items" data-card="items">
+          <header><h2>Items</h2><span class="sub" id="items-sub"></span><button class="collapse" data-act="collapse" aria-label="Collapse"></button></header>
+          <div class="body" id="items"></div>
+        </article>
+      </div>
+      <article class="card" id="card-comp" data-card="comp">
+        <!-- the comp search is always in view (user request 2026-12-06): clicking or typing in it opens the list -->
+        <header><h2>Composition</h2><span class="sub" id="comp-sub"></span>
+          <input id="pick-q" class="comp-search" type="search" placeholder="Search comps, units, traits…" aria-label="Search comps by name, unit or trait" autocomplete="off">
+          <button class="collapse" data-act="collapse" aria-label="Collapse"></button></header>
+        <div class="body">
+          <div id="picker" class="picker hidden">
+            <div class="picker-bar">
+              <div class="seg small" id="pick-filter">
+                <button data-act="pick-filter" data-f="fit" class="on">Fits you</button>
+                <button data-act="pick-filter" data-f="avg">Best avg</button>
+                <button data-act="pick-filter" data-f="reroll">Reroll</button>
+                <button data-act="pick-filter" data-f="fast">Fast 8/9</button>
+              </div>
+              <button class="ghost small" data-act="close-picker">Close</button>
+            </div>
+            <div id="pick-list" class="pick-list"></div>
+          </div>
+          <div id="comp"></div>
+        </div>
+      </article>
+    </div>
+
+    <aside class="col-side" aria-label="Tools">
+      <!-- units your comp still needs (2026-12-06: the shop read itself is a round old by the time you see it, so
+           its slots aren't shown) -->
+      <article class="card" id="card-shop" data-card="shop">
+        <header><h2>Look for</h2><span class="sub" id="shop-sub"></span><button class="collapse" data-act="collapse" aria-label="Collapse"></button></header>
+        <div class="body" id="shop"></div>
+      </article>
+      <article class="card" id="card-star3" data-card="star3">
+        <header><h2>3★ planner</h2>
+          <select id="star3-add" class="small" aria-label="Add a unit to plan"></select>
+          <button class="collapse" data-act="collapse" aria-label="Collapse"></button></header>
+        <div class="body" id="star3"></div>
+      </article>
+    </aside>
+  </div>
+</main>
+
+<!-- Enemies, for use in game: three callouts (who contests you, who's strongest, who spikes soon), then one
+     aligned row per opponent so each column can be scanned top to bottom. A row expands to their full board. -->
+<main class="enemies-tab hidden" id="tab-enemies">
+  <section class="eglance" id="enemy-glance" aria-label="At a glance"></section>
+  <article class="card" id="card-enemies" data-card="enemies">
+    <header><h2>Lobby</h2><span class="sub" id="enemies-summary"></span>
+      <div class="seg small" id="enemy-sort" aria-label="Sort">
+        <button data-act="enemy-sort" data-s="position" class="on">Position</button>
+        <button data-act="enemy-sort" data-s="threat">Threat</button>
+      </div>
+      <label class="check"><input type="checkbox" id="enemy-dead"> out</label></header>
+    <div class="body">
+      <div class="erow ehead" aria-hidden="true"><span></span><span>Player</span><span>Comp</span><span>Key units</span>
+        <span class="n">Lives</span><span class="n">Board</span><span>Tempo</span><span>Spike</span><span>Contests you</span></div>
+      <div id="enemies"></div>
+    </div>
+  </article>
+</main>
+
+<footer id="footer" class="muted"></footer>
+<script src="/static/coach.js"></script>
+</body>
+</html>

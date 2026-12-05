@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review · HexEdge</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js"></script>
+  <style>
+    main { max-width: 1700px; }
+    .row { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; }
+    #timeline { width: 100%; height: 64px; display: block; margin-top: .6rem; cursor: pointer; }
+    .tabs button.on { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: .7rem; }
+    .card { border: 1px solid var(--border); border-radius: 10px; background: var(--panel); padding: .6rem .7rem; cursor: pointer; }
+    .card:hover { border-color: var(--accent); }
+    .card h3 { margin: 0; font-size: 1rem; display: flex; justify-content: space-between; gap: .5rem; }
+    .card .meta { font-size: .8rem; color: var(--muted); }
+    .card svg { width: 100%; display: block; margin-top: .3rem; }
+    .badge { display: inline-block; font-size: .7rem; border: 1px solid var(--warn-border); background: var(--warn-bg);
+             border-radius: 6px; padding: 0 .35rem; margin: .15rem .2rem 0 0; }
+    .traits { font-size: .75rem; color: var(--muted); margin-top: .25rem; }
+    .legend { font-size: .8rem; color: var(--muted); }
+    .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin: 0 .2rem 0 .6rem; }
+    dialog { max-width: min(1500px, 96vw); border: 1px solid var(--border); border-radius: 10px; background: var(--panel); color: var(--text); }
+    dialog img { max-width: 100%; display: block; }
+    dialog::backdrop { background: rgba(0, 0, 0, .55); }
+    .hex-empty { fill: var(--bg); stroke: var(--border); }
+    .unit-name { font-size: 9px; fill: var(--text); text-anchor: middle; pointer-events: none; }
+    .stars { font-size: 9px; fill: #f5b301; text-anchor: middle; pointer-events: none; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="panel">
+    <h1>Review</h1>
+    <div class="row">
+      <label>Session <select id="session"></select></label>
+      <span class="tabs"><button id="by-round" class="on">By round</button> <button id="by-player">By player</button></span>
+      <label id="player-pick" style="display:none">Player <select id="player"></select></label>
+      <span id="summary" class="muted"></span>
+    </div>
+    <svg id="timeline" aria-label="timeline"></svg>
+    <div class="legend">Confidence <i style="background:var(--ok)"></i>≥ 80 % <i style="background:#d97706"></i>50–80 %
+      <i style="background:var(--rec)"></i>&lt; 50 % or unknown · dashed: inferred (track or neighbouring round) ·
+      ticks: your key presses · <kbd>←</kbd> <kbd>→</kbd> change round · click a board for its frame</div>
+    <div id="msg"></div>
+  </div>
+  <div class="panel">
+    <h2 id="heading" style="margin-top:0"></h2>
+    <div class="cards" id="cards"></div>
+  </div>
+</main>
+<dialog id="frame"><div class="row" style="justify-content:space-between"><b id="frame-title"></b>
+  <button onclick="document.getElementById('frame').close()">Close</button></div>
+  <div id="frame-views" class="row" style="margin:.4rem 0"></div><img id="frame-img" alt="board view with detections"></dialog>
+<script>
+renderChrome("review.html");
+const $ = (id) => document.getElementById(id);
+const SVG = "http://www.w3.org/2000/svg";
+let sid = null, doc = null, stages = [], cur = 0, mode = "round";
+
+function s(tag, attrs = {}, ...kids) {
+  const e = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  for (const k of kids) e.append(k);
+  return e;
+}
+const iconName = (n) => n.replace(/[^A-Za-z0-9_.'-]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 60) || "x";
+const confColor = (u) => !u.name ? "var(--rec)" : u.confidence >= 0.8 ? "var(--ok)" : u.confidence >= 0.5 ? "#d97706" : "var(--rec)";
+const who = (p) => p === "self" ? "You" : p;
+const stageKey = (st) => st ? st.split("-").map(Number) : [99, 99];
+
+function unitTitle(u) {
+  const it = (u.items || []).map((i) => i.name || "unknown item").join(", ");
+  return `${u.name || "unknown"} ${"★".repeat(u.star || 0)} · ${Math.round(u.confidence * 100)}% (${u.source || "-"})` +
+    (u.inferred_from ? ` · borrowed from ${u.inferred_from}` : "") + (u.flags.length ? ` · ${u.flags.join(", ")}` : "") +
+    (it ? `\nitems: ${it}` : "") + (u.covered >= 0.05 ? `\n${Math.round(u.covered * 100)}% covered` : "") +
+    (u.top3.length ? `\ntop 3: ${u.top3.map((c) => `${c.name} ${Math.round(c.score * 100)}%`).join(", ")}` : "") +
+    `\nfirst seen ${u.first_stage || "?"} · ${u.uid}`;
+}
+
+function drawUnit(g, u, cx, cy, r, clip) {
+  const inferred = u.source === "inferred";
+  g.append(s("circle", { cx, cy, r: r * 0.86, fill: "var(--panel)", stroke: confColor(u), "stroke-width": 2.5,
+                         "stroke-dasharray": inferred ? "4 2" : "none" }, s("title", {}, unitTitle(u))));
+  if (u.name) {
+    const im = s("image", { href: `/api/labels/icon/${sid}/${encodeURIComponent(iconName(u.name))}`, x: cx - r * 0.75,
+                            y: cy - r * 0.75, width: r * 1.5, height: r * 1.5, "clip-path": `url(#${clip})`,
+                            preserveAspectRatio: "xMidYMin slice" });
+    im.addEventListener("error", () => im.remove());
+    g.append(im);
+  }
+  g.append(s("text", { x: cx, y: cy + r * 0.62, class: "unit-name", stroke: "var(--panel)", "stroke-width": 2.5,
+                       "paint-order": "stroke" }, (u.name || "?").slice(0, 9)));
+  if (u.star) g.append(s("text", { x: cx, y: cy - r * 0.55, class: "stars" }, "★".repeat(u.star)));
+  (u.items || []).forEach((it, k) => g.append(s("rect", { x: cx - r * 0.5 + k * r * 0.36, y: cy + r * 0.72, width: r * 0.3,
+    height: r * 0.3, rx: 2, fill: it.item_id || it.name ? "#a855f7" : "#888" }, s("title", {}, it.name || "unknown item"))));
+  if (u.flags.includes("star_drop")) g.append(s("text", { x: cx + r * 0.7, y: cy - r * 0.5, fill: "var(--rec)", "font-size": 11 }, "↓"));
+}
+
+let clipSeq = 0;
+function boardSvg(pr) {
+  const r = 22, w = r * 1.732, rowH = r * 1.5, W = 7.5 * w + 4, benchY = 4 * rowH + r + 18;
+  const svg = s("svg", { viewBox: `0 0 ${W} ${benchY + r * 1.6}` });
+  const clip = `c${clipSeq++}`;
+  svg.append(s("defs", {}, s("clipPath", { id: clip, clipPathUnits: "userSpaceOnUse" })));
+  const byCell = Object.fromEntries(pr.units.filter((u) => u.cell).map((u) => [u.cell, u]));
+  const g = s("g");
+  for (let row = 3; row >= 0; row--) {         // row 0 = the owner's back row, drawn at the bottom
+    for (let col = 0; col < 7; col++) {
+      const cx = 2 + w / 2 + col * w + (row % 2) * w / 2, cy = r + (3 - row) * rowH;
+      const pts = [...Array(6)].map((_, k) => { const a = Math.PI / 3 * k + Math.PI / 6; return `${cx + r * Math.cos(a)},${cy + r * Math.sin(a)}`; }).join(" ");
+      g.append(s("polygon", { points: pts, class: "hex-empty" }, s("title", {}, `cell_${7 * row + col + 1}`)));
+      const u = byCell[`cell_${7 * row + col + 1}`];
+      if (u) {
+        svg.querySelector("clipPath").append(s("circle", { cx, cy, r: r * 0.8 }));
+        drawUnit(g, u, cx, cy, r, clip);
+      }
+    }
+  }
+  const bw = (W - 4) / 9;
+  for (let k = 1; k <= 9; k++) {
+    const x = 2 + (k - 1) * bw;
+    g.append(s("rect", { x: x + 1, y: benchY - r * 0.9, width: bw - 2, height: r * 1.8, rx: 4, class: "hex-empty" }, s("title", {}, `bench ${k}`)));
+    const u = pr.units.find((v) => v.bench_slot === k && !v.cell);
+    if (u) {
+      svg.querySelector("clipPath").append(s("circle", { cx: x + bw / 2, cy: benchY, r: r * 0.8 }));
+      drawUnit(g, u, x + bw / 2, benchY, Math.min(r, bw / 2), clip);
+    }
+  }
+  const loose = pr.units.filter((u) => !u.cell && !u.bench_slot);
+  if (loose.length) g.append(s("text", { x: 4, y: benchY + r * 1.45, "font-size": 10, fill: "var(--muted)" },
+    `${pr.combat ? "in combat (no hexes)" : "off-grid"}: ${loose.map((u) => u.name || "?").join(", ")}`));
+  svg.append(g);
+  return svg;
+}
+
+function card(pr) {
+  const hp = pr.health != null ? `${pr.health} HP` : "HP ?";
+  const extra = pr.is_self && pr.gold != null ? ` · ${pr.gold} gold` + (pr.xp != null ? ` · XP ${pr.xp}/${pr.xp_max ?? "?"}` : "") : "";
+  const title = mode === "round" ? who(pr.player) : pr.stage || "?";
+  const c = el("div", { class: "card", onclick: () => showFrame(pr) },
+    el("h3", {}, el("span", {}, title), el("span", { class: "meta" }, `${hp} · level ${pr.level ?? "?"}`)),
+    el("div", { class: "meta" }, `${pr.board_units} on board · ${pr.bench_units} on bench${extra} · view ${pr.view_idx}` +
+       (pr.owner_confidence < 0.8 ? ` · owner ${Math.round(pr.owner_confidence * 100)}%` : "")),
+    ...pr.flags.map((f) => el("span", { class: "badge" }, f.replaceAll("_", " "))),
+    boardSvg(pr));
+  const act = pr.traits.filter((t) => t.active);
+  if (act.length) c.append(el("div", { class: "traits" }, act.map((t) => `${t.name} ${t.count ?? ""}`).join(" · ")));
+  return c;
+}
+
+function showFrame(pr) {
+  $("frame-title").textContent = `${who(pr.player)} · ${pr.stage || "?"} · view ${pr.view_idx}`;
+  const show = (vi) => { $("frame-img").src = `/api/sessions/${sid}/units/overlay/${vi}`; };
+  $("frame-views").replaceChildren(...(pr.views.length > 1 ? [el("span", { class: "muted" }, "Views of this round:"),
+    ...pr.views.map((vi) => el("button", { onclick: () => show(vi) }, vi === pr.view_idx ? `${vi} (used)` : `${vi}`))] : []));
+  show(pr.view_idx);
+  $("frame").showModal();
+}
+
+function drawTimeline() {
+  const svg = $("timeline");
+  svg.replaceChildren();
+  const end = Math.max(1, doc.session.duration_s || 0, ...doc.rounds.map((r) => r.t_end_s));
+  const W = svg.clientWidth || 1000, x = (t) => 4 + (W - 8) * t / end;
+  svg.setAttribute("viewBox", `0 0 ${W} 64`);
+  svg.append(s("line", { x1: 4, x2: W - 4, y1: 40, y2: 40, stroke: "var(--border)" }));
+  let lastLabel = -99;
+  doc.rounds.forEach((r) => {
+    const i = stages.indexOf(r.stage);
+    const on = mode === "round" && i === cur;
+    const g = s("g", { style: "cursor:pointer" });
+    g.append(s("rect", { x: x(r.t_start_s) - 2, y: 26, width: Math.max(4, x(r.t_end_s) - x(r.t_start_s) + 4), height: 28, rx: 4,
+                         fill: on ? "var(--accent)" : "var(--border)", opacity: on ? 0.55 : 0.6 }, s("title", {}, r.stage || "?")));
+    if (on || x(r.t_start_s) - lastLabel > 26) {      // skip labels that would collide (the round's title still shows it)
+      g.append(s("text", { x: x(r.t_start_s), y: 20, "font-size": 10, fill: on ? "var(--accent)" : "var(--muted)" }, r.stage || "?"));
+      lastLabel = x(r.t_start_s);
+    }
+    g.addEventListener("click", () => { if (i >= 0) { mode = "round"; setMode(); cur = i; render(); } });
+    svg.append(g);
+  });
+  for (const b of doc.board_snapshots) svg.append(s("line", { x1: x(b.t_s), x2: x(b.t_s), y1: 34, y2: 46, stroke: "var(--text)", "stroke-width": 1, opacity: 0.6 }));
+}
+
+function render() {
+  drawTimeline();
+  const prs = doc.player_rounds;
+  let list;
+  if (mode === "round") {
+    const st = stages[cur];
+    list = prs.filter((p) => p.stage === st);
+    const r = doc.rounds.find((r) => r.stage === st);
+    $("heading").textContent = `Round ${st || "?"}` + (r ? ` · ${Math.floor(r.t_start_s / 60)}:${String(Math.floor(r.t_start_s % 60)).padStart(2, "0")}` : "") +
+      ` · ${list.length} board${list.length === 1 ? "" : "s"}`;
+  } else {
+    const p = $("player").value;
+    list = prs.filter((x) => x.player === p).sort((a, b) => { const [a1, a2] = stageKey(a.stage), [b1, b2] = stageKey(b.stage); return a1 - b1 || a2 - b2; });
+    $("heading").textContent = `${who(p)} · ${list.length} rounds`;
+  }
+  $("cards").replaceChildren(...list.map(card));
+}
+
+function setMode() {
+  $("by-round").classList.toggle("on", mode === "round");
+  $("by-player").classList.toggle("on", mode === "player");
+  $("player-pick").style.display = mode === "player" ? "" : "none";
+}
+
+async function load() {
+  sid = $("session").value;
+  $("msg").replaceChildren();
+  try { doc = await api(`/api/sessions/${sid}/export`); }
+  catch (e) { $("msg").replaceChildren(el("div", { class: "err" }, `${e.message}. Run Analyse on the Sessions page.`)); $("cards").replaceChildren(); return; }
+  if (!doc.player_rounds || !doc.player_rounds.length) {
+    $("msg").replaceChildren(el("div", { class: "warn" }, "This export has no per-round boards yet: run Analyse (or Re-run) on the Sessions page; the build stage makes them."));
+  }
+  stages = [...new Set(doc.player_rounds.map((p) => p.stage))].sort((a, b) => { const [a1, a2] = stageKey(a), [b1, b2] = stageKey(b); return a1 - b1 || a2 - b2; });
+  const players = [...new Set(doc.player_rounds.map((p) => p.player))].sort((a, b) => (a === "self" ? -1 : b === "self" ? 1 : a.localeCompare(b)));
+  $("player").replaceChildren(...players.map((p) => el("option", { value: p }, who(p))));
+  const flagged = doc.player_rounds.reduce((n, p) => n + p.units.filter((u) => u.flags.length).length, 0);
+  $("summary").textContent = `${doc.rounds.length} rounds · ${doc.player_rounds.length} boards · ${players.length} players · ${flagged} flagged units`;
+  cur = Math.max(0, stages.length - 1);
+  render();
+}
+
+async function listSessions() {
+  const sessions = await api("/api/sessions");
+  const done = sessions.filter((x) => x.export);
+  const keep = $("session").value;
+  $("session").replaceChildren(...done.map((x) => el("option", { value: x.id }, x.id)));
+  const want = keep || new URLSearchParams(location.search).get("session");
+  if (want && done.some((x) => x.id === want)) $("session").value = want;
+  return done;
+}
+(async () => {
+  const done = await listSessions();
+  if (!done.length) { $("msg").replaceChildren(el("div", { class: "warn" }, "No analysed sessions yet.")); return; }
+  await load();
+})();
+watchSessions("export", async () => {           // a game analysed after Stop shows up in the list
+  const hadDoc = !!doc;
+  await listSessions();
+  if (!hadDoc) { $("msg").replaceChildren(); await load(); }
+});
+$("session").addEventListener("change", load);
+$("by-round").addEventListener("click", () => { mode = "round"; setMode(); render(); });
+$("by-player").addEventListener("click", () => { mode = "player"; setMode(); render(); });
+$("player").addEventListener("change", render);
+window.addEventListener("resize", () => doc && drawTimeline());
+document.addEventListener("keydown", (e) => {
+  if (!doc || mode !== "round" || $("frame").open || e.target.tagName === "SELECT") return;
+  if (e.key === "ArrowLeft" && cur > 0) { cur--; render(); }
+  if (e.key === "ArrowRight" && cur < stages.length - 1) { cur++; render(); }
+});
+</script>
+</body>
+</html>
