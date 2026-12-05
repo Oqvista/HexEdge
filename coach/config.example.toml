@@ -8,7 +8,7 @@ port = 8766
 url = "http://127.0.0.1:8765"   # the recorder app on this machine (its live feed and recorded games)
 
 [metatft]
-data_set = "auto"    # auto: PBE or live, whichever set your games show | pbe | live
+data_set = "auto"    # auto: PBE or live, whichever set your games show (live when they can't tell) | pbe | live
 refresh_hours = 6    # MetaTFT data is re-fetched at most this often (≤ 1 request/s), never while recording
 
 [storage]

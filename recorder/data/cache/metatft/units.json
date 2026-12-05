@@ -1,10 +1,10 @@
 {
  "set": "TFTSet19",
- "variant": "pbe",
- "release": "rls-19.1.0.6045507.Set19.Shipping.pbe",
+ "variant": "live",
+ "release": "rls-19.1.0.6056524.Set19.Shipping.pbe",
  "set_name": "Set 19",
- "source": "https://data.metatft.com/lookups/TFTSet19_pbe_en_us.json",
- "built": "2026-11-30T17:31:34+00:00",
+ "source": "https://data.metatft.com/lookups/TFTSet19_latest_en_us.json",
+ "built": "2026-12-05T17:43:06+00:00",
  "units": [
   {
    "name": "Elise",
@@ -1272,7 +1272,7 @@
    ],
    "locked": {
     "level": null,
-    "condition": "Enemies spend 250 seconds Captivated by Classical."
+    "condition": "Enemies spend 275 seconds Captivated by Classical."
    },
    "icon": "icons/da_thresh19.png"
   },
@@ -2238,6 +2238,10 @@
     "2-1"
    ],
    "tags": [],
+   "modes_excluded": [
+    "DoubleUp",
+    "Tockers"
+   ],
    "manual_tags": [
     "econ"
    ],
@@ -2256,6 +2260,10 @@
     "3-2"
    ],
    "tags": [],
+   "modes_excluded": [
+    "DoubleUp",
+    "Tockers"
+   ],
    "manual_tags": [
     "econ"
    ],
@@ -2276,6 +2284,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "misc"
@@ -2297,6 +2306,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "misc"
@@ -2316,6 +2326,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -2334,6 +2345,7 @@
     "2-1"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "econ"
@@ -2353,6 +2365,7 @@
     "3-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "econ"
@@ -2373,6 +2386,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -2394,6 +2408,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -2417,6 +2432,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -2442,6 +2458,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "items"
@@ -2462,6 +2479,7 @@
     "3-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "items"
@@ -2482,6 +2500,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -2500,6 +2519,7 @@
     "3-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "misc"
    ],
@@ -2520,6 +2540,7 @@
    "tags": [
     "Hero"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -2538,6 +2559,7 @@
     "2-1"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "econ",
@@ -2560,6 +2582,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "scaling"
@@ -2583,6 +2606,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -2603,6 +2627,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -2623,6 +2648,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -2643,6 +2669,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -2662,6 +2689,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "items"
@@ -2682,6 +2710,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "trait"
@@ -2704,6 +2733,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -2727,6 +2757,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -2751,6 +2782,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "items"
@@ -2772,6 +2804,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -2792,6 +2825,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -2813,6 +2847,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -2835,6 +2870,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "trait"
@@ -2858,6 +2894,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "scaling"
@@ -2877,6 +2914,7 @@
     "2-1"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "econ",
@@ -2899,6 +2937,7 @@
    "tags": [
     "Hero"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -2919,6 +2958,7 @@
    "tags": [
     "RandomAugment"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "misc"
    ],
@@ -2939,6 +2979,7 @@
    "tags": [
     "RandomAugment"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "misc"
    ],
@@ -2959,6 +3000,7 @@
    "tags": [
     "RandomAugment"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "misc"
    ],
@@ -2979,6 +3021,7 @@
    "tags": [
     "RandomAugment"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "misc"
    ],
@@ -2999,6 +3042,7 @@
    "tags": [
     "RandomAugment"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "misc"
    ],
@@ -3017,6 +3061,7 @@
     "2-1"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -3036,6 +3081,10 @@
    ],
    "tags": [
     "Economic"
+   ],
+   "modes_excluded": [
+    "ChonccsTreasure",
+    "DoubleUp"
    ],
    "manual_tags": [
     "econ"
@@ -3057,6 +3106,10 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [
+    "ChonccsTreasure",
+    "DoubleUp"
+   ],
    "manual_tags": [
     "econ"
    ],
@@ -3077,6 +3130,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -3097,6 +3151,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -3117,6 +3172,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -3137,6 +3193,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -3158,6 +3215,7 @@
    "tags": [
     "Line"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -3178,6 +3236,7 @@
    "tags": [
     "GrantsEmblem"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -3199,6 +3258,7 @@
    "tags": [
     "GrantsEmblem"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -3219,6 +3279,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -3238,6 +3299,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -3256,6 +3318,7 @@
     "2-1"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -3275,6 +3338,10 @@
    ],
    "tags": [
     "Economic"
+   ],
+   "modes_excluded": [
+    "DoubleUp",
+    "Tockers"
    ],
    "manual_tags": [
     "econ"
@@ -3296,6 +3363,10 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [
+    "DoubleUp",
+    "Tockers"
+   ],
    "manual_tags": [
     "econ"
    ],
@@ -3316,6 +3387,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -3336,6 +3408,9 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [
+    "Tockers"
+   ],
    "manual_tags": [
     "econ"
    ],
@@ -3354,6 +3429,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "misc"
    ],
@@ -3373,6 +3449,9 @@
    ],
    "tags": [
     "Economic"
+   ],
+   "modes_excluded": [
+    "Tockers"
    ],
    "manual_tags": [
     "econ"
@@ -3394,6 +3473,9 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [
+    "Tockers"
+   ],
    "manual_tags": [
     "econ"
    ],
@@ -3414,6 +3496,9 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [
+    "Tockers"
+   ],
    "manual_tags": [
     "econ"
    ],
@@ -3432,6 +3517,7 @@
     "2-1"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "scaling"
@@ -3453,6 +3539,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "scaling"
@@ -3474,6 +3561,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "scaling"
@@ -3495,6 +3583,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -3514,6 +3603,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -3533,6 +3623,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -3552,6 +3643,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -3574,6 +3666,7 @@
     "UniqueItem",
     "Line"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "items"
@@ -3594,6 +3687,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -3614,6 +3708,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -3634,6 +3729,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -3654,6 +3750,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -3672,6 +3769,7 @@
     "2-1"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "scaling"
@@ -3691,6 +3789,9 @@
     "2-1"
    ],
    "tags": [],
+   "modes_excluded": [
+    "Tockers"
+   ],
    "manual_tags": [
     "misc"
    ],
@@ -3709,6 +3810,9 @@
     "2-1"
    ],
    "tags": [],
+   "modes_excluded": [
+    "Tockers"
+   ],
    "manual_tags": [
     "misc"
    ],
@@ -3727,6 +3831,9 @@
     "2-1"
    ],
    "tags": [],
+   "modes_excluded": [
+    "Tockers"
+   ],
    "manual_tags": [
     "misc"
    ],
@@ -3748,6 +3855,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -3771,6 +3879,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -3795,6 +3904,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -3818,6 +3928,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -3841,6 +3952,9 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [
+    "DoubleUp"
+   ],
    "manual_tags": [
     "econ"
    ],
@@ -3860,6 +3974,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -3878,6 +3993,7 @@
     "2-1"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "scaling"
@@ -3899,6 +4015,9 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [
+    "DoubleUp"
+   ],
    "manual_tags": [
     "econ"
    ],
@@ -3919,6 +4038,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -3939,6 +4059,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -3959,6 +4080,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -3977,6 +4099,9 @@
     "2-1"
    ],
    "tags": [],
+   "modes_excluded": [
+    "Tockers"
+   ],
    "manual_tags": [
     "combat",
     "scaling"
@@ -3998,6 +4123,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -4016,6 +4142,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -4034,6 +4161,9 @@
     "2-1"
    ],
    "tags": [],
+   "modes_excluded": [
+    "Tockers"
+   ],
    "manual_tags": [
     "items",
     "econ"
@@ -4053,6 +4183,7 @@
     "3-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "misc"
@@ -4074,6 +4205,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "items",
@@ -4095,6 +4227,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -4115,6 +4248,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -4135,6 +4269,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "econ"
@@ -4156,6 +4291,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "econ"
@@ -4178,6 +4314,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "items"
@@ -4200,6 +4337,10 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [
+    "DoubleUp",
+    "Tockers"
+   ],
    "manual_tags": [
     "combat",
     "misc"
@@ -4220,6 +4361,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "items"
@@ -4240,6 +4382,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "items"
@@ -4261,6 +4404,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "trait"
@@ -4284,6 +4428,7 @@
    "tags": [
     "Hero"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -4304,6 +4449,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "scaling"
@@ -4325,6 +4471,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "scaling"
@@ -4346,6 +4493,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "econ",
@@ -4370,6 +4518,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "trait",
@@ -4395,6 +4544,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "trait"
@@ -4419,6 +4569,7 @@
    "tags": [
     "Reroll"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "misc"
@@ -4438,6 +4589,9 @@
     "3-2"
    ],
    "tags": [],
+   "modes_excluded": [
+    "ChonccsTreasure"
+   ],
    "manual_tags": [
     "combat",
     "misc"
@@ -4457,6 +4611,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "econ"
@@ -4476,6 +4631,10 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [
+    "ChonccsTreasure",
+    "DoubleUp"
+   ],
    "manual_tags": [
     "econ",
     "misc"
@@ -4497,6 +4656,7 @@
    "tags": [
     "Reroll"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "scaling",
@@ -4519,6 +4679,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -4539,6 +4700,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -4559,6 +4721,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "scaling"
@@ -4580,6 +4743,9 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [
+    "Tockers"
+   ],
    "manual_tags": [
     "econ"
    ],
@@ -4599,6 +4765,9 @@
    ],
    "tags": [
     "Economic"
+   ],
+   "modes_excluded": [
+    "Tockers"
    ],
    "manual_tags": [
     "econ"
@@ -4622,6 +4791,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "items"
@@ -4644,6 +4814,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "econ"
@@ -4663,6 +4834,9 @@
     "2-1"
    ],
    "tags": [],
+   "modes_excluded": [
+    "Tockers"
+   ],
    "manual_tags": [
     "econ",
     "misc"
@@ -4682,6 +4856,9 @@
     "2-1"
    ],
    "tags": [],
+   "modes_excluded": [
+    "DoubleUp"
+   ],
    "manual_tags": [
     "econ",
     "misc"
@@ -4703,6 +4880,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -4723,6 +4901,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -4743,6 +4922,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "scaling"
@@ -4764,6 +4944,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "misc"
@@ -4785,6 +4966,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "misc"
@@ -4806,6 +4988,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -4825,6 +5008,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -4844,6 +5028,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -4863,6 +5048,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -4882,6 +5068,9 @@
    ],
    "tags": [
     "GrantsEmblem"
+   ],
+   "modes_excluded": [
+    "Tockers"
    ],
    "manual_tags": [
     "items",
@@ -4905,6 +5094,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "scaling"
@@ -4925,6 +5115,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -4945,6 +5136,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "trait",
@@ -4967,6 +5159,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "misc"
@@ -4988,6 +5181,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -5006,6 +5200,7 @@
     "3-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "econ"
@@ -5025,6 +5220,7 @@
     "2-1"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "econ",
@@ -5047,6 +5243,10 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [
+    "DoubleUp",
+    "Tockers"
+   ],
    "manual_tags": [
     "econ",
     "misc"
@@ -5068,6 +5268,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -5088,6 +5289,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -5108,6 +5310,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "trait",
@@ -5131,6 +5334,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -5149,6 +5353,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "econ"
@@ -5171,6 +5376,7 @@
    "tags": [
     "Line"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -5192,6 +5398,7 @@
    "tags": [
     "Line"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -5212,6 +5419,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "misc"
@@ -5233,6 +5441,7 @@
    "tags": [
     "RandomAugment"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "misc"
@@ -5254,6 +5463,7 @@
    "tags": [
     "RandomAugment"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "misc"
@@ -5275,6 +5485,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "econ",
@@ -5297,6 +5508,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "econ",
@@ -5319,6 +5531,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "econ",
@@ -5339,6 +5552,7 @@
     "2-1"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -5359,6 +5573,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -5380,6 +5595,7 @@
    "tags": [
     "Clump"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -5401,6 +5617,7 @@
    "tags": [
     "Clump"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -5420,6 +5637,10 @@
    ],
    "tags": [
     "Economic"
+   ],
+   "modes_excluded": [
+    "DoubleUp",
+    "Tockers"
    ],
    "manual_tags": [
     "econ",
@@ -5442,6 +5663,7 @@
    "tags": [
     "Hero"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "scaling"
@@ -5462,6 +5684,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -5481,6 +5704,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -5501,6 +5725,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "items",
@@ -5524,6 +5749,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -5547,6 +5773,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -5570,6 +5797,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "trait",
     "misc"
@@ -5594,6 +5822,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "trait",
     "misc"
@@ -5617,6 +5846,9 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [
+    "ChonccsTreasure"
+   ],
    "manual_tags": [
     "econ"
    ],
@@ -5637,6 +5869,7 @@
    "tags": [
     "Reroll"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -5655,6 +5888,7 @@
     "3-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -5675,6 +5909,7 @@
    "tags": [
     "Reroll"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -5696,6 +5931,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "trait"
@@ -5720,6 +5956,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -5743,6 +5980,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -5767,6 +6005,7 @@
    "tags": [
     "Line"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -5787,6 +6026,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -5808,6 +6048,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -5831,6 +6072,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -5856,6 +6098,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "trait"
@@ -5880,6 +6123,9 @@
     "GrantsItems",
     "Line"
    ],
+   "modes_excluded": [
+    "Tockers"
+   ],
    "manual_tags": [
     "combat",
     "items"
@@ -5901,6 +6147,9 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [
+    "ChonccsTreasure"
+   ],
    "manual_tags": [
     "econ"
    ],
@@ -5920,6 +6169,9 @@
    ],
    "tags": [
     "Economic"
+   ],
+   "modes_excluded": [
+    "ChonccsTreasure"
    ],
    "manual_tags": [
     "econ"
@@ -5941,6 +6193,7 @@
    "tags": [
     "Reroll"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "econ",
@@ -5963,6 +6216,7 @@
    "tags": [
     "Reroll"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "econ",
@@ -5986,6 +6240,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -6009,6 +6264,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -6032,6 +6288,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "trait",
     "misc"
@@ -6056,6 +6313,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "trait",
     "misc"
@@ -6079,6 +6337,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "econ"
@@ -6099,6 +6358,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "econ"
@@ -6120,6 +6380,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -6141,6 +6402,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -6164,6 +6426,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -6186,6 +6449,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -6205,6 +6469,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -6226,6 +6491,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -6249,6 +6515,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -6272,6 +6539,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "trait",
     "misc"
@@ -6295,6 +6563,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "trait",
     "misc"
@@ -6318,6 +6587,9 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [
+    "Tockers"
+   ],
    "manual_tags": [
     "econ"
    ],
@@ -6338,6 +6610,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -6359,6 +6632,9 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [
+    "Tockers"
+   ],
    "manual_tags": [
     "econ"
    ],
@@ -6375,6 +6651,9 @@
    "type": "regular",
    "rounds": [],
    "tags": [],
+   "modes_excluded": [
+    "Tockers"
+   ],
    "manual_tags": [
     "combat"
    ],
@@ -6395,6 +6674,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -6415,6 +6695,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -6435,6 +6716,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "econ",
@@ -6457,6 +6739,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "scaling"
@@ -6476,6 +6759,7 @@
     "2-1"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -6496,6 +6780,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "items",
@@ -6518,6 +6803,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -6538,6 +6824,7 @@
    "tags": [
     "Hero"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -6560,6 +6847,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "trait"
@@ -6583,6 +6871,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "scaling"
@@ -6604,6 +6893,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "misc"
@@ -6625,6 +6915,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -6646,6 +6937,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -6664,6 +6956,7 @@
     "3-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "scaling"
@@ -6684,6 +6977,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -6702,6 +6996,7 @@
     "3-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "misc"
@@ -6721,6 +7016,7 @@
     "3-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -6739,6 +7035,7 @@
     "3-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -6759,6 +7056,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -6779,6 +7077,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "econ",
@@ -6803,6 +7102,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "econ",
@@ -6827,6 +7127,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -6845,6 +7146,9 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [
+    "ChonccsTreasure"
+   ],
    "manual_tags": [
     "econ",
     "scaling"
@@ -6866,6 +7170,10 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [
+    "ChonccsTreasure",
+    "Tockers"
+   ],
    "manual_tags": [
     "items"
    ],
@@ -6885,6 +7193,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -6905,6 +7214,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -6925,6 +7235,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -6945,6 +7256,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "scaling"
@@ -6964,6 +7276,7 @@
     "3-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "econ"
@@ -6983,6 +7296,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "econ"
@@ -7003,6 +7317,9 @@
    ],
    "tags": [
     "Reroll"
+   ],
+   "modes_excluded": [
+    "DoubleUp"
    ],
    "manual_tags": [
     "combat",
@@ -7027,6 +7344,9 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [
+    "ChonccsTreasure"
+   ],
    "manual_tags": [
     "combat",
     "items"
@@ -7046,6 +7366,7 @@
     "2-1"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -7064,6 +7385,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "econ"
@@ -7086,6 +7408,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "trait"
@@ -7109,6 +7432,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "econ",
@@ -7132,6 +7456,10 @@
     "3-2"
    ],
    "tags": [],
+   "modes_excluded": [
+    "ChonccsTreasure",
+    "DoubleUp"
+   ],
    "manual_tags": [
     "econ"
    ],
@@ -7152,6 +7480,7 @@
    "tags": [
     "RandomAugment"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "econ",
@@ -7176,6 +7505,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -7196,6 +7526,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -7216,6 +7547,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -7236,6 +7568,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -7257,6 +7590,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -7276,6 +7610,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -7296,6 +7631,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -7316,6 +7652,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -7337,6 +7674,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -7360,6 +7698,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -7383,6 +7722,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "trait",
     "misc"
@@ -7407,6 +7747,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "trait",
     "misc"
@@ -7430,6 +7771,9 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [
+    "ChonccsTreasure"
+   ],
    "manual_tags": [
     "econ"
    ],
@@ -7449,6 +7793,7 @@
     "3-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "econ"
@@ -7469,6 +7814,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -7491,6 +7837,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -7511,6 +7858,7 @@
    "tags": [
     "RandomAugment"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "misc"
@@ -7532,6 +7880,7 @@
    "tags": [
     "RandomAugment"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "misc"
@@ -7555,6 +7904,7 @@
     "Economic",
     "Reroll"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -7576,6 +7926,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "items"
@@ -7597,6 +7948,7 @@
    "tags": [
     "Hero"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -7617,6 +7969,9 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [
+    "Tockers"
+   ],
    "manual_tags": [
     "econ",
     "scaling",
@@ -7635,6 +7990,7 @@
    "type": "regular",
    "rounds": [],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "misc"
@@ -7652,6 +8008,7 @@
    "type": "regular",
    "rounds": [],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "misc"
@@ -7669,6 +8026,7 @@
    "type": "regular",
    "rounds": [],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "misc"
@@ -7686,6 +8044,7 @@
    "type": "regular",
    "rounds": [],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "misc"
@@ -7703,6 +8062,7 @@
    "type": "regular",
    "rounds": [],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "misc"
@@ -7720,6 +8080,7 @@
    "type": "regular",
    "rounds": [],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "misc"
@@ -7737,6 +8098,7 @@
    "type": "regular",
    "rounds": [],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "misc"
@@ -7757,6 +8119,9 @@
    ],
    "tags": [
     "Economic"
+   ],
+   "modes_excluded": [
+    "Tockers"
    ],
    "manual_tags": [
     "econ"
@@ -7779,6 +8144,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -7801,6 +8167,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -7823,6 +8190,7 @@
     "UniqueItem",
     "Clump"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "items"
@@ -7843,6 +8211,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -7861,6 +8230,7 @@
     "3-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "misc"
@@ -7883,6 +8253,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -7906,6 +8277,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -7930,6 +8302,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -7950,6 +8323,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "trait",
@@ -7975,6 +8349,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "items"
@@ -7994,6 +8369,7 @@
     "3-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -8012,6 +8388,7 @@
     "3-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -8034,6 +8411,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "trait"
@@ -8058,6 +8436,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -8081,6 +8460,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -8105,6 +8485,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -8123,6 +8504,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "econ",
@@ -8146,6 +8528,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "trait"
@@ -8169,6 +8552,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -8189,6 +8573,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -8210,6 +8595,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -8231,6 +8617,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "items"
@@ -8252,6 +8639,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "econ"
@@ -8273,6 +8661,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "scaling"
@@ -8294,6 +8683,7 @@
    "tags": [
     "RandomAugment"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "misc"
@@ -8315,6 +8705,7 @@
    "tags": [
     "RandomAugment"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "misc"
@@ -8336,6 +8727,7 @@
    "tags": [
     "RandomAugment"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "misc"
@@ -8357,6 +8749,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -8376,6 +8769,9 @@
    ],
    "tags": [
     "GrantsItems"
+   ],
+   "modes_excluded": [
+    "DoubleUp"
    ],
    "manual_tags": [
     "items",
@@ -8397,6 +8793,9 @@
    ],
    "tags": [
     "GrantsItems"
+   ],
+   "modes_excluded": [
+    "DoubleUp"
    ],
    "manual_tags": [
     "items",
@@ -8420,6 +8819,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -8443,6 +8843,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -8466,6 +8867,9 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [
+    "Tockers"
+   ],
    "manual_tags": [
     "econ",
     "scaling"
@@ -8485,6 +8889,7 @@
     "2-1"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "misc"
@@ -8507,6 +8912,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -8527,6 +8933,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "trait"
@@ -8548,6 +8955,10 @@
     "2-1"
    ],
    "tags": [],
+   "modes_excluded": [
+    "ChonccsTreasure",
+    "Tockers"
+   ],
    "manual_tags": [
     "combat",
     "econ",
@@ -8571,6 +8982,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "items"
@@ -8591,6 +9003,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -8610,6 +9023,10 @@
    ],
    "tags": [
     "GrantsItems"
+   ],
+   "modes_excluded": [
+    "DoubleUp",
+    "Tockers"
    ],
    "manual_tags": [
     "items",
@@ -8633,6 +9050,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "items"
@@ -8655,6 +9073,7 @@
     "GrantsItems",
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -8677,6 +9096,7 @@
     "GrantsItems",
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "econ",
@@ -8699,6 +9119,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -8719,6 +9140,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -8739,6 +9161,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "trait"
@@ -8760,6 +9183,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "trait"
@@ -8782,6 +9206,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "trait"
@@ -8803,6 +9228,9 @@
    "tags": [
     "GrantsItems",
     "GrantsEmblem"
+   ],
+   "modes_excluded": [
+    "Tockers"
    ],
    "manual_tags": [
     "items",
@@ -8826,6 +9254,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "trait"
@@ -8847,6 +9276,7 @@
     "2-1"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "scaling"
@@ -8866,6 +9296,7 @@
     "2-1"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "scaling"
@@ -8888,6 +9319,7 @@
    "tags": [
     "Pair"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -8909,6 +9341,7 @@
    "tags": [
     "Pair"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -8930,6 +9363,7 @@
    "tags": [
     "Pair"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -8949,6 +9383,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -8970,6 +9405,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "items"
@@ -8992,6 +9428,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -9015,6 +9452,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -9039,6 +9477,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "items"
@@ -9060,6 +9499,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -9080,6 +9520,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -9100,6 +9541,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -9121,6 +9563,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -9142,6 +9585,7 @@
    "tags": [
     "Reroll"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -9161,6 +9605,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -9180,6 +9625,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -9200,6 +9646,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "econ",
@@ -9223,6 +9670,9 @@
     "Economic",
     "NoLowHealth"
    ],
+   "modes_excluded": [
+    "Tockers"
+   ],
    "manual_tags": [
     "items",
     "econ",
@@ -9244,6 +9694,9 @@
    ],
    "tags": [
     "Trait"
+   ],
+   "modes_excluded": [
+    "DoubleUp"
    ],
    "manual_tags": [
     "items",
@@ -9268,6 +9721,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -9288,6 +9742,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "econ",
@@ -9310,6 +9765,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "econ",
@@ -9332,6 +9788,9 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [
+    "Tockers"
+   ],
    "manual_tags": [
     "items",
     "econ"
@@ -9353,6 +9812,7 @@
    "tags": [
     "Hero"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -9372,6 +9832,9 @@
    ],
    "tags": [
     "Economic"
+   ],
+   "modes_excluded": [
+    "Tockers"
    ],
    "manual_tags": [
     "econ",
@@ -9393,6 +9856,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -9412,6 +9876,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -9432,6 +9897,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -9452,6 +9918,7 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ"
    ],
@@ -9470,6 +9937,7 @@
     "2-1"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait",
@@ -9493,6 +9961,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -9516,6 +9985,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "trait"
@@ -9539,6 +10009,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "trait",
     "misc"
@@ -9561,6 +10032,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat"
    ],
@@ -9583,6 +10055,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "items"
@@ -9604,6 +10077,7 @@
    "tags": [
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "trait"
@@ -9627,6 +10101,9 @@
    "tags": [
     "Economic"
    ],
+   "modes_excluded": [
+    "DoubleUp"
+   ],
    "manual_tags": [
     "econ"
    ],
@@ -9649,6 +10126,7 @@
     "GrantsItems",
     "Trait"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "econ"
@@ -9669,6 +10147,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "trait"
@@ -9689,6 +10168,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "trait"
@@ -9709,6 +10189,7 @@
     "4-2"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "trait"
@@ -9731,6 +10212,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "items"
@@ -9750,6 +10232,10 @@
     "2-1"
    ],
    "tags": [],
+   "modes_excluded": [
+    "DoubleUp",
+    "Tockers"
+   ],
    "manual_tags": [
     "items",
     "econ",
@@ -9772,6 +10258,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "items",
@@ -9794,6 +10281,7 @@
    "tags": [
     "Reroll"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "misc"
@@ -9815,6 +10303,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items"
    ],
@@ -9833,6 +10322,7 @@
     "2-1"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "scaling"
@@ -9852,6 +10342,7 @@
     "2-1"
    ],
    "tags": [],
+   "modes_excluded": [],
    "manual_tags": [
     "econ",
     "scaling"
@@ -9873,6 +10364,7 @@
    "tags": [
     "GrantsItems"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "items",
     "scaling"
@@ -9892,6 +10384,9 @@
     "2-1"
    ],
    "tags": [],
+   "modes_excluded": [
+    "Tockers"
+   ],
    "manual_tags": [
     "econ",
     "misc"
@@ -9915,6 +10410,7 @@
     "UniqueItem",
     "Line"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "items"
@@ -9938,6 +10434,7 @@
    "tags": [
     "UniqueItem"
    ],
+   "modes_excluded": [],
    "manual_tags": [
     "combat",
     "items"

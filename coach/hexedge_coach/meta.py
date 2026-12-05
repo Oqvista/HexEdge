@@ -542,12 +542,13 @@ def _add_details(m: Meta, comp: Comp, det: dict[str, Any]) -> None:
 # ---------------------------------------------------------------------------
 
 def set_keys(client: M.MetaClient, offline: bool = False) -> dict[str, str]:
-    """``{"live": "TFTSet18", "pbe": "TFTSet19"}`` from MetaTFT's set config."""
+    """``{"live": "TFTSet19", "pbe": "TFTSet19"}`` from MetaTFT's set config (the fallback: what it said on
+    2026-12-05, when Set 19 went live)."""
     try:
         sc = client.get(M.url_set_config(), MAX_AGE["config"], offline=offline)
         return {"live": sc["live"]["name"], "pbe": sc["pbe"]["name"]}
     except (M.MetaError, KeyError, TypeError):
-        return {"live": "TFTSet18", "pbe": "TFTSet19"}
+        return {"live": "TFTSet19", "pbe": "TFTSet19"}
 
 
 def lookups(client: M.MetaClient, pbe: bool, offline: bool = False) -> tuple[str, dict]:

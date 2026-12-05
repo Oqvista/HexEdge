@@ -130,12 +130,17 @@ class Engine:
         """The baseline of the mode being played."""
         return self.bases.get(self.state.mode) or self.bases["standard"]
 
+    def pbe_now(self) -> bool:
+        """The set in use: the configured one, else the one your game's names show, else live (2026-12-05: Set 19
+        went live with PBE on the same set, so names can't tell them apart; live has the ranked stats)."""
+        return False if self.pbe is None else self.pbe
+
     def meta(self, mode: str | None = None) -> meta.Meta | None:
         """The data for the set being played and the game's mode (``mode`` None: the live game's).
 
         Double Up uses MetaTFT's Double Up stats (its comps, places and unit rates differ from ranked) when
         they're loaded and of the same set; otherwise the standard data."""
-        pbe = True if self.pbe is None else self.pbe
+        pbe = self.pbe_now()
         std = self.metas.get((pbe, False))
         if (mode or self.state.mode) == "double_up":
             du = self.metas.get((False, True))
@@ -145,7 +150,7 @@ class Engine:
 
     def load_meta(self, offline: bool, pbe: bool | None = None, double_up: bool = False) -> None:
         """Load (``offline``: from the cache only) the data for one set; fetching takes about a minute."""
-        pbe = (True if self.pbe is None else self.pbe) if pbe is None else pbe
+        pbe = self.pbe_now() if pbe is None else pbe
         pbe = pbe and not double_up
         name = "double up" if double_up else "pbe" if pbe else "live"
         self.refreshing = {"set": name, "done": 0, "total": None}
