@@ -35,6 +35,7 @@ After a game the app finishes reading it in the background (a few minutes) and t
 
 ## If something goes wrong
 
+- **Something doesn't work:** double-click **HexEdge-Diagnostics.bat**. It packs the app's logs, settings and what it read in your last 3 games (no video, no screenshots; the player names of those lobbies are in it) into a zip on your desktop. Send that zip to whoever helps you.
 - **The window shows a red or yellow message:** it says what failed. Most often it's the internet connection: start again.
 - **The coach stays empty during a game:** did you press F9? The header shows whether it's recording.
 - **Start from scratch:** delete the folders `recorder\.venv` and `recorder\.venv-paddle` and start again; they're set up anew.
